@@ -1,0 +1,11 @@
+# Godot 4 : cache d'import et exports, régénérés par l'éditeur
+.godot/
+build/
+
+# Python
+__pycache__/
+*.pyc
+
+# Système
+Thumbs.db
+.DS_Store

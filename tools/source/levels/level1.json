@@ -1,0 +1,778 @@
+{
+  "ground": [
+    {"type": "box", "x": 14328.6, "y": 390.75, "width": 26.5, "rotation": -3.1386783564089193},
+    {"type": "box", "x": 14277.1, "y": 389.75, "width": 34.25, "rotation": -3.110093583164663},
+    {"type": "box", "x": 14216.45, "y": 385.35, "width": 34.55, "rotation": -3.037267046311465},
+    {"type": "box", "x": 14149.95, "y": 382.4, "width": 34.175, "rotation": 3.12416892215795},
+    {"type": "box", "x": 14082.95, "y": 382.65, "width": 34.1, "rotation": -3.1331243339555592},
+    {"type": "box", "x": 13997.95, "y": 377.65, "width": 61.7, "rotation": -3.0511570292928822},
+    {"type": "box", "x": 13887.5, "y": 356.75, "width": 60.8, "rotation": -2.863639595882659},
+    {"type": "circle", "x": 13751.4, "y": 330.65, "radius": 32.65},
+    {"type": "box", "x": 13804.8, "y": 327.05, "width": 49.8, "rotation": -2.732388631035303},
+    {"type": "box", "x": 9247.1, "y": 444.6, "width": 79.75, "rotation": 3.0696497535862837},
+    {"type": "box", "x": 9128.1, "y": 442.4, "width": 88.75, "rotation": -3.030178510438001},
+    {"type": "box", "x": 9017.75, "y": 429.65, "width": 27.1, "rotation": -3.018650218711266},
+    {"type": "box", "x": 4513.35, "y": 483.55, "width": 50.975, "rotation": -2.8973035499579147},
+    {"type": "box", "x": 4433.55, "y": 457.2, "width": 49.45, "rotation": -2.7438756437651417},
+    {"type": "box", "x": 4373.2, "y": 432.8, "width": 19.65, "rotation": -2.775857278979794},
+    {"type": "box", "x": 15185.1, "y": 390.75, "width": 883.65, "rotation": 3.141592653589793},
+    {"type": "box", "x": 10136.7, "y": 420.95, "width": 259.525, "rotation": -3.14070768515956},
+    {"type": "box", "x": 5137.25, "y": 495.15, "width": 583.3, "rotation": -3.140722865177773},
+    {"type": "box", "x": 904.2, "y": 369.55, "width": 723.3, "rotation": -3.14070768515956},
+    {"type": "box", "x": -37.75, "y": 294.4, "width": 342.575, "rotation": -2.8724519959297314},
+    {"type": "box", "x": -325.8, "y": 123.8, "width": 103.875, "rotation": -1.4387714473347633},
+    {"type": "box", "x": 3941.85, "y": 426.6, "width": 418.675, "rotation": 0},
+    {"type": "box", "x": 1968.25, "y": 361.9, "width": 353.625, "rotation": -0.025308818787350022},
+    {"type": "circle", "x": 2780.85, "y": 523.5, "radius": 235.4},
+    {"type": "box", "x": 2525.25, "y": 326.75, "width": 229.25, "rotation": -0.13058490825872734},
+    {"type": "box", "x": 3186.1, "y": 365.6, "width": 349.375, "rotation": 0.17364822308530864},
+    {"type": "circle", "x": 6159.85, "y": 649.6, "radius": 235.4},
+    {"type": "box", "x": 5914.15, "y": 461.5, "width": 220.225, "rotation": -0.17799716514540803},
+    {"type": "box", "x": 6555.25, "y": 458.55, "width": 352.725, "rotation": 0.09061725188325417},
+    {"type": "box", "x": 7249.2, "y": 480, "width": 353.625, "rotation": -0.029745911479531043},
+    {"type": "box", "x": 7947.15, "y": 470.45, "width": 353.575, "rotation": 0},
+    {"type": "box", "x": 8641.25, "y": 448.7, "width": 353.275, "rotation": -0.06442479624621586},
+    {"type": "box", "x": 9606.2, "y": 429.85, "width": 283.725, "rotation": -0.03404451979502794},
+    {"type": "box", "x": 10674.25, "y": 408.25, "width": 285.575, "rotation": -0.0475105275309046},
+    {"type": "circle", "x": 11322.4, "y": 576.35, "radius": 235.4},
+    {"type": "box", "x": 11114.3, "y": 373.2, "width": 184.825, "rotation": -0.13033004374240675},
+    {"type": "box", "x": 11671.2, "y": 366.6, "width": 353.575, "rotation": 0.03866164217689831},
+    {"type": "box", "x": 12366.15, "y": 374.65, "width": 348.125, "rotation": -0.015867912723019125},
+    {"type": "box", "x": 13065.2, "y": 360.3, "width": 353.625, "rotation": -0.025903502658764718},
+    {"type": "box", "x": 13569.65, "y": 329.1, "width": 180.925, "rotation": -0.12794411772180478},
+    {"type": "box", "x": 16278.6, "y": 351, "width": 265.925, "rotation": -0.18108456779713689},
+    {"type": "box", "x": 17270.8, "y": 337.05, "width": 286.95, "rotation": 0.07816377799382565},
+    {"type": "box", "x": 17649.2, "y": 358.55, "width": 353.575, "rotation": 0},
+    {"type": "box", "x": 18370.7, "y": 358.8, "width": 372.325, "rotation": 0},
+    {"type": "box", "x": 19046.15, "y": 334.15, "width": 352.975, "rotation": -0.07852783211483948},
+    {"type": "box", "x": 16762.6, "y": 308.9, "width": 223.6, "rotation": 0.025903502658764718},
+    {"type": "box", "x": 9050.4, "y": 330.65, "width": 600.55, "rotation": -0.12909966331879016},
+    {"type": "box", "x": 10251.5, "y": 179.6, "width": 694.65, "rotation": -0.12909966331879016},
+    {"type": "box", "x": 5131.85, "y": 254.65, "width": 635.1, "rotation": 3.015780662636706},
+    {"type": "box", "x": 12707.4, "y": 121.45, "width": 1479.65, "rotation": -0.00044261737317116933}
+  ],
+  "decor": [
+    {"type": "decor1_01", "x": 2050, "y": -50, "rotation": -0.05, "width": 633.5, "height": 847.5},
+    {"type": "sign_smokoko", "x": 14974.3, "y": 220, "rotation": 0, "width": 523.25, "height": 409.05},
+    {"type": "finish_sign", "x": 18000, "y": 284, "rotation": 0, "width": 168, "height": 144},
+    {"type": "sign_supercar", "x": 18312.65, "y": 240, "rotation": 0, "width": 271, "height": 232}
+  ],
+  "decor2": [
+    {"type": "bridge_03", "x": 5150, "y": 360, "rotation": -0.128, "width": 1364.35, "height": 919.5},
+    {"type": "bridge_03", "x": 9098, "y": 432, "rotation": -0.128, "width": 1364.05, "height": 918.9},
+    {"type": "bridge_03", "x": 10320, "y": 278, "rotation": -0.128, "width": 1331.05, "height": 918.9},
+    {"type": "bridge_01", "x": 11970, "y": 120, "rotation": 0, "width": 1487, "height": 874, "scaleX": 0.8, "scaleY": 0.8},
+    {"type": "bridge_01", "x": 13450, "y": 120, "rotation": 0, "width": 1486.4, "height": 874, "scaleX": -0.8, "scaleY": 0.8}
+  ],
+  "objects": [
+    {"type": "Car_Lamborgini", "x": 13670.6, "y": 79.55, "rotation": 0, "width": 210.8, "height": 72.45, "scaleX": 1, "scaleY": 1, "children": [
+      {"type": "sc_BikePart_05", "x": 6, "y": -0.85, "rotation": 0, "width": 24.8, "height": 17.2, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": -0.3, "y": 2.25, "rotation": 0.4922531032519572, "width": 19.5, "height": 17.2, "scaleX": 1.643426174153172, "scaleY": 1.0659871995219332}
+      ]},
+      {"type": "sc_BikePart_04", "x": -9.65, "y": -3.55, "rotation": 0, "width": 14.4, "height": 12, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": -0.3, "y": 0.15, "rotation": 0, "width": 9, "height": 9, "scaleX": 0.89996337890625, "scaleY": 0.89996337890625}
+      ]},
+      {"type": "sc_BikePart_04", "x": -22.4, "y": -6.25, "rotation": -1.5707963267948966, "width": 12, "height": 14.4, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": -0.3, "y": 0.15, "rotation": 0, "width": 9, "height": 9, "scaleX": 0.89996337890625, "scaleY": 0.89996337890625}
+      ]},
+      {"type": "sc_CarPart_10", "x": 11.4, "y": -20.7, "rotation": 0, "width": 37.6, "height": 20, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 0.1, "y": 0.05, "rotation": 0, "width": 30.7, "height": 12, "scaleX": 3.066650390625, "scaleY": 1.20001220703125}
+      ]},
+      {"type": "sc_CarPart_11", "x": 32.65, "y": 11.55, "rotation": 0, "width": 27.2, "height": 27.2, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Circle_bd", "x": 0.1, "y": 0.25, "rotation": 0, "width": 25, "height": 25, "scaleX": 2.5, "scaleY": 2.5}
+      ]},
+      {"type": "sc_CarPart_11", "x": -37.85, "y": 11, "rotation": 0, "width": 27.2, "height": 27.2, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Circle_bd", "x": 0.1, "y": 0.25, "rotation": 0, "width": 25, "height": 25, "scaleX": 2.5, "scaleY": 2.5}
+      ]},
+      {"type": "Uzi", "x": 2.5, "y": -18.7, "rotation": 0, "width": 159.85, "height": 45.3, "scaleX": 1, "scaleY": 1, "gun": true, "children": [
+        {"type": "Mask_mk", "x": -3.45, "y": -23.85, "rotation": 0, "width": 7.85, "height": 9.35, "scaleX": 0.656005859375, "scaleY": 0.656005859375},
+        {"type": "lowerAngle_mk", "x": -0.55, "y": -0.45, "rotation": 0.4071858790804282, "width": 36.45, "height": 19.85, "scaleX": 1.000004016786197, "scaleY": 1.000004016786197},
+        {"type": "upperAngle_mk", "x": -0.65, "y": 0, "rotation": 3.0717600424340623, "width": 37.55, "height": 8.2, "scaleX": 0.9999808678901616, "scaleY": 0.9999808678901616},
+        {"type": "damage", "x": -6.1, "y": -16.45, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "1"},
+        {"type": "rate", "x": 1, "y": -16.45, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "5"},
+        {"type": "pouse", "x": 8.1, "y": -16.45, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "7"},
+        {"type": "shots", "x": 15.2, "y": -16.45, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "2"},
+        {"type": "BlackSmoke_mk", "x": 28.95, "y": -5.3, "rotation": 0, "width": 5.2, "height": 4.85, "scaleX": 0.1583099365234375, "scaleY": 0.1583099365234375},
+        {"type": "Trace_mc", "x": 81.1, "y": -6.25, "rotation": 0, "width": 43, "height": 10, "scaleX": 1, "scaleY": 1}
+      ]},
+      {"type": "Wheel_Lamborgini", "x": 32.4, "y": 11.25, "rotation": 0, "width": 27.2, "height": 27.2, "scaleX": 1, "scaleY": 1},
+      {"type": "Corpus_Lamborgini", "x": 0, "y": -2.3, "rotation": 0, "width": 150.2, "height": 45.7, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "TurboFierPorsche", "x": -64.6, "y": 9.4, "rotation": 0.0648200093519836, "width": 33, "height": 13.4, "scaleX": 3.785704459421226, "scaleY": 3.785704459421226}
+      ]},
+      {"type": "Wheel_Lamborgini", "x": -38.1, "y": 10.75, "rotation": 0, "width": 27.2, "height": 27.2, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -60.65, "y": -7.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -36.65, "y": -17, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 13.6, "y": -14.8, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 60.45, "y": 2.6, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 62.85, "y": 14.3, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -48.7, "y": 14.5, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Acc_05", "x": -48.15, "y": -30.85, "rotation": 0, "width": 18.8, "height": 11.6, "scaleX": 1, "scaleY": 1},
+      {"type": "Back_dr", "x": -10.35, "y": -28.65, "rotation": 0, "width": 14.9, "height": 6.6, "scaleX": 1, "scaleY": 1},
+      {"type": "Mass_1200kg", "x": 5, "y": -28.95, "rotation": 0, "width": 12.9, "height": 10.2, "scaleX": 1, "scaleY": 1},
+      {"type": "Computer_pl", "x": 23.6, "y": -29.15, "rotation": 0, "width": 9.25, "height": 11.25, "scaleX": 1, "scaleY": 1},
+      {"type": "Max_260", "x": 41.45, "y": -26.15, "rotation": 0, "width": 11.15, "height": 9.45, "scaleX": 1, "scaleY": 1},
+      {"type": "Smoke_mk", "x": -64.25, "y": 10.45, "rotation": 0, "width": 12.4, "height": 11.4, "scaleX": 0.375, "scaleY": 0.375},
+      {"type": "BlackSmoke_mk", "x": -41.25, "y": -6.95, "rotation": 0, "width": 33.1, "height": 8.4, "scaleX": 1, "scaleY": 0.2763214111328125},
+      {"type": "Back_br", "x": -10.7, "y": -33.95, "rotation": 0, "width": 13.9, "height": 4.8, "scaleX": 1, "scaleY": 1},
+      {"type": "Health_100", "x": -37.2, "y": -27.55, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "instance2080", "x": -2.05, "y": -9.1, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "value": "100hp"}
+      ]},
+      {"type": "Health_50", "x": -33.45, "y": -27.55, "rotation": 0, "width": 17.55, "height": 11.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "instance2083", "x": -2.25, "y": -9.9, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "value": "50hp"}
+      ]},
+      {"type": "dollars", "x": 49.1, "y": -35, "rotation": 0, "width": 28.9, "height": 15.4, "scaleX": 1, "scaleY": 1, "value": "60"}
+    ]},
+    {"type": "st_Money_2_old_left", "x": 14321.35, "y": 40.4, "rotation": 0, "width": 48.45, "height": 39.6, "scaleX": 1, "scaleY": 1},
+    {"type": "st_Money_2_old_left", "x": 14319.35, "y": 138.55, "rotation": 0, "width": 48.45, "height": 39.6, "scaleX": 1, "scaleY": 1},
+    {"type": "st_Money_1", "x": 7158.5, "y": 454.65, "rotation": 0, "width": 47.8, "height": 21.25, "scaleX": 1, "scaleY": 1},
+    {"type": "st_Money_1", "x": 7014.3, "y": 460.7, "rotation": 0, "width": 47.8, "height": 21.25, "scaleX": 1, "scaleY": 1},
+    {"type": "st_Money_1", "x": 6882.1, "y": 462.7, "rotation": 0, "width": 47.8, "height": 21.25, "scaleX": 1, "scaleY": 1},
+    {"type": "st_Money_1", "x": 6757.9, "y": 446.65, "rotation": 0, "width": 47.8, "height": 21.25, "scaleX": 1, "scaleY": 1},
+    {"type": "st_Money_1", "x": 6633.75, "y": 434.65, "rotation": 0, "width": 47.8, "height": 21.25, "scaleX": 1, "scaleY": 1},
+    {"type": "st_Money_1", "x": 6513.55, "y": 422.6, "rotation": 0, "width": 47.8, "height": 21.25, "scaleX": 1, "scaleY": 1},
+    {"type": "ImpulseArrow_mk", "x": 11064.5, "y": -476.55, "rotation": 1.5220679356974987, "width": 30.25, "height": 192.75, "scaleX": 1.8250111387600583, "scaleY": 0.9999959195182295},
+    {"type": "it_Barrel", "x": 11068.2, "y": -484.3, "rotation": 0, "width": 72.15, "height": 136.2, "scaleX": 1, "scaleY": 1, "children": [
+      {"type": "Rect_bd", "x": 0.35, "y": 2.35, "rotation": 0, "width": 60, "height": 121.8, "scaleX": 6, "scaleY": 12.17999267578125}
+    ]},
+    {"type": "ImpulseArrow_mk", "x": 16813.75, "y": -327.5, "rotation": 1.2259292161706496, "width": 114.8, "height": 271.8, "scaleX": 2.6740831669456626, "scaleY": 0.9999968997387586},
+    {"type": "ImpulseArrow_mk", "x": 16505.05, "y": -172.25, "rotation": 1.5088791630310991, "width": 27.4, "height": 106.3, "scaleX": 0.9999934608135771, "scaleY": 0.9999934608135771},
+    {"type": "ImpulseArrow_mk", "x": 16395, "y": -206.65, "rotation": 2.0195522862786985, "width": 64.45, "height": 103.85, "scaleX": 0.9999952894757383, "scaleY": 0.9999952894757383},
+    {"type": "ImpulseArrow_mk", "x": 16684.3, "y": -224.35, "rotation": 1.2259292161706496, "width": 55.25, "height": 106.05, "scaleX": 0.9999968997387586, "scaleY": 0.9999968997387586},
+    {"type": "ImpulseArrow_mk", "x": 16572.4, "y": -197.65, "rotation": 1.570338529403512, "width": 20.95, "height": 105.2, "scaleX": 1.000000104773784, "scaleY": 1.000000104773784},
+    {"type": "st_Repair", "x": -2532.8, "y": 294.4, "rotation": -0.016706808466394083, "width": 49.45, "height": 35.45, "scaleX": 0.965497271090771, "scaleY": 0.965497271090771},
+    {"type": "it_spickeball02", "x": 16506.3, "y": -173.6, "rotation": 0, "width": 30.4, "height": 32.1, "scaleX": 1, "scaleY": 1, "children": [
+      {"type": "Mask_mk", "x": -0.05, "y": 0.25, "rotation": 0, "width": 12, "height": 14.25, "scaleX": 1, "scaleY": 1},
+      {"type": "Circle_bd", "x": 1.85, "y": 0.3, "rotation": 0, "width": 30.4, "height": 30.4, "scaleX": 3.04296875, "scaleY": 3.04296875}
+    ]},
+    {"type": "it_spickeball01", "x": 16397.9, "y": -204.65, "rotation": 0, "width": 24.3, "height": 25.95, "scaleX": 1, "scaleY": 1, "children": [
+      {"type": "Mask_mk", "x": -0.3, "y": 0.5, "rotation": 0, "width": 12, "height": 14.25, "scaleX": 1, "scaleY": 1},
+      {"type": "Circle_bd", "x": -0.15, "y": 0.45, "rotation": 0, "width": 22, "height": 22, "scaleX": 2.20001220703125, "scaleY": 2.20001220703125}
+    ]},
+    {"type": "it_spickeball02", "x": 16802.85, "y": -335.65, "rotation": 0, "width": 30.4, "height": 32.1, "scaleX": 1, "scaleY": 1, "children": [
+      {"type": "Mask_mk", "x": -0.05, "y": 0.25, "rotation": 0, "width": 12, "height": 14.25, "scaleX": 1, "scaleY": 1},
+      {"type": "Circle_bd", "x": 1.85, "y": 0.3, "rotation": 0, "width": 30.4, "height": 30.4, "scaleX": 3.04296875, "scaleY": 3.04296875}
+    ]},
+    {"type": "it_spickeball02", "x": 16682.1, "y": -229.1, "rotation": 0, "width": 30.4, "height": 32.1, "scaleX": 1, "scaleY": 1, "children": [
+      {"type": "Mask_mk", "x": -0.05, "y": 0.25, "rotation": 0, "width": 12, "height": 14.25, "scaleX": 1, "scaleY": 1},
+      {"type": "Circle_bd", "x": 1.85, "y": 0.3, "rotation": 0, "width": 30.4, "height": 30.4, "scaleX": 3.04296875, "scaleY": 3.04296875}
+    ]},
+    {"type": "it_spickeball01", "x": 16575.4, "y": -201.3, "rotation": 0.3444210311416587, "width": 31.65, "height": 32.65, "scaleX": 0.9999961649226993, "scaleY": 0.9999961649226993, "children": [
+      {"type": "Mask_mk", "x": -0.3, "y": 0.5, "rotation": 0, "width": 12, "height": 14.25, "scaleX": 1, "scaleY": 1},
+      {"type": "Circle_bd", "x": -0.15, "y": 0.45, "rotation": 0, "width": 22, "height": 22, "scaleX": 2.20001220703125, "scaleY": 2.20001220703125}
+    ]},
+    {"type": "st_Repair", "x": 16583.25, "y": 273.55, "rotation": -0.016706808466394083, "width": 49.45, "height": 35.45, "scaleX": 0.965497271090771, "scaleY": 0.965497271090771},
+    {"type": "st_Money_2_old_left", "x": 14331.35, "y": 90.5, "rotation": 0, "width": 48.45, "height": 39.6, "scaleX": 1, "scaleY": 1},
+    {"type": "st_Coin", "x": 15977.5, "y": 344.5, "rotation": 0, "width": 22.45, "height": 21.15, "scaleX": 1, "scaleY": 1},
+    {"type": "st_Coin", "x": 15863.3, "y": 344.5, "rotation": 0, "width": 22.45, "height": 21.15, "scaleX": 1, "scaleY": 1},
+    {"type": "st_Coin", "x": 15753.1, "y": 344.5, "rotation": 0, "width": 22.45, "height": 21.15, "scaleX": 1, "scaleY": 1},
+    {"type": "st_Coin", "x": 15644.95, "y": 344.5, "rotation": 0, "width": 22.45, "height": 21.15, "scaleX": 1, "scaleY": 1},
+    {"type": "st_Coin", "x": 15538.75, "y": 344.5, "rotation": 0, "width": 22.45, "height": 21.15, "scaleX": 1, "scaleY": 1},
+    {"type": "st_Coin", "x": 15438.65, "y": 344.5, "rotation": 0, "width": 22.45, "height": 21.15, "scaleX": 1, "scaleY": 1},
+    {"type": "st_Coin", "x": 15340.5, "y": 344.5, "rotation": 0, "width": 22.45, "height": 21.15, "scaleX": 1, "scaleY": 1},
+    {"type": "st_Coin", "x": 15238.35, "y": 344.5, "rotation": 0, "width": 22.45, "height": 21.15, "scaleX": 1, "scaleY": 1},
+    {"type": "st_Coin", "x": 15146.2, "y": 344.5, "rotation": 0, "width": 22.45, "height": 21.15, "scaleX": 1, "scaleY": 1},
+    {"type": "st_Coin", "x": 15036.05, "y": 344.5, "rotation": 0, "width": 22.45, "height": 21.15, "scaleX": 1, "scaleY": 1},
+    {"type": "st_Coin", "x": 14927.9, "y": 344.5, "rotation": 0, "width": 22.45, "height": 21.15, "scaleX": 1, "scaleY": 1},
+    {"type": "st_Coin", "x": 14827.75, "y": 344.5, "rotation": 0, "width": 22.45, "height": 21.15, "scaleX": 1, "scaleY": 1},
+    {"type": "st_Coin", "x": 14741.6, "y": 344.5, "rotation": 0, "width": 22.45, "height": 21.15, "scaleX": 1, "scaleY": 1},
+    {"type": "st_Coin", "x": 14653.5, "y": 344.5, "rotation": 0, "width": 22.45, "height": 21.15, "scaleX": 1, "scaleY": 1},
+    {"type": "st_Coin", "x": 14577.35, "y": 344.5, "rotation": 0, "width": 22.45, "height": 21.15, "scaleX": 1, "scaleY": 1},
+    {"type": "it_Ring_blue", "x": 14255.95, "y": 89.05, "rotation": 0, "width": 79.2, "height": 174.15, "scaleX": 1, "scaleY": 1, "children": [
+      {"type": "Circle_st", "x": 1.55, "y": -71, "rotation": 0, "width": 10, "height": 10, "scaleX": 1, "scaleY": 1},
+      {"type": "Circle_st", "x": -0.1, "y": 69.2, "rotation": 0, "width": 10, "height": 10, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "Car_Bike1", "x": 13238.4, "y": 79.15, "rotation": 0, "width": 151.95, "height": 73.75, "scaleX": 1, "scaleY": 1, "children": [
+      {"type": "sc_BikePart_04", "x": 6.7, "y": -0.3, "rotation": 0, "width": 14.4, "height": 12, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": -0.3, "y": 0.15, "rotation": 0, "width": 9, "height": 9, "scaleX": 0.89996337890625, "scaleY": 0.89996337890625}
+      ]},
+      {"type": "sc_BikePart01", "x": 23.05, "y": 11.35, "rotation": 0, "width": 22.4, "height": 22.4, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Circle_bd", "x": 0, "y": 0, "rotation": 0, "width": 20.8, "height": 20.8, "scaleX": 2.0833740234375, "scaleY": 2.0833740234375}
+      ]},
+      {"type": "sc_BikePart02", "x": 5.45, "y": -18.55, "rotation": 0, "width": 15.8, "height": 16.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 0, "y": -0.15, "rotation": -1.0592880362294483, "width": 15.8, "height": 16, "scaleX": 1.1927638434111225, "scaleY": 1.137391835368295}
+      ]},
+      {"type": "sc_BikePart01", "x": -24.55, "y": 11.95, "rotation": 0, "width": 24.8, "height": 24.8, "scaleX": 1.107147216796875, "scaleY": 1.107147216796875, "children": [
+        {"type": "Circle_bd", "x": 0, "y": 0, "rotation": 0, "width": 20.8, "height": 20.8, "scaleX": 2.0833740234375, "scaleY": 2.0833740234375}
+      ]},
+      {"type": "sc_BikePart03", "x": -23.75, "y": 4.9, "rotation": 0, "width": 26, "height": 17.1, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 0, "y": 0, "rotation": -1.1593981258182902, "width": 26, "height": 17.1, "scaleX": 0.7740583534893911, "scaleY": 2.496994472654747}
+      ]},
+      {"type": "sc_BikePart_05", "x": -8.6, "y": -0.25, "rotation": 0, "width": 24.8, "height": 17.2, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": -0.3, "y": 2.25, "rotation": 0.4922531032519572, "width": 19.5, "height": 17.2, "scaleX": 1.643426174153172, "scaleY": 1.0659871995219332}
+      ]},
+      {"type": "mini_blaster_moto", "x": 17.55, "y": -7.3, "rotation": 0, "width": 105, "height": 33.05, "scaleX": 1, "scaleY": 1, "gun": true, "children": [
+        {"type": "Mask_mk", "x": -20.55, "y": -16.6, "rotation": 0, "width": 12, "height": 14.25, "scaleX": 1, "scaleY": 1},
+        {"type": "lowerAngle_mk", "x": 0, "y": 0, "rotation": 0.17456594839694992, "width": 37.65, "height": 12, "scaleX": 0.9999993280505367, "scaleY": 0.9999993280505367},
+        {"type": "upperAngle_mk", "x": 0, "y": 0, "rotation": -0.2172790575401858, "width": 37.6, "height": 13.5, "scaleX": 0.9999991982473572, "scaleY": 0.9999991982473572},
+        {"type": "BlackSmoke_mk", "x": 22.05, "y": -3.15, "rotation": 0, "width": 5.2, "height": 4.85, "scaleX": 0.1583099365234375, "scaleY": 0.1583099365234375},
+        {"type": "damage", "x": -6.05, "y": -12.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "1"},
+        {"type": "rate", "x": 1.05, "y": -12.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "10"},
+        {"type": "pouse", "x": 8.15, "y": -12.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "10"},
+        {"type": "shots", "x": 15.25, "y": -12.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "1"},
+        {"type": "PlasmaEnemy", "x": 25.5, "y": -2.85, "rotation": 0, "width": 53, "height": 2.5, "scaleX": 1, "scaleY": 1}
+      ]},
+      {"type": "Wheel_Bike1", "x": -24.75, "y": 11.8, "rotation": 0, "width": 25.45, "height": 25.45, "scaleX": 0.8607940673828125, "scaleY": 0.8607940673828125},
+      {"type": "Wheel_Bike1", "x": 26.2, "y": 14.15, "rotation": 0, "width": 22.5, "height": 22.5, "scaleX": 0.7594146728515625, "scaleY": 0.7594146728515625},
+      {"type": "Corpus_Bike1", "x": -0.9, "y": 1.55, "rotation": 0, "width": 91.1, "height": 57.25, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "TurboFierPorsche", "x": -40, "y": -2.45, "rotation": 0.4269803565146601, "width": 23.6, "height": 16.45, "scaleX": 2.6165688219376193, "scaleY": 2.6165688219376193}
+      ]},
+      {"type": "Body_st", "x": -32.75, "y": -7.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 1.65, "y": -16.95, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 20.3, "y": -11.8, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 31.5, "y": -2.75, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 15.1, "y": 17.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -3.55, "y": 15.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -22.7, "y": 7.65, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Acc_10", "x": -36.2, "y": -33.75, "rotation": 0, "width": 19.8, "height": 11.65, "scaleX": 1, "scaleY": 1},
+      {"type": "Double_dr", "x": -0.9, "y": -34.4, "rotation": 0, "width": 15.2, "height": 6.6, "scaleX": 1, "scaleY": 1},
+      {"type": "Mass_0600kg", "x": 16.95, "y": -34.7, "rotation": 0, "width": 12.9, "height": 10.2, "scaleX": 1, "scaleY": 1},
+      {"type": "Computer_pl", "x": 35.55, "y": -34.9, "rotation": 0, "width": 9.25, "height": 11.25, "scaleX": 1, "scaleY": 1},
+      {"type": "Max_120", "x": 50.55, "y": -33.1, "rotation": 0, "width": 11.15, "height": 9.45, "scaleX": 1, "scaleY": 1},
+      {"type": "Smoke_mk", "x": -39.9, "y": -0.55, "rotation": 0, "width": 12.4, "height": 11.4, "scaleX": 0.375, "scaleY": 0.375},
+      {"type": "BlackSmoke_mk", "x": 6.1, "y": 4.85, "rotation": 0.07814859797561219, "width": 33.7, "height": 11, "scaleX": 0.9999998901039302, "scaleY": 0.2763258057201186},
+      {"type": "Health_30", "x": -24.15, "y": -30.5, "rotation": 0, "width": 17.55, "height": 11.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "instance1894", "x": -2.25, "y": -9.9, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "value": "50hp"}
+      ]},
+      {"type": "Forward_br", "x": -0.65, "y": -41.6, "rotation": 0, "width": 14.25, "height": 4.8, "scaleX": 1, "scaleY": 1},
+      {"type": "dollars", "x": 58.25, "y": -41.75, "rotation": 0, "width": 17.75, "height": 28.8, "scaleX": 1, "scaleY": 1, "value": "10"}
+    ]},
+    {"type": "Car_Bike1", "x": 12702.2, "y": 85.15, "rotation": 0, "width": 151.95, "height": 73.75, "scaleX": 1, "scaleY": 1, "children": [
+      {"type": "sc_BikePart_04", "x": 6.7, "y": -0.3, "rotation": 0, "width": 14.4, "height": 12, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": -0.3, "y": 0.15, "rotation": 0, "width": 9, "height": 9, "scaleX": 0.89996337890625, "scaleY": 0.89996337890625}
+      ]},
+      {"type": "sc_BikePart01", "x": 23.05, "y": 11.35, "rotation": 0, "width": 22.4, "height": 22.4, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Circle_bd", "x": 0, "y": 0, "rotation": 0, "width": 20.8, "height": 20.8, "scaleX": 2.0833740234375, "scaleY": 2.0833740234375}
+      ]},
+      {"type": "sc_BikePart02", "x": 5.45, "y": -18.55, "rotation": 0, "width": 15.8, "height": 16.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 0, "y": -0.15, "rotation": -1.0592880362294483, "width": 15.8, "height": 16, "scaleX": 1.1927638434111225, "scaleY": 1.137391835368295}
+      ]},
+      {"type": "sc_BikePart01", "x": -24.55, "y": 11.95, "rotation": 0, "width": 24.8, "height": 24.8, "scaleX": 1.107147216796875, "scaleY": 1.107147216796875, "children": [
+        {"type": "Circle_bd", "x": 0, "y": 0, "rotation": 0, "width": 20.8, "height": 20.8, "scaleX": 2.0833740234375, "scaleY": 2.0833740234375}
+      ]},
+      {"type": "sc_BikePart03", "x": -23.75, "y": 4.9, "rotation": 0, "width": 26, "height": 17.1, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 0, "y": 0, "rotation": -1.1593981258182902, "width": 26, "height": 17.1, "scaleX": 0.7740583534893911, "scaleY": 2.496994472654747}
+      ]},
+      {"type": "sc_BikePart_05", "x": -8.6, "y": -0.25, "rotation": 0, "width": 24.8, "height": 17.2, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": -0.3, "y": 2.25, "rotation": 0.4922531032519572, "width": 19.5, "height": 17.2, "scaleX": 1.643426174153172, "scaleY": 1.0659871995219332}
+      ]},
+      {"type": "mini_blaster_moto", "x": 17.55, "y": -7.3, "rotation": 0, "width": 105, "height": 33.05, "scaleX": 1, "scaleY": 1, "gun": true, "children": [
+        {"type": "Mask_mk", "x": -20.55, "y": -16.6, "rotation": 0, "width": 12, "height": 14.25, "scaleX": 1, "scaleY": 1},
+        {"type": "lowerAngle_mk", "x": 0, "y": 0, "rotation": 0.17456594839694992, "width": 37.65, "height": 12, "scaleX": 0.9999993280505367, "scaleY": 0.9999993280505367},
+        {"type": "upperAngle_mk", "x": 0, "y": 0, "rotation": -0.2172790575401858, "width": 37.6, "height": 13.5, "scaleX": 0.9999991982473572, "scaleY": 0.9999991982473572},
+        {"type": "BlackSmoke_mk", "x": 22.05, "y": -3.15, "rotation": 0, "width": 5.2, "height": 4.85, "scaleX": 0.1583099365234375, "scaleY": 0.1583099365234375},
+        {"type": "damage", "x": -6.05, "y": -12.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "1"},
+        {"type": "rate", "x": 1.05, "y": -12.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "10"},
+        {"type": "pouse", "x": 8.15, "y": -12.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "10"},
+        {"type": "shots", "x": 15.25, "y": -12.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "1"},
+        {"type": "PlasmaEnemy", "x": 25.5, "y": -2.85, "rotation": 0, "width": 53, "height": 2.5, "scaleX": 1, "scaleY": 1}
+      ]},
+      {"type": "Wheel_Bike1", "x": -24.75, "y": 11.8, "rotation": 0, "width": 25.45, "height": 25.45, "scaleX": 0.8607940673828125, "scaleY": 0.8607940673828125},
+      {"type": "Wheel_Bike1", "x": 26.2, "y": 14.15, "rotation": 0, "width": 22.5, "height": 22.5, "scaleX": 0.7594146728515625, "scaleY": 0.7594146728515625},
+      {"type": "Corpus_Bike1", "x": -0.9, "y": 1.55, "rotation": 0, "width": 91.1, "height": 57.25, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "TurboFierPorsche", "x": -40, "y": -2.45, "rotation": 0.4269803565146601, "width": 23.6, "height": 16.45, "scaleX": 2.6165688219376193, "scaleY": 2.6165688219376193}
+      ]},
+      {"type": "Body_st", "x": -32.75, "y": -7.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 1.65, "y": -16.95, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 20.3, "y": -11.8, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 31.5, "y": -2.75, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 15.1, "y": 17.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -3.55, "y": 15.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -22.7, "y": 7.65, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Acc_10", "x": -36.2, "y": -33.75, "rotation": 0, "width": 19.8, "height": 11.65, "scaleX": 1, "scaleY": 1},
+      {"type": "Double_dr", "x": -0.9, "y": -34.4, "rotation": 0, "width": 15.2, "height": 6.6, "scaleX": 1, "scaleY": 1},
+      {"type": "Mass_0600kg", "x": 16.95, "y": -34.7, "rotation": 0, "width": 12.9, "height": 10.2, "scaleX": 1, "scaleY": 1},
+      {"type": "Computer_pl", "x": 35.55, "y": -34.9, "rotation": 0, "width": 9.25, "height": 11.25, "scaleX": 1, "scaleY": 1},
+      {"type": "Max_120", "x": 50.55, "y": -33.1, "rotation": 0, "width": 11.15, "height": 9.45, "scaleX": 1, "scaleY": 1},
+      {"type": "Smoke_mk", "x": -39.9, "y": -0.55, "rotation": 0, "width": 12.4, "height": 11.4, "scaleX": 0.375, "scaleY": 0.375},
+      {"type": "BlackSmoke_mk", "x": 6.1, "y": 4.85, "rotation": 0.07814859797561219, "width": 33.7, "height": 11, "scaleX": 0.9999998901039302, "scaleY": 0.2763258057201186},
+      {"type": "Health_30", "x": -24.15, "y": -30.5, "rotation": 0, "width": 17.55, "height": 11.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "instance1815", "x": -2.25, "y": -9.9, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "value": "50hp"}
+      ]},
+      {"type": "Forward_br", "x": -0.65, "y": -41.6, "rotation": 0, "width": 14.25, "height": 4.8, "scaleX": 1, "scaleY": 1},
+      {"type": "dollars", "x": 58.25, "y": -41.75, "rotation": 0, "width": 17.75, "height": 28.8, "scaleX": 1, "scaleY": 1, "value": "10"}
+    ]},
+    {"type": "Car_Bike1", "x": 11648.05, "y": 79.15, "rotation": 0, "width": 151.95, "height": 73.75, "scaleX": 1, "scaleY": 1, "children": [
+      {"type": "sc_BikePart_04", "x": 6.7, "y": -0.3, "rotation": 0, "width": 14.4, "height": 12, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": -0.3, "y": 0.15, "rotation": 0, "width": 9, "height": 9, "scaleX": 0.89996337890625, "scaleY": 0.89996337890625}
+      ]},
+      {"type": "sc_BikePart01", "x": 23.05, "y": 11.35, "rotation": 0, "width": 22.4, "height": 22.4, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Circle_bd", "x": 0, "y": 0, "rotation": 0, "width": 20.8, "height": 20.8, "scaleX": 2.0833740234375, "scaleY": 2.0833740234375}
+      ]},
+      {"type": "sc_BikePart02", "x": 5.45, "y": -18.55, "rotation": 0, "width": 15.8, "height": 16.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 0, "y": -0.15, "rotation": -1.0592880362294483, "width": 15.8, "height": 16, "scaleX": 1.1927638434111225, "scaleY": 1.137391835368295}
+      ]},
+      {"type": "sc_BikePart01", "x": -24.55, "y": 11.95, "rotation": 0, "width": 24.8, "height": 24.8, "scaleX": 1.107147216796875, "scaleY": 1.107147216796875, "children": [
+        {"type": "Circle_bd", "x": 0, "y": 0, "rotation": 0, "width": 20.8, "height": 20.8, "scaleX": 2.0833740234375, "scaleY": 2.0833740234375}
+      ]},
+      {"type": "sc_BikePart03", "x": -23.75, "y": 4.9, "rotation": 0, "width": 26, "height": 17.1, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 0, "y": 0, "rotation": -1.1593981258182902, "width": 26, "height": 17.1, "scaleX": 0.7740583534893911, "scaleY": 2.496994472654747}
+      ]},
+      {"type": "sc_BikePart_05", "x": -8.6, "y": -0.25, "rotation": 0, "width": 24.8, "height": 17.2, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": -0.3, "y": 2.25, "rotation": 0.4922531032519572, "width": 19.5, "height": 17.2, "scaleX": 1.643426174153172, "scaleY": 1.0659871995219332}
+      ]},
+      {"type": "mini_blaster_moto", "x": 17.55, "y": -7.3, "rotation": 0, "width": 105, "height": 33.05, "scaleX": 1, "scaleY": 1, "gun": true, "children": [
+        {"type": "Mask_mk", "x": -20.55, "y": -16.6, "rotation": 0, "width": 12, "height": 14.25, "scaleX": 1, "scaleY": 1},
+        {"type": "lowerAngle_mk", "x": 0, "y": 0, "rotation": 0.17456594839694992, "width": 37.65, "height": 12, "scaleX": 0.9999993280505367, "scaleY": 0.9999993280505367},
+        {"type": "upperAngle_mk", "x": 0, "y": 0, "rotation": -0.2172790575401858, "width": 37.6, "height": 13.5, "scaleX": 0.9999991982473572, "scaleY": 0.9999991982473572},
+        {"type": "BlackSmoke_mk", "x": 22.05, "y": -3.15, "rotation": 0, "width": 5.2, "height": 4.85, "scaleX": 0.1583099365234375, "scaleY": 0.1583099365234375},
+        {"type": "damage", "x": -6.05, "y": -12.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "1"},
+        {"type": "rate", "x": 1.05, "y": -12.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "10"},
+        {"type": "pouse", "x": 8.15, "y": -12.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "10"},
+        {"type": "shots", "x": 15.25, "y": -12.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "1"},
+        {"type": "PlasmaEnemy", "x": 25.5, "y": -2.85, "rotation": 0, "width": 53, "height": 2.5, "scaleX": 1, "scaleY": 1}
+      ]},
+      {"type": "Wheel_Bike1", "x": -24.75, "y": 11.8, "rotation": 0, "width": 25.45, "height": 25.45, "scaleX": 0.8607940673828125, "scaleY": 0.8607940673828125},
+      {"type": "Wheel_Bike1", "x": 26.2, "y": 14.15, "rotation": 0, "width": 22.5, "height": 22.5, "scaleX": 0.7594146728515625, "scaleY": 0.7594146728515625},
+      {"type": "Corpus_Bike1", "x": -0.9, "y": 1.55, "rotation": 0, "width": 91.1, "height": 57.25, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "TurboFierPorsche", "x": -40, "y": -2.45, "rotation": 0.4269803565146601, "width": 23.6, "height": 16.45, "scaleX": 2.6165688219376193, "scaleY": 2.6165688219376193}
+      ]},
+      {"type": "Body_st", "x": -32.75, "y": -7.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 1.65, "y": -16.95, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 20.3, "y": -11.8, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 31.5, "y": -2.75, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 15.1, "y": 17.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -3.55, "y": 15.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -22.7, "y": 7.65, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Acc_10", "x": -36.2, "y": -33.75, "rotation": 0, "width": 19.8, "height": 11.65, "scaleX": 1, "scaleY": 1},
+      {"type": "Double_dr", "x": -0.9, "y": -34.4, "rotation": 0, "width": 15.2, "height": 6.6, "scaleX": 1, "scaleY": 1},
+      {"type": "Mass_0600kg", "x": 16.95, "y": -34.7, "rotation": 0, "width": 12.9, "height": 10.2, "scaleX": 1, "scaleY": 1},
+      {"type": "Computer_pl", "x": 35.55, "y": -34.9, "rotation": 0, "width": 9.25, "height": 11.25, "scaleX": 1, "scaleY": 1},
+      {"type": "Max_120", "x": 50.55, "y": -33.1, "rotation": 0, "width": 11.15, "height": 9.45, "scaleX": 1, "scaleY": 1},
+      {"type": "Smoke_mk", "x": -39.9, "y": -0.55, "rotation": 0, "width": 12.4, "height": 11.4, "scaleX": 0.375, "scaleY": 0.375},
+      {"type": "BlackSmoke_mk", "x": 6.1, "y": 4.85, "rotation": 0.07814859797561219, "width": 33.7, "height": 11, "scaleX": 0.9999998901039302, "scaleY": 0.2763258057201186},
+      {"type": "Health_30", "x": -24.15, "y": -30.5, "rotation": 0, "width": 17.55, "height": 11.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "instance1736", "x": -2.25, "y": -9.9, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "value": "50hp"}
+      ]},
+      {"type": "Forward_br", "x": -0.65, "y": -41.6, "rotation": 0, "width": 14.25, "height": 4.8, "scaleX": 1, "scaleY": 1},
+      {"type": "dollars", "x": 58.25, "y": -41.75, "rotation": 0, "width": 17.75, "height": 28.8, "scaleX": 1, "scaleY": 1, "value": "10"}
+    ]},
+    {"type": "Car_Bike1", "x": 10502.4, "y": 95.15, "rotation": 0, "width": 151.95, "height": 73.75, "scaleX": 1, "scaleY": 1, "children": [
+      {"type": "sc_BikePart_04", "x": 6.7, "y": -0.3, "rotation": 0, "width": 14.4, "height": 12, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": -0.3, "y": 0.15, "rotation": 0, "width": 9, "height": 9, "scaleX": 0.89996337890625, "scaleY": 0.89996337890625}
+      ]},
+      {"type": "sc_BikePart01", "x": 23.05, "y": 11.35, "rotation": 0, "width": 22.4, "height": 22.4, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Circle_bd", "x": 0, "y": 0, "rotation": 0, "width": 20.8, "height": 20.8, "scaleX": 2.0833740234375, "scaleY": 2.0833740234375}
+      ]},
+      {"type": "sc_BikePart02", "x": 5.45, "y": -18.55, "rotation": 0, "width": 15.8, "height": 16.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 0, "y": -0.15, "rotation": -1.0592880362294483, "width": 15.8, "height": 16, "scaleX": 1.1927638434111225, "scaleY": 1.137391835368295}
+      ]},
+      {"type": "sc_BikePart01", "x": -24.55, "y": 11.95, "rotation": 0, "width": 24.8, "height": 24.8, "scaleX": 1.107147216796875, "scaleY": 1.107147216796875, "children": [
+        {"type": "Circle_bd", "x": 0, "y": 0, "rotation": 0, "width": 20.8, "height": 20.8, "scaleX": 2.0833740234375, "scaleY": 2.0833740234375}
+      ]},
+      {"type": "sc_BikePart03", "x": -23.75, "y": 4.9, "rotation": 0, "width": 26, "height": 17.1, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 0, "y": 0, "rotation": -1.1593981258182902, "width": 26, "height": 17.1, "scaleX": 0.7740583534893911, "scaleY": 2.496994472654747}
+      ]},
+      {"type": "sc_BikePart_05", "x": -8.6, "y": -0.25, "rotation": 0, "width": 24.8, "height": 17.2, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": -0.3, "y": 2.25, "rotation": 0.4922531032519572, "width": 19.5, "height": 17.2, "scaleX": 1.643426174153172, "scaleY": 1.0659871995219332}
+      ]},
+      {"type": "mini_blaster_moto", "x": 17.55, "y": -7.3, "rotation": 0, "width": 105, "height": 33.05, "scaleX": 1, "scaleY": 1, "gun": true, "children": [
+        {"type": "Mask_mk", "x": -20.55, "y": -16.6, "rotation": 0, "width": 12, "height": 14.25, "scaleX": 1, "scaleY": 1},
+        {"type": "lowerAngle_mk", "x": 0, "y": 0, "rotation": 0.17456594839694992, "width": 37.65, "height": 12, "scaleX": 0.9999993280505367, "scaleY": 0.9999993280505367},
+        {"type": "upperAngle_mk", "x": 0, "y": 0, "rotation": -0.2172790575401858, "width": 37.6, "height": 13.5, "scaleX": 0.9999991982473572, "scaleY": 0.9999991982473572},
+        {"type": "BlackSmoke_mk", "x": 22.05, "y": -3.15, "rotation": 0, "width": 5.2, "height": 4.85, "scaleX": 0.1583099365234375, "scaleY": 0.1583099365234375},
+        {"type": "damage", "x": -6.05, "y": -12.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "1"},
+        {"type": "rate", "x": 1.05, "y": -12.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "10"},
+        {"type": "pouse", "x": 8.15, "y": -12.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "10"},
+        {"type": "shots", "x": 15.25, "y": -12.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "1"},
+        {"type": "PlasmaEnemy", "x": 25.5, "y": -2.85, "rotation": 0, "width": 53, "height": 2.5, "scaleX": 1, "scaleY": 1}
+      ]},
+      {"type": "Wheel_Bike1", "x": -24.75, "y": 11.8, "rotation": 0, "width": 25.45, "height": 25.45, "scaleX": 0.8607940673828125, "scaleY": 0.8607940673828125},
+      {"type": "Wheel_Bike1", "x": 26.2, "y": 14.15, "rotation": 0, "width": 22.5, "height": 22.5, "scaleX": 0.7594146728515625, "scaleY": 0.7594146728515625},
+      {"type": "Corpus_Bike1", "x": -0.9, "y": 1.55, "rotation": 0, "width": 91.1, "height": 57.25, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "TurboFierPorsche", "x": -40, "y": -2.45, "rotation": 0.4269803565146601, "width": 23.6, "height": 16.45, "scaleX": 2.6165688219376193, "scaleY": 2.6165688219376193}
+      ]},
+      {"type": "Body_st", "x": -32.75, "y": -7.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 1.65, "y": -16.95, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 20.3, "y": -11.8, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 31.5, "y": -2.75, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 15.1, "y": 17.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -3.55, "y": 15.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -22.7, "y": 7.65, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Acc_10", "x": -36.2, "y": -33.75, "rotation": 0, "width": 19.8, "height": 11.65, "scaleX": 1, "scaleY": 1},
+      {"type": "Double_dr", "x": -0.9, "y": -34.4, "rotation": 0, "width": 15.2, "height": 6.6, "scaleX": 1, "scaleY": 1},
+      {"type": "Mass_0600kg", "x": 16.95, "y": -34.7, "rotation": 0, "width": 12.9, "height": 10.2, "scaleX": 1, "scaleY": 1},
+      {"type": "Computer_pl", "x": 35.55, "y": -34.9, "rotation": 0, "width": 9.25, "height": 11.25, "scaleX": 1, "scaleY": 1},
+      {"type": "Max_120", "x": 50.55, "y": -33.1, "rotation": 0, "width": 11.15, "height": 9.45, "scaleX": 1, "scaleY": 1},
+      {"type": "Smoke_mk", "x": -39.9, "y": -0.55, "rotation": 0, "width": 12.4, "height": 11.4, "scaleX": 0.375, "scaleY": 0.375},
+      {"type": "BlackSmoke_mk", "x": 6.1, "y": 4.85, "rotation": 0.07814859797561219, "width": 33.7, "height": 11, "scaleX": 0.9999998901039302, "scaleY": 0.2763258057201186},
+      {"type": "Health_30", "x": -24.15, "y": -30.5, "rotation": 0, "width": 17.55, "height": 11.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "instance1657", "x": -2.25, "y": -9.9, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "value": "50hp"}
+      ]},
+      {"type": "Forward_br", "x": -0.65, "y": -41.6, "rotation": 0, "width": 14.25, "height": 4.8, "scaleX": 1, "scaleY": 1},
+      {"type": "dollars", "x": 58.25, "y": -41.75, "rotation": 0, "width": 17.75, "height": 28.8, "scaleX": 1, "scaleY": 1, "value": "10"}
+    ]},
+    {"type": "Car_Bike1", "x": 6319.8, "y": 396.95, "rotation": 0, "width": 151.95, "height": 73.75, "scaleX": 1, "scaleY": 1, "children": [
+      {"type": "sc_BikePart_04", "x": 6.7, "y": -0.3, "rotation": 0, "width": 14.4, "height": 12, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": -0.3, "y": 0.15, "rotation": 0, "width": 9, "height": 9, "scaleX": 0.89996337890625, "scaleY": 0.89996337890625}
+      ]},
+      {"type": "sc_BikePart01", "x": 23.05, "y": 11.35, "rotation": 0, "width": 22.4, "height": 22.4, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Circle_bd", "x": 0, "y": 0, "rotation": 0, "width": 20.8, "height": 20.8, "scaleX": 2.0833740234375, "scaleY": 2.0833740234375}
+      ]},
+      {"type": "sc_BikePart02", "x": 5.45, "y": -18.55, "rotation": 0, "width": 15.8, "height": 16.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 0, "y": -0.15, "rotation": -1.0592880362294483, "width": 15.8, "height": 16, "scaleX": 1.1927638434111225, "scaleY": 1.137391835368295}
+      ]},
+      {"type": "sc_BikePart01", "x": -24.55, "y": 11.95, "rotation": 0, "width": 24.8, "height": 24.8, "scaleX": 1.107147216796875, "scaleY": 1.107147216796875, "children": [
+        {"type": "Circle_bd", "x": 0, "y": 0, "rotation": 0, "width": 20.8, "height": 20.8, "scaleX": 2.0833740234375, "scaleY": 2.0833740234375}
+      ]},
+      {"type": "sc_BikePart03", "x": -23.75, "y": 4.9, "rotation": 0, "width": 26, "height": 17.1, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 0, "y": 0, "rotation": -1.1593981258182902, "width": 26, "height": 17.1, "scaleX": 0.7740583534893911, "scaleY": 2.496994472654747}
+      ]},
+      {"type": "sc_BikePart_05", "x": -8.6, "y": -0.25, "rotation": 0, "width": 24.8, "height": 17.2, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": -0.3, "y": 2.25, "rotation": 0.4922531032519572, "width": 19.5, "height": 17.2, "scaleX": 1.643426174153172, "scaleY": 1.0659871995219332}
+      ]},
+      {"type": "mini_blaster_moto", "x": 17.55, "y": -7.3, "rotation": 0, "width": 105, "height": 33.05, "scaleX": 1, "scaleY": 1, "gun": true, "children": [
+        {"type": "Mask_mk", "x": -20.55, "y": -16.6, "rotation": 0, "width": 12, "height": 14.25, "scaleX": 1, "scaleY": 1},
+        {"type": "lowerAngle_mk", "x": 0, "y": 0, "rotation": 0.17456594839694992, "width": 37.65, "height": 12, "scaleX": 0.9999993280505367, "scaleY": 0.9999993280505367},
+        {"type": "upperAngle_mk", "x": 0, "y": 0, "rotation": -0.2172790575401858, "width": 37.6, "height": 13.5, "scaleX": 0.9999991982473572, "scaleY": 0.9999991982473572},
+        {"type": "BlackSmoke_mk", "x": 22.05, "y": -3.15, "rotation": 0, "width": 5.2, "height": 4.85, "scaleX": 0.1583099365234375, "scaleY": 0.1583099365234375},
+        {"type": "damage", "x": -6.05, "y": -12.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "1"},
+        {"type": "rate", "x": 1.05, "y": -12.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "10"},
+        {"type": "pouse", "x": 8.15, "y": -12.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "10"},
+        {"type": "shots", "x": 15.25, "y": -12.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "1"},
+        {"type": "PlasmaEnemy", "x": 25.5, "y": -2.85, "rotation": 0, "width": 53, "height": 2.5, "scaleX": 1, "scaleY": 1}
+      ]},
+      {"type": "Wheel_Bike1", "x": -24.75, "y": 11.8, "rotation": 0, "width": 25.45, "height": 25.45, "scaleX": 0.8607940673828125, "scaleY": 0.8607940673828125},
+      {"type": "Wheel_Bike1", "x": 26.2, "y": 14.15, "rotation": 0, "width": 22.5, "height": 22.5, "scaleX": 0.7594146728515625, "scaleY": 0.7594146728515625},
+      {"type": "Corpus_Bike1", "x": -0.9, "y": 1.55, "rotation": 0, "width": 91.1, "height": 57.25, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "TurboFierPorsche", "x": -40, "y": -2.45, "rotation": 0.4269803565146601, "width": 23.6, "height": 16.45, "scaleX": 2.6165688219376193, "scaleY": 2.6165688219376193}
+      ]},
+      {"type": "Body_st", "x": -32.75, "y": -7.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 1.65, "y": -16.95, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 20.3, "y": -11.8, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 31.5, "y": -2.75, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 15.1, "y": 17.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -3.55, "y": 15.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -22.7, "y": 7.65, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Acc_10", "x": -36.2, "y": -33.75, "rotation": 0, "width": 19.8, "height": 11.65, "scaleX": 1, "scaleY": 1},
+      {"type": "Double_dr", "x": -0.9, "y": -34.4, "rotation": 0, "width": 15.2, "height": 6.6, "scaleX": 1, "scaleY": 1},
+      {"type": "Mass_0600kg", "x": 16.95, "y": -34.7, "rotation": 0, "width": 12.9, "height": 10.2, "scaleX": 1, "scaleY": 1},
+      {"type": "Computer_pl", "x": 35.55, "y": -34.9, "rotation": 0, "width": 9.25, "height": 11.25, "scaleX": 1, "scaleY": 1},
+      {"type": "Max_120", "x": 50.55, "y": -33.1, "rotation": 0, "width": 11.15, "height": 9.45, "scaleX": 1, "scaleY": 1},
+      {"type": "Smoke_mk", "x": -39.9, "y": -0.55, "rotation": 0, "width": 12.4, "height": 11.4, "scaleX": 0.375, "scaleY": 0.375},
+      {"type": "BlackSmoke_mk", "x": 6.1, "y": 4.85, "rotation": 0.07814859797561219, "width": 33.7, "height": 11, "scaleX": 0.9999998901039302, "scaleY": 0.2763258057201186},
+      {"type": "Health_30", "x": -24.15, "y": -30.5, "rotation": 0, "width": 17.55, "height": 11.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "instance1578", "x": -2.25, "y": -9.9, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "value": "50hp"}
+      ]},
+      {"type": "Forward_br", "x": -0.65, "y": -41.6, "rotation": 0, "width": 14.25, "height": 4.8, "scaleX": 1, "scaleY": 1},
+      {"type": "dollars", "x": 58.25, "y": -41.75, "rotation": 0, "width": 17.75, "height": 28.8, "scaleX": 1, "scaleY": 1, "value": "10"}
+    ]},
+    {"type": "st_Repair", "x": 8968.8, "y": 305, "rotation": -0.0952460921739209, "width": 51.95, "height": 39.15, "scaleX": 0.9654973269172286, "scaleY": 0.9654973269172286},
+    {"type": "it_Tramp1_static", "x": 8355, "y": 438, "rotation": -0.04339913944004027, "width": 150.4, "height": 63.55, "scaleX": 0.9999953467523448, "scaleY": 0.7461093572037711, "children": [
+      {"type": "Body_st", "x": -67.4, "y": 35.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 70.9, "y": -33.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 70.9, "y": 34.35, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "it_Tramp2_static", "x": 4223.3, "y": 395, "rotation": 0, "width": 147.95, "height": 59.05, "scaleX": 1, "scaleY": 0.75, "children": [
+      {"type": "Body_st", "x": -67.9, "y": 35.15, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 70.65, "y": -35.35, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 70.75, "y": 36.3, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "st_Repair", "x": 7287.05, "y": 451.45, "rotation": -0.05210740988849037, "width": 50.65, "height": 37.15, "scaleX": 0.9654983963007355, "scaleY": 0.9654983963007355},
+    {"type": "Car_Lamborgini", "x": 9178.65, "y": 269.45, "rotation": -0.17813005688380298, "width": 203.35, "height": 83.35, "scaleX": 0.9999990976644334, "scaleY": 0.9999990976644334, "children": [
+      {"type": "sc_BikePart_05", "x": 6, "y": -0.85, "rotation": 0, "width": 24.8, "height": 17.2, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": -0.3, "y": 2.25, "rotation": 0.4922531032519572, "width": 19.5, "height": 17.2, "scaleX": 1.643426174153172, "scaleY": 1.0659871995219332}
+      ]},
+      {"type": "sc_BikePart_04", "x": -9.65, "y": -3.55, "rotation": 0, "width": 14.4, "height": 12, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": -0.3, "y": 0.15, "rotation": 0, "width": 9, "height": 9, "scaleX": 0.89996337890625, "scaleY": 0.89996337890625}
+      ]},
+      {"type": "sc_BikePart_04", "x": -22.4, "y": -6.25, "rotation": -1.5707963267948966, "width": 12, "height": 14.4, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": -0.3, "y": 0.15, "rotation": 0, "width": 9, "height": 9, "scaleX": 0.89996337890625, "scaleY": 0.89996337890625}
+      ]},
+      {"type": "sc_CarPart_10", "x": 11.4, "y": -20.7, "rotation": 0, "width": 37.6, "height": 20, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 0.1, "y": 0.05, "rotation": 0, "width": 30.7, "height": 12, "scaleX": 3.066650390625, "scaleY": 1.20001220703125}
+      ]},
+      {"type": "sc_CarPart_11", "x": 32.65, "y": 11.55, "rotation": 0, "width": 27.2, "height": 27.2, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Circle_bd", "x": 0.1, "y": 0.25, "rotation": 0, "width": 25, "height": 25, "scaleX": 2.5, "scaleY": 2.5}
+      ]},
+      {"type": "sc_CarPart_11", "x": -37.85, "y": 11, "rotation": 0, "width": 27.2, "height": 27.2, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Circle_bd", "x": 0.1, "y": 0.25, "rotation": 0, "width": 25, "height": 25, "scaleX": 2.5, "scaleY": 2.5}
+      ]},
+      {"type": "Uzi", "x": 2.5, "y": -18.7, "rotation": 0, "width": 159.85, "height": 45.3, "scaleX": 1, "scaleY": 1, "gun": true, "children": [
+        {"type": "Mask_mk", "x": -3.45, "y": -23.85, "rotation": 0, "width": 7.85, "height": 9.35, "scaleX": 0.656005859375, "scaleY": 0.656005859375},
+        {"type": "lowerAngle_mk", "x": -0.55, "y": -0.45, "rotation": 0.4071858790804282, "width": 36.45, "height": 19.85, "scaleX": 1.000004016786197, "scaleY": 1.000004016786197},
+        {"type": "upperAngle_mk", "x": -0.65, "y": 0, "rotation": 3.0717600424340623, "width": 37.55, "height": 8.2, "scaleX": 0.9999808678901616, "scaleY": 0.9999808678901616},
+        {"type": "damage", "x": -6.1, "y": -16.45, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "1"},
+        {"type": "rate", "x": 1, "y": -16.45, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "5"},
+        {"type": "pouse", "x": 8.1, "y": -16.45, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "7"},
+        {"type": "shots", "x": 15.2, "y": -16.45, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "2"},
+        {"type": "BlackSmoke_mk", "x": 28.95, "y": -5.3, "rotation": 0, "width": 5.2, "height": 4.85, "scaleX": 0.1583099365234375, "scaleY": 0.1583099365234375},
+        {"type": "Trace_mc", "x": 81.1, "y": -6.25, "rotation": 0, "width": 43, "height": 10, "scaleX": 1, "scaleY": 1}
+      ]},
+      {"type": "Wheel_Lamborgini", "x": 32.4, "y": 11.25, "rotation": 0, "width": 27.2, "height": 27.2, "scaleX": 1, "scaleY": 1},
+      {"type": "Corpus_Lamborgini", "x": 0, "y": -2.3, "rotation": 0, "width": 150.2, "height": 45.7, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "TurboFierPorsche", "x": -64.6, "y": 9.4, "rotation": 0.0648200093519836, "width": 33, "height": 13.4, "scaleX": 3.785704459421226, "scaleY": 3.785704459421226}
+      ]},
+      {"type": "Wheel_Lamborgini", "x": -38.1, "y": 10.75, "rotation": 0, "width": 27.2, "height": 27.2, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -60.65, "y": -7.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -36.65, "y": -17, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 13.6, "y": -14.8, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 60.45, "y": 2.6, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 62.85, "y": 14.3, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -48.7, "y": 14.5, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Acc_05", "x": -48.15, "y": -30.85, "rotation": 0, "width": 18.8, "height": 11.6, "scaleX": 1, "scaleY": 1},
+      {"type": "Back_dr", "x": -10.35, "y": -28.65, "rotation": 0, "width": 14.9, "height": 6.6, "scaleX": 1, "scaleY": 1},
+      {"type": "Mass_1200kg", "x": 5, "y": -28.95, "rotation": 0, "width": 12.9, "height": 10.2, "scaleX": 1, "scaleY": 1},
+      {"type": "Computer_pl", "x": 23.6, "y": -29.15, "rotation": 0, "width": 9.25, "height": 11.25, "scaleX": 1, "scaleY": 1},
+      {"type": "Max_260", "x": 41.45, "y": -26.15, "rotation": 0, "width": 11.15, "height": 9.45, "scaleX": 1, "scaleY": 1},
+      {"type": "Smoke_mk", "x": -64.25, "y": 10.45, "rotation": 0, "width": 12.4, "height": 11.4, "scaleX": 0.375, "scaleY": 0.375},
+      {"type": "BlackSmoke_mk", "x": -41.25, "y": -6.95, "rotation": 0, "width": 33.1, "height": 8.4, "scaleX": 1, "scaleY": 0.2763214111328125},
+      {"type": "Back_br", "x": -10.7, "y": -33.95, "rotation": 0, "width": 13.9, "height": 4.8, "scaleX": 1, "scaleY": 1},
+      {"type": "Health_100", "x": -37.2, "y": -27.55, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "instance1478", "x": -2.05, "y": -9.1, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "value": "100hp"}
+      ]},
+      {"type": "Health_50", "x": -33.45, "y": -27.55, "rotation": 0, "width": 17.55, "height": 11.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "instance1481", "x": -2.25, "y": -9.9, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "value": "50hp"}
+      ]},
+      {"type": "dollars", "x": 49.1, "y": -35, "rotation": 0, "width": 28.9, "height": 15.4, "scaleX": 1, "scaleY": 1, "value": "60"}
+    ]},
+    {"type": "Car_Bike1", "x": 7420.8, "y": 437.5, "rotation": 0, "width": 151.95, "height": 73.75, "scaleX": 1, "scaleY": 1, "children": [
+      {"type": "sc_BikePart_04", "x": 6.7, "y": -0.3, "rotation": 0, "width": 14.4, "height": 12, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": -0.3, "y": 0.15, "rotation": 0, "width": 9, "height": 9, "scaleX": 0.89996337890625, "scaleY": 0.89996337890625}
+      ]},
+      {"type": "sc_BikePart01", "x": 23.05, "y": 11.35, "rotation": 0, "width": 22.4, "height": 22.4, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Circle_bd", "x": 0, "y": 0, "rotation": 0, "width": 20.8, "height": 20.8, "scaleX": 2.0833740234375, "scaleY": 2.0833740234375}
+      ]},
+      {"type": "sc_BikePart02", "x": 5.45, "y": -18.55, "rotation": 0, "width": 15.8, "height": 16.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 0, "y": -0.15, "rotation": -1.0592880362294483, "width": 15.8, "height": 16, "scaleX": 1.1927638434111225, "scaleY": 1.137391835368295}
+      ]},
+      {"type": "sc_BikePart01", "x": -24.55, "y": 11.95, "rotation": 0, "width": 24.8, "height": 24.8, "scaleX": 1.107147216796875, "scaleY": 1.107147216796875, "children": [
+        {"type": "Circle_bd", "x": 0, "y": 0, "rotation": 0, "width": 20.8, "height": 20.8, "scaleX": 2.0833740234375, "scaleY": 2.0833740234375}
+      ]},
+      {"type": "sc_BikePart03", "x": -23.75, "y": 4.9, "rotation": 0, "width": 26, "height": 17.1, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 0, "y": 0, "rotation": -1.1593981258182902, "width": 26, "height": 17.1, "scaleX": 0.7740583534893911, "scaleY": 2.496994472654747}
+      ]},
+      {"type": "sc_BikePart_05", "x": -8.6, "y": -0.25, "rotation": 0, "width": 24.8, "height": 17.2, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": -0.3, "y": 2.25, "rotation": 0.4922531032519572, "width": 19.5, "height": 17.2, "scaleX": 1.643426174153172, "scaleY": 1.0659871995219332}
+      ]},
+      {"type": "mini_blaster_moto", "x": 17.55, "y": -7.3, "rotation": 0, "width": 105, "height": 33.05, "scaleX": 1, "scaleY": 1, "gun": true, "children": [
+        {"type": "Mask_mk", "x": -20.55, "y": -16.6, "rotation": 0, "width": 12, "height": 14.25, "scaleX": 1, "scaleY": 1},
+        {"type": "lowerAngle_mk", "x": 0, "y": 0, "rotation": 0.17456594839694992, "width": 37.65, "height": 12, "scaleX": 0.9999993280505367, "scaleY": 0.9999993280505367},
+        {"type": "upperAngle_mk", "x": 0, "y": 0, "rotation": -0.2172790575401858, "width": 37.6, "height": 13.5, "scaleX": 0.9999991982473572, "scaleY": 0.9999991982473572},
+        {"type": "BlackSmoke_mk", "x": 22.05, "y": -3.15, "rotation": 0, "width": 5.2, "height": 4.85, "scaleX": 0.1583099365234375, "scaleY": 0.1583099365234375},
+        {"type": "damage", "x": -6.05, "y": -12.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "1"},
+        {"type": "rate", "x": 1.05, "y": -12.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "10"},
+        {"type": "pouse", "x": 8.15, "y": -12.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "10"},
+        {"type": "shots", "x": 15.25, "y": -12.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "1"},
+        {"type": "PlasmaEnemy", "x": 25.5, "y": -2.85, "rotation": 0, "width": 53, "height": 2.5, "scaleX": 1, "scaleY": 1}
+      ]},
+      {"type": "Wheel_Bike1", "x": -24.75, "y": 11.8, "rotation": 0, "width": 25.45, "height": 25.45, "scaleX": 0.8607940673828125, "scaleY": 0.8607940673828125},
+      {"type": "Wheel_Bike1", "x": 26.2, "y": 14.15, "rotation": 0, "width": 22.5, "height": 22.5, "scaleX": 0.7594146728515625, "scaleY": 0.7594146728515625},
+      {"type": "Corpus_Bike1", "x": -0.9, "y": 1.55, "rotation": 0, "width": 91.1, "height": 57.25, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "TurboFierPorsche", "x": -40, "y": -2.45, "rotation": 0.4269803565146601, "width": 23.6, "height": 16.45, "scaleX": 2.6165688219376193, "scaleY": 2.6165688219376193}
+      ]},
+      {"type": "Body_st", "x": -32.75, "y": -7.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 1.65, "y": -16.95, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 20.3, "y": -11.8, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 31.5, "y": -2.75, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 15.1, "y": 17.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -3.55, "y": 15.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -22.7, "y": 7.65, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Acc_10", "x": -36.2, "y": -33.75, "rotation": 0, "width": 19.8, "height": 11.65, "scaleX": 1, "scaleY": 1},
+      {"type": "Double_dr", "x": -0.9, "y": -34.4, "rotation": 0, "width": 15.2, "height": 6.6, "scaleX": 1, "scaleY": 1},
+      {"type": "Mass_0600kg", "x": 16.95, "y": -34.7, "rotation": 0, "width": 12.9, "height": 10.2, "scaleX": 1, "scaleY": 1},
+      {"type": "Computer_pl", "x": 35.55, "y": -34.9, "rotation": 0, "width": 9.25, "height": 11.25, "scaleX": 1, "scaleY": 1},
+      {"type": "Max_120", "x": 50.55, "y": -33.1, "rotation": 0, "width": 11.15, "height": 9.45, "scaleX": 1, "scaleY": 1},
+      {"type": "Smoke_mk", "x": -39.9, "y": -0.55, "rotation": 0, "width": 12.4, "height": 11.4, "scaleX": 0.375, "scaleY": 0.375},
+      {"type": "BlackSmoke_mk", "x": 6.1, "y": 4.85, "rotation": 0.07814859797561219, "width": 33.7, "height": 11, "scaleX": 0.9999998901039302, "scaleY": 0.2763258057201186},
+      {"type": "Health_30", "x": -24.15, "y": -30.5, "rotation": 0, "width": 17.55, "height": 11.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "instance1397", "x": -2.25, "y": -9.9, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "value": "50hp"}
+      ]},
+      {"type": "Forward_br", "x": -0.65, "y": -41.6, "rotation": 0, "width": 14.25, "height": 4.8, "scaleX": 1, "scaleY": 1},
+      {"type": "dollars", "x": 58.25, "y": -41.75, "rotation": 0, "width": 17.75, "height": 28.8, "scaleX": 1, "scaleY": 1, "value": "10"}
+    ]},
+    {"type": "Car_Bike1", "x": 5106.15, "y": 206, "rotation": 0, "width": 151.95, "height": 73.75, "scaleX": 1, "scaleY": 1, "children": [
+      {"type": "sc_BikePart_04", "x": 6.7, "y": -0.3, "rotation": 0, "width": 14.4, "height": 12, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": -0.3, "y": 0.15, "rotation": 0, "width": 9, "height": 9, "scaleX": 0.89996337890625, "scaleY": 0.89996337890625}
+      ]},
+      {"type": "sc_BikePart01", "x": 23.05, "y": 11.35, "rotation": 0, "width": 22.4, "height": 22.4, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Circle_bd", "x": 0, "y": 0, "rotation": 0, "width": 20.8, "height": 20.8, "scaleX": 2.0833740234375, "scaleY": 2.0833740234375}
+      ]},
+      {"type": "sc_BikePart02", "x": 5.45, "y": -18.55, "rotation": 0, "width": 15.8, "height": 16.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 0, "y": -0.15, "rotation": -1.0592880362294483, "width": 15.8, "height": 16, "scaleX": 1.1927638434111225, "scaleY": 1.137391835368295}
+      ]},
+      {"type": "sc_BikePart01", "x": -24.55, "y": 11.95, "rotation": 0, "width": 24.8, "height": 24.8, "scaleX": 1.107147216796875, "scaleY": 1.107147216796875, "children": [
+        {"type": "Circle_bd", "x": 0, "y": 0, "rotation": 0, "width": 20.8, "height": 20.8, "scaleX": 2.0833740234375, "scaleY": 2.0833740234375}
+      ]},
+      {"type": "sc_BikePart03", "x": -23.75, "y": 4.9, "rotation": 0, "width": 26, "height": 17.1, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 0, "y": 0, "rotation": -1.1593981258182902, "width": 26, "height": 17.1, "scaleX": 0.7740583534893911, "scaleY": 2.496994472654747}
+      ]},
+      {"type": "sc_BikePart_05", "x": -8.6, "y": -0.25, "rotation": 0, "width": 24.8, "height": 17.2, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": -0.3, "y": 2.25, "rotation": 0.4922531032519572, "width": 19.5, "height": 17.2, "scaleX": 1.643426174153172, "scaleY": 1.0659871995219332}
+      ]},
+      {"type": "mini_blaster_moto", "x": 17.55, "y": -7.3, "rotation": 0, "width": 105, "height": 33.05, "scaleX": 1, "scaleY": 1, "gun": true, "children": [
+        {"type": "Mask_mk", "x": -20.55, "y": -16.6, "rotation": 0, "width": 12, "height": 14.25, "scaleX": 1, "scaleY": 1},
+        {"type": "lowerAngle_mk", "x": 0, "y": 0, "rotation": 0.17456594839694992, "width": 37.65, "height": 12, "scaleX": 0.9999993280505367, "scaleY": 0.9999993280505367},
+        {"type": "upperAngle_mk", "x": 0, "y": 0, "rotation": -0.2172790575401858, "width": 37.6, "height": 13.5, "scaleX": 0.9999991982473572, "scaleY": 0.9999991982473572},
+        {"type": "BlackSmoke_mk", "x": 22.05, "y": -3.15, "rotation": 0, "width": 5.2, "height": 4.85, "scaleX": 0.1583099365234375, "scaleY": 0.1583099365234375},
+        {"type": "damage", "x": -6.05, "y": -12.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "1"},
+        {"type": "rate", "x": 1.05, "y": -12.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "10"},
+        {"type": "pouse", "x": 8.15, "y": -12.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "10"},
+        {"type": "shots", "x": 15.25, "y": -12.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "1"},
+        {"type": "PlasmaEnemy", "x": 25.5, "y": -2.85, "rotation": 0, "width": 53, "height": 2.5, "scaleX": 1, "scaleY": 1}
+      ]},
+      {"type": "Wheel_Bike1", "x": -24.75, "y": 11.8, "rotation": 0, "width": 25.45, "height": 25.45, "scaleX": 0.8607940673828125, "scaleY": 0.8607940673828125},
+      {"type": "Wheel_Bike1", "x": 26.2, "y": 14.15, "rotation": 0, "width": 22.5, "height": 22.5, "scaleX": 0.7594146728515625, "scaleY": 0.7594146728515625},
+      {"type": "Corpus_Bike1", "x": -0.9, "y": 1.55, "rotation": 0, "width": 91.1, "height": 57.25, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "TurboFierPorsche", "x": -40, "y": -2.45, "rotation": 0.4269803565146601, "width": 23.6, "height": 16.45, "scaleX": 2.6165688219376193, "scaleY": 2.6165688219376193}
+      ]},
+      {"type": "Body_st", "x": -32.75, "y": -7.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 1.65, "y": -16.95, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 20.3, "y": -11.8, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 31.5, "y": -2.75, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 15.1, "y": 17.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -3.55, "y": 15.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -22.7, "y": 7.65, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Acc_10", "x": -36.2, "y": -33.75, "rotation": 0, "width": 19.8, "height": 11.65, "scaleX": 1, "scaleY": 1},
+      {"type": "Double_dr", "x": -0.9, "y": -34.4, "rotation": 0, "width": 15.2, "height": 6.6, "scaleX": 1, "scaleY": 1},
+      {"type": "Mass_0600kg", "x": 16.95, "y": -34.7, "rotation": 0, "width": 12.9, "height": 10.2, "scaleX": 1, "scaleY": 1},
+      {"type": "Computer_pl", "x": 35.55, "y": -34.9, "rotation": 0, "width": 9.25, "height": 11.25, "scaleX": 1, "scaleY": 1},
+      {"type": "Max_120", "x": 50.55, "y": -33.1, "rotation": 0, "width": 11.15, "height": 9.45, "scaleX": 1, "scaleY": 1},
+      {"type": "Smoke_mk", "x": -39.9, "y": -0.55, "rotation": 0, "width": 12.4, "height": 11.4, "scaleX": 0.375, "scaleY": 0.375},
+      {"type": "BlackSmoke_mk", "x": 6.1, "y": 4.85, "rotation": 0.07814859797561219, "width": 33.7, "height": 11, "scaleX": 0.9999998901039302, "scaleY": 0.2763258057201186},
+      {"type": "Health_30", "x": -24.15, "y": -30.5, "rotation": 0, "width": 17.55, "height": 11.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "instance1318", "x": -2.25, "y": -9.9, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "value": "50hp"}
+      ]},
+      {"type": "Forward_br", "x": -0.65, "y": -41.6, "rotation": 0, "width": 14.25, "height": 4.8, "scaleX": 1, "scaleY": 1},
+      {"type": "dollars", "x": 58.25, "y": -41.75, "rotation": 0, "width": 17.75, "height": 28.8, "scaleX": 1, "scaleY": 1, "value": "10"}
+    ]},
+    {"type": "Car_Bike1", "x": 1557, "y": 330.95, "rotation": 0, "width": 151.95, "height": 73.75, "scaleX": 1, "scaleY": 1, "children": [
+      {"type": "sc_BikePart_04", "x": 6.7, "y": -0.3, "rotation": 0, "width": 14.4, "height": 12, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": -0.3, "y": 0.15, "rotation": 0, "width": 9, "height": 9, "scaleX": 0.89996337890625, "scaleY": 0.89996337890625}
+      ]},
+      {"type": "sc_BikePart01", "x": 23.05, "y": 11.35, "rotation": 0, "width": 22.4, "height": 22.4, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Circle_bd", "x": 0, "y": 0, "rotation": 0, "width": 20.8, "height": 20.8, "scaleX": 2.0833740234375, "scaleY": 2.0833740234375}
+      ]},
+      {"type": "sc_BikePart02", "x": 5.45, "y": -18.55, "rotation": 0, "width": 15.8, "height": 16.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 0, "y": -0.15, "rotation": -1.0592880362294483, "width": 15.8, "height": 16, "scaleX": 1.1927638434111225, "scaleY": 1.137391835368295}
+      ]},
+      {"type": "sc_BikePart01", "x": -24.55, "y": 11.95, "rotation": 0, "width": 24.8, "height": 24.8, "scaleX": 1.107147216796875, "scaleY": 1.107147216796875, "children": [
+        {"type": "Circle_bd", "x": 0, "y": 0, "rotation": 0, "width": 20.8, "height": 20.8, "scaleX": 2.0833740234375, "scaleY": 2.0833740234375}
+      ]},
+      {"type": "sc_BikePart03", "x": -23.75, "y": 4.9, "rotation": 0, "width": 26, "height": 17.1, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 0, "y": 0, "rotation": -1.1593981258182902, "width": 26, "height": 17.1, "scaleX": 0.7740583534893911, "scaleY": 2.496994472654747}
+      ]},
+      {"type": "sc_BikePart_05", "x": -8.6, "y": -0.25, "rotation": 0, "width": 24.8, "height": 17.2, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": -0.3, "y": 2.25, "rotation": 0.4922531032519572, "width": 19.5, "height": 17.2, "scaleX": 1.643426174153172, "scaleY": 1.0659871995219332}
+      ]},
+      {"type": "mini_blaster_moto", "x": 17.55, "y": -7.3, "rotation": 0, "width": 105, "height": 33.05, "scaleX": 1, "scaleY": 1, "gun": true, "children": [
+        {"type": "Mask_mk", "x": -20.55, "y": -16.6, "rotation": 0, "width": 12, "height": 14.25, "scaleX": 1, "scaleY": 1},
+        {"type": "lowerAngle_mk", "x": 0, "y": 0, "rotation": 0.17456594839694992, "width": 37.65, "height": 12, "scaleX": 0.9999993280505367, "scaleY": 0.9999993280505367},
+        {"type": "upperAngle_mk", "x": 0, "y": 0, "rotation": -0.2172790575401858, "width": 37.6, "height": 13.5, "scaleX": 0.9999991982473572, "scaleY": 0.9999991982473572},
+        {"type": "BlackSmoke_mk", "x": 22.05, "y": -3.15, "rotation": 0, "width": 5.2, "height": 4.85, "scaleX": 0.1583099365234375, "scaleY": 0.1583099365234375},
+        {"type": "damage", "x": -6.05, "y": -12.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "1"},
+        {"type": "rate", "x": 1.05, "y": -12.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "10"},
+        {"type": "pouse", "x": 8.15, "y": -12.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "10"},
+        {"type": "shots", "x": 15.25, "y": -12.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "1"},
+        {"type": "PlasmaEnemy", "x": 25.5, "y": -2.85, "rotation": 0, "width": 53, "height": 2.5, "scaleX": 1, "scaleY": 1}
+      ]},
+      {"type": "Wheel_Bike1", "x": -24.75, "y": 11.8, "rotation": 0, "width": 25.45, "height": 25.45, "scaleX": 0.8607940673828125, "scaleY": 0.8607940673828125},
+      {"type": "Wheel_Bike1", "x": 26.2, "y": 14.15, "rotation": 0, "width": 22.5, "height": 22.5, "scaleX": 0.7594146728515625, "scaleY": 0.7594146728515625},
+      {"type": "Corpus_Bike1", "x": -0.9, "y": 1.55, "rotation": 0, "width": 91.1, "height": 57.25, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "TurboFierPorsche", "x": -40, "y": -2.45, "rotation": 0.4269803565146601, "width": 23.6, "height": 16.45, "scaleX": 2.6165688219376193, "scaleY": 2.6165688219376193}
+      ]},
+      {"type": "Body_st", "x": -32.75, "y": -7.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 1.65, "y": -16.95, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 20.3, "y": -11.8, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 31.5, "y": -2.75, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 15.1, "y": 17.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -3.55, "y": 15.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -22.7, "y": 7.65, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Acc_10", "x": -36.2, "y": -33.75, "rotation": 0, "width": 19.8, "height": 11.65, "scaleX": 1, "scaleY": 1},
+      {"type": "Double_dr", "x": -0.9, "y": -34.4, "rotation": 0, "width": 15.2, "height": 6.6, "scaleX": 1, "scaleY": 1},
+      {"type": "Mass_0600kg", "x": 16.95, "y": -34.7, "rotation": 0, "width": 12.9, "height": 10.2, "scaleX": 1, "scaleY": 1},
+      {"type": "Computer_pl", "x": 35.55, "y": -34.9, "rotation": 0, "width": 9.25, "height": 11.25, "scaleX": 1, "scaleY": 1},
+      {"type": "Max_120", "x": 50.55, "y": -33.1, "rotation": 0, "width": 11.15, "height": 9.45, "scaleX": 1, "scaleY": 1},
+      {"type": "Smoke_mk", "x": -39.9, "y": -0.55, "rotation": 0, "width": 12.4, "height": 11.4, "scaleX": 0.375, "scaleY": 0.375},
+      {"type": "BlackSmoke_mk", "x": 6.1, "y": 4.85, "rotation": 0.07814859797561219, "width": 33.7, "height": 11, "scaleX": 0.9999998901039302, "scaleY": 0.2763258057201186},
+      {"type": "Health_30", "x": -24.15, "y": -30.5, "rotation": 0, "width": 17.55, "height": 11.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "instance1239", "x": -2.25, "y": -9.9, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "value": "50hp"}
+      ]},
+      {"type": "Forward_br", "x": -0.65, "y": -41.6, "rotation": 0, "width": 14.25, "height": 4.8, "scaleX": 1, "scaleY": 1},
+      {"type": "dollars", "x": 58.25, "y": -41.75, "rotation": 0, "width": 17.75, "height": 28.8, "scaleX": 1, "scaleY": 1, "value": "10"}
+    ]},
+    {"type": "Car_Lamborgini", "x": 3037.55, "y": 293.8, "rotation": 0.22609332180002106, "width": 214.5, "height": 85.4, "scaleX": 0.999997626172355, "scaleY": 0.999997626172355, "children": [
+      {"type": "sc_BikePart_05", "x": 6, "y": -0.85, "rotation": 0, "width": 24.8, "height": 17.2, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": -0.3, "y": 2.25, "rotation": 0.4922531032519572, "width": 19.5, "height": 17.2, "scaleX": 1.643426174153172, "scaleY": 1.0659871995219332}
+      ]},
+      {"type": "sc_BikePart_04", "x": -9.65, "y": -3.55, "rotation": 0, "width": 14.4, "height": 12, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": -0.3, "y": 0.15, "rotation": 0, "width": 9, "height": 9, "scaleX": 0.89996337890625, "scaleY": 0.89996337890625}
+      ]},
+      {"type": "sc_BikePart_04", "x": -22.4, "y": -6.25, "rotation": -1.5707963267948966, "width": 12, "height": 14.4, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": -0.3, "y": 0.15, "rotation": 0, "width": 9, "height": 9, "scaleX": 0.89996337890625, "scaleY": 0.89996337890625}
+      ]},
+      {"type": "sc_CarPart_10", "x": 11.4, "y": -20.7, "rotation": 0, "width": 37.6, "height": 20, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 0.1, "y": 0.05, "rotation": 0, "width": 30.7, "height": 12, "scaleX": 3.066650390625, "scaleY": 1.20001220703125}
+      ]},
+      {"type": "sc_CarPart_11", "x": 32.65, "y": 11.55, "rotation": 0, "width": 27.2, "height": 27.2, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Circle_bd", "x": 0.1, "y": 0.25, "rotation": 0, "width": 25, "height": 25, "scaleX": 2.5, "scaleY": 2.5}
+      ]},
+      {"type": "sc_CarPart_11", "x": -37.85, "y": 11, "rotation": 0, "width": 27.2, "height": 27.2, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Circle_bd", "x": 0.1, "y": 0.25, "rotation": 0, "width": 25, "height": 25, "scaleX": 2.5, "scaleY": 2.5}
+      ]},
+      {"type": "Uzi", "x": 2.5, "y": -18.7, "rotation": 0, "width": 159.85, "height": 45.3, "scaleX": 1, "scaleY": 1, "gun": true, "children": [
+        {"type": "Mask_mk", "x": -3.45, "y": -23.85, "rotation": 0, "width": 7.85, "height": 9.35, "scaleX": 0.656005859375, "scaleY": 0.656005859375},
+        {"type": "lowerAngle_mk", "x": -0.55, "y": -0.45, "rotation": 0.4071858790804282, "width": 36.45, "height": 19.85, "scaleX": 1.000004016786197, "scaleY": 1.000004016786197},
+        {"type": "upperAngle_mk", "x": -0.65, "y": 0, "rotation": 3.0717600424340623, "width": 37.55, "height": 8.2, "scaleX": 0.9999808678901616, "scaleY": 0.9999808678901616},
+        {"type": "damage", "x": -6.1, "y": -16.45, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "1"},
+        {"type": "rate", "x": 1, "y": -16.45, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "5"},
+        {"type": "pouse", "x": 8.1, "y": -16.45, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "7"},
+        {"type": "shots", "x": 15.2, "y": -16.45, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "2"},
+        {"type": "BlackSmoke_mk", "x": 28.95, "y": -5.3, "rotation": 0, "width": 5.2, "height": 4.85, "scaleX": 0.1583099365234375, "scaleY": 0.1583099365234375},
+        {"type": "Trace_mc", "x": 81.1, "y": -6.25, "rotation": 0, "width": 43, "height": 10, "scaleX": 1, "scaleY": 1}
+      ]},
+      {"type": "Wheel_Lamborgini", "x": 32.4, "y": 11.25, "rotation": 0, "width": 27.2, "height": 27.2, "scaleX": 1, "scaleY": 1},
+      {"type": "Corpus_Lamborgini", "x": 0, "y": -2.3, "rotation": 0, "width": 150.2, "height": 45.7, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "TurboFierPorsche", "x": -64.6, "y": 9.4, "rotation": 0.0648200093519836, "width": 33, "height": 13.4, "scaleX": 3.785704459421226, "scaleY": 3.785704459421226}
+      ]},
+      {"type": "Wheel_Lamborgini", "x": -38.1, "y": 10.75, "rotation": 0, "width": 27.2, "height": 27.2, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -60.65, "y": -7.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -36.65, "y": -17, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 13.6, "y": -14.8, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 60.45, "y": 2.6, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 62.85, "y": 16, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -48.7, "y": 14.5, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Acc_05", "x": -48.15, "y": -30.85, "rotation": 0, "width": 18.8, "height": 11.6, "scaleX": 1, "scaleY": 1},
+      {"type": "Back_dr", "x": -10.35, "y": -28.65, "rotation": 0, "width": 14.9, "height": 6.6, "scaleX": 1, "scaleY": 1},
+      {"type": "Mass_1200kg", "x": 5, "y": -28.95, "rotation": 0, "width": 12.9, "height": 10.2, "scaleX": 1, "scaleY": 1},
+      {"type": "Computer_pl", "x": 23.6, "y": -29.15, "rotation": 0, "width": 9.25, "height": 11.25, "scaleX": 1, "scaleY": 1},
+      {"type": "Max_080", "x": 41.45, "y": -26.15, "rotation": 0, "width": 11.15, "height": 9.45, "scaleX": 1, "scaleY": 1},
+      {"type": "Smoke_mk", "x": -64.25, "y": 10.45, "rotation": 0, "width": 12.4, "height": 11.4, "scaleX": 0.375, "scaleY": 0.375},
+      {"type": "BlackSmoke_mk", "x": -41.25, "y": -6.95, "rotation": 0, "width": 33.1, "height": 8.4, "scaleX": 1, "scaleY": 0.2763214111328125},
+      {"type": "Back_br", "x": -10.7, "y": -33.95, "rotation": 0, "width": 13.9, "height": 4.8, "scaleX": 1, "scaleY": 1},
+      {"type": "Health_100", "x": -37.2, "y": -27.55, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "instance1159", "x": -2.05, "y": -9.1, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "value": "100hp"}
+      ]},
+      {"type": "Health_50", "x": -33.45, "y": -27.55, "rotation": 0, "width": 17.55, "height": 11.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "instance1162", "x": -2.25, "y": -9.9, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "value": "50hp"}
+      ]},
+      {"type": "dollars", "x": 49.1, "y": -35, "rotation": 0, "width": 28.9, "height": 15.4, "scaleX": 1, "scaleY": 1, "value": "60"}
+    ]},
+    {"type": "Car_SpyCar", "x": 90, "y": 292, "rotation": 0.2608406498067209, "width": 163.05, "height": 79.95, "scaleX": 0.9999967713322523, "scaleY": 0.9999967713322523, "children": [
+      {"type": "Wheel_SpyCar", "x": -32.45, "y": 7.75, "rotation": 0, "width": 25, "height": 25, "scaleX": 1, "scaleY": 1},
+      {"type": "Wheel_SpyCar", "x": 39.6, "y": 9, "rotation": 0, "width": 22.4, "height": 22.4, "scaleX": 0.8979949951171875, "scaleY": 0.8979949951171875},
+      {"type": "Corpus_SpyCar", "x": 0, "y": 0, "rotation": 0, "width": 162.15, "height": 52.65, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "TurboFierPorsche", "x": -67.8, "y": -2.5, "rotation": 0, "width": 32.35, "height": 11.35, "scaleX": 3.78570556640625, "scaleY": 3.78570556640625},
+        {"type": "maincar_turbo_mc_142", "x": -60.7, "y": -13.75, "rotation": 0, "width": 47.6, "height": 22.55, "scaleX": 1, "scaleY": 1},
+        {"type": "ac_Burning", "x": -10.7, "y": -14.6, "rotation": 0, "width": 41.85, "height": 24.95, "scaleX": 0.5480804443359375, "scaleY": 0.5480804443359375},
+        {"type": "ac_Burning", "x": -58.35, "y": -22.45, "rotation": -0.25389113094215915, "width": 31.1, "height": 23.05, "scaleX": 0.3643249042127064, "scaleY": 0.3643249042127064},
+        {"type": "ac_Burning", "x": -15.4, "y": -34.9, "rotation": 2.841727106433487, "width": 31.45, "height": 24.05, "scaleX": 0.36432624626603705, "scaleY": 0.36432624626603705},
+        {"type": "ac_Burning", "x": 45.25, "y": -26.15, "rotation": 3.063444055614181, "width": 29, "height": 18.7, "scaleX": 0.364332119927948, "scaleY": 0.364332119927948}
+      ]},
+      {"type": "Body_st", "x": -54.15, "y": -6.55, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -31.85, "y": -12.95, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -2.65, "y": -19.7, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 22.45, "y": -11.7, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 45.35, "y": -9.05, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 61.6, "y": -2.15, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -52.9, "y": 9.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Acc_05", "x": -30.15, "y": -29.75, "rotation": 0, "width": 18.8, "height": 11.6, "scaleX": 1, "scaleY": 1},
+      {"type": "Back_dr", "x": 5.15, "y": -30.4, "rotation": 0, "width": 14.9, "height": 6.6, "scaleX": 1, "scaleY": 1},
+      {"type": "Mass_1200kg", "x": 23, "y": -30.7, "rotation": 0, "width": 12.9, "height": 10.2, "scaleX": 1, "scaleY": 1},
+      {"type": "User_pl", "x": 41.6, "y": -30.9, "rotation": 0, "width": 15.45, "height": 10.45, "scaleX": 1, "scaleY": 1},
+      {"type": "Max_120", "x": 59.45, "y": -27.9, "rotation": 0, "width": 11.15, "height": 9.45, "scaleX": 1, "scaleY": 1},
+      {"type": "Smoke_mk", "x": -61.7, "y": 7.2, "rotation": 0, "width": 12.4, "height": 11.4, "scaleX": 0.375, "scaleY": 0.375},
+      {"type": "BlackSmoke_mk", "x": 45.15, "y": -6.8, "rotation": 0.07814859797561219, "width": 33.7, "height": 11, "scaleX": 0.9999998901039302, "scaleY": 0.2763258057201186},
+      {"type": "Body_st", "x": 53.4, "y": 7.2, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1}
+    ]}
+  ]
+}

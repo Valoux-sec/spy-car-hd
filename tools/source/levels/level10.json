@@ -1,0 +1,1552 @@
+{
+  "ground": [
+    {"type": "box", "x": 1096.6, "y": 440, "width": 834.4, "rotation": 0},
+    {"type": "box", "x": 2450, "y": 438.15, "width": 522.2, "rotation": -0.004486094856238476},
+    {"type": "box", "x": 3118.75, "y": 423.55, "width": 148.1, "rotation": -0.08731706266042798},
+    {"type": "box", "x": 3492.4, "y": 346.55, "width": 73.05, "rotation": -0.37756433722380384},
+    {"type": "box", "x": 3327.1, "y": 394.85, "width": 121.95, "rotation": -0.2132307863671563},
+    {"type": "box", "x": 3573.95, "y": 307.1, "width": 30.05, "rotation": -0.6200123975941104},
+    {"type": "circle", "x": 3631.35, "y": 334.05, "radius": 64.25},
+    {"type": "box", "x": 3683.9, "y": 288.3, "width": 28.75, "rotation": 0.05581959013195182},
+    {"type": "box", "x": 5340.5, "y": 449.45, "width": 512.55, "rotation": 0},
+    {"type": "box", "x": 5913.25, "y": 448.3, "width": 72.675, "rotation": -0.02142007096361632},
+    {"type": "box", "x": 6238, "y": 442.15, "width": 259.825, "rotation": -0.02142007096361632},
+    {"type": "box", "x": 6709.5, "y": 438.8, "width": 218.225, "rotation": 0.007812383057747446},
+    {"type": "circle", "x": 7205, "y": 443, "radius": 103},
+    {"type": "box", "x": 7397.5, "y": 351.05, "width": 205.575, "rotation": 0},
+    {"type": "box", "x": 7621.35, "y": 350, "width": 26.8, "rotation": -0.04999179471853142},
+    {"type": "circle", "x": 7743.4, "y": 404.65, "radius": 85.75},
+    {"type": "box", "x": 7688, "y": 339.25, "width": 44.2, "rotation": -0.22100082516357153},
+    {"type": "box", "x": 8203.95, "y": 350.75, "width": 145.1, "rotation": -0.007766576686998082},
+    {"type": "circle", "x": 8519.3, "y": 406.65, "radius": 59.15},
+    {"type": "circle", "x": 9770.65, "y": 459.55, "radius": 82.6},
+    {"type": "box", "x": 9878.9, "y": 423.55, "width": 27.3, "rotation": 0.21809371851764106},
+    {"type": "box", "x": 10268.5, "y": 422.75, "width": 390.325, "rotation": -0.012358931670730721},
+    {"type": "box", "x": 10683.15, "y": 422.35, "width": 27.2, "rotation": 0.16435192666816903},
+    {"type": "circle", "x": 10692.65, "y": 491.35, "radius": 73.45},
+    {"type": "box", "x": 10751.65, "y": 454.75, "width": 25.35, "rotation": 0.6191327554860574},
+    {"type": "box", "x": 12548, "y": 616.3, "width": 177.9, "rotation": -0.010833206682224324},
+    {"type": "circle", "x": 15057.35, "y": 500.4, "radius": 76.5},
+    {"type": "circle", "x": 16612.8, "y": 453.4, "radius": 66.3},
+    {"type": "box", "x": 17687.9, "y": 423.65, "width": 373.875, "rotation": 0.01351847200935122},
+    {"type": "circle", "x": 19917.1, "y": 532.6, "radius": 107.1},
+    {"type": "box", "x": 19832.6, "y": 459.85, "width": 61.9, "rotation": -0.33540196979399634},
+    {"type": "box", "x": 20849.1, "y": 494.95, "width": 669.475, "rotation": 0.01104679220164868},
+    {"type": "circle", "x": 21942.45, "y": 541.5, "radius": 69.35},
+    {"type": "box", "x": 23022.75, "y": 457.25, "width": 601.5, "rotation": -0.045455099801581446},
+    {"type": "circle", "x": 28650.55, "y": 420.05, "radius": 73.45},
+    {"type": "box", "x": 28783.4, "y": 400.05, "width": 105.75, "rotation": 0.3376315682586107},
+    {"type": "box", "x": 29193.55, "y": 422.3, "width": 368.15, "rotation": -0.007797203039533994},
+    {"type": "box", "x": -45.45, "y": 361.35, "width": 344.675, "rotation": 0.24372877453852576},
+    {"type": "box", "x": 3922.6, "y": 289.9, "width": 246.375, "rotation": 0},
+    {"type": "circle", "x": 4173.35, "y": 1073.7, "radius": 790.55},
+    {"type": "box", "x": 4605.65, "y": 390.6, "width": 150, "rotation": 0.260641445357183},
+    {"type": "box", "x": 4780.6, "y": 434.75, "width": 74.3, "rotation": 0.19638016720189796},
+    {"type": "box", "x": 7025.6, "y": 408.4, "width": 143.375, "rotation": -0.33779455371732353},
+    {"type": "box", "x": 7907.6, "y": 341, "width": 161.625, "rotation": 0.06740274297714247},
+    {"type": "box", "x": 8659.55, "y": 378.25, "width": 136.125, "rotation": 0.15725992868528801},
+    {"type": "box", "x": 9041.6, "y": 409.85, "width": 329.325, "rotation": 0.0475105275309046},
+    {"type": "box", "x": 9465.25, "y": 423.6, "width": 163.65, "rotation": -0.012770922691365977},
+    {"type": "box", "x": 9684.05, "y": 406.5, "width": 66.7, "rotation": -0.24792059009431047},
+    {"type": "box", "x": 9829.15, "y": 406.9, "width": 34.025, "rotation": 0.40933238691903207},
+    {"type": "box", "x": 10908.55, "y": 488, "width": 176.75, "rotation": 0.13376365733584591},
+    {"type": "box", "x": 11392.65, "y": 509.95, "width": 353.575, "rotation": 0},
+    {"type": "box", "x": 12004.65, "y": 530.6, "width": 262.275, "rotation": 0.07754192987929213},
+    {"type": "box", "x": 12978.6, "y": 602.7, "width": 281.75, "rotation": -0.04784555319603657},
+    {"type": "box", "x": 13401.6, "y": 569.35, "width": 176.85, "rotation": -0.13517220323638882},
+    {"type": "box", "x": 13926.65, "y": 511.4, "width": 352.525, "rotation": -0.09829967267980574},
+    {"type": "box", "x": 14882.6, "y": 450.3, "width": 162.5, "rotation": -0.09523117847181645},
+    {"type": "box", "x": 15295.55, "y": 437.95, "width": 235.675, "rotation": 0.017454357784379326},
+    {"type": "box", "x": 15883.65, "y": 436.05, "width": 393.6, "rotation": -0.016569655670255003},
+    {"type": "box", "x": 16406.65, "y": 415.9, "width": 195.3, "rotation": -0.0956998948236704},
+    {"type": "box", "x": 17016.55, "y": 408.05, "width": 402.075, "rotation": 0.029745911479531043},
+    {"type": "box", "x": 18301.65, "y": 426.7, "width": 248.175, "rotation": -0.007781756705211534},
+    {"type": "box", "x": 19003.7, "y": 442.95, "width": 455.825, "rotation": 0.03957590537912252},
+    {"type": "box", "x": 19254.65, "y": 456.45, "width": 235.675, "rotation": 0.02138944461108041},
+    {"type": "box", "x": 19633.7, "y": 469.05, "width": 151.725, "rotation": 0.04881973752278755},
+    {"type": "box", "x": 19785.55, "y": 471.7, "width": 35.8, "rotation": -0.1611276375364101},
+    {"type": "box", "x": 23844.65, "y": 411.3, "width": 234.85, "rotation": -0.08666591977390362},
+    {"type": "box", "x": 24372.2, "y": 372.3, "width": 304.075, "rotation": -0.06466794285374008},
+    {"type": "box", "x": 25026.6, "y": 353.15, "width": 353.575, "rotation": 0},
+    {"type": "box", "x": 25728.75, "y": 360.7, "width": 353.625, "rotation": 0.02138944461108041},
+    {"type": "box", "x": 26422.75, "y": 372.7, "width": 353.625, "rotation": 0.01234375165251727},
+    {"type": "box", "x": 27112.65, "y": 362.55, "width": 353.525, "rotation": -0.043444945810789636},
+    {"type": "box", "x": 27815.65, "y": 351.6, "width": 353.625, "rotation": 0.01234375165251727},
+    {"type": "box", "x": 28405.65, "y": 356.45, "width": 255.575, "rotation": 0},
+    {"type": "box", "x": 29649.7, "y": 414.05, "width": 97.8, "rotation": -0.06899744383788191},
+    {"type": "box", "x": 30095.15, "y": 407.45, "width": 353.575, "rotation": 0},
+    {"type": "box", "x": 30639.6, "y": 390.7, "width": 219.325, "rotation": -0.08701426124448597},
+    {"type": "box", "x": 31205.95, "y": 372.35, "width": 353.575, "rotation": 0},
+    {"type": "box", "x": 6925.95, "y": 434.55, "width": 76.55, "rotation": -0.1567986691844863},
+    {"type": "box", "x": 8431.7, "y": 353, "width": 86.3, "rotation": 0.03960626541554942},
+    {"type": "box", "x": 12385.25, "y": 586.4, "width": 124.25, "rotation": 0.28336273682941204},
+    {"type": "box", "x": 12489.6, "y": 613.5, "width": 31.55, "rotation": 0.15219512892417533},
+    {"type": "box", "x": 14545.85, "y": 467.85, "width": 270.625, "rotation": -0.03500458936800151},
+    {"type": "box", "x": 20069.65, "y": 466.5, "width": 119.5, "rotation": 0.183475287507701},
+    {"type": "box", "x": 21729.85, "y": 491.85, "width": 223.05, "rotation": -0.04719094820009509},
+    {"type": "box", "x": 22199.4, "y": 484.6, "width": 238.575, "rotation": 0},
+    {"type": "box", "x": 28852.7, "y": 420.9, "width": 27.25, "rotation": 0.1782040927621072},
+    {"type": "box", "x": 35882.25, "y": 487, "width": 50.975, "rotation": -2.8973035499579147},
+    {"type": "box", "x": 35802.45, "y": 460.65, "width": 49.45, "rotation": -2.7438756437651417},
+    {"type": "box", "x": 35742.1, "y": 436.25, "width": 19.65, "rotation": -2.775857278979794},
+    {"type": "box", "x": 36506.15, "y": 498.6, "width": 583.3, "rotation": -3.140722865177773},
+    {"type": "box", "x": 32273.1, "y": 373, "width": 723.3, "rotation": -3.14070768515956},
+    {"type": "box", "x": 35310.75, "y": 430.05, "width": 418.675, "rotation": 0},
+    {"type": "box", "x": 33337.15, "y": 365.35, "width": 353.625, "rotation": -0.025308818787350022},
+    {"type": "circle", "x": 34149.75, "y": 526.95, "radius": 235.4},
+    {"type": "box", "x": 33894.15, "y": 330.2, "width": 229.25, "rotation": -0.13058490825872734},
+    {"type": "box", "x": 34555, "y": 369.05, "width": 349.375, "rotation": 0.17364822308530864},
+    {"type": "box", "x": 5314.35, "y": 207.6, "width": 1469.25, "rotation": 0}
+  ],
+  "decor": [
+    {"type": "sign_smokoko", "x": 7811, "y": 260, "rotation": 0, "width": 523.25, "height": 409.05},
+    {"type": "decor1_01", "x": 22229, "y": 70, "rotation": 0, "width": 633.5, "height": 847.5},
+    {"type": "finish_sign", "x": 35469, "y": 380, "rotation": 0, "width": 168, "height": 144}
+  ],
+  "decor2": [
+    {"type": "bridge_01", "x": 4586, "y": 206, "rotation": 0, "width": 1487, "height": 874, "scaleX": 0.8, "scaleY": 0.8},
+    {"type": "bridge_01", "x": 6041, "y": 206, "rotation": 0, "width": 1487, "height": 874, "scaleX": -0.8, "scaleY": 0.8}
+  ],
+  "objects": [
+    {"type": "ImpulseArrow_mk", "x": 27431.9, "y": 41.85, "rotation": -1.5613972323596799, "width": 40.35, "height": 194.25, "scaleX": 1.8430073991490128, "scaleY": 1.8430073991490128, "realWidth": 193.85, "realHeight": 38.5},
+    {"type": "it_BOX", "x": 27424.8, "y": 43.65, "rotation": 0, "width": 67.4, "height": 61.8, "scaleX": 0.6045379638671875, "scaleY": 0.6045379638671875, "realWidth": 67.4, "realHeight": 61.8, "children": [
+      {"type": "Mask_mk", "x": 2.95, "y": 0.5, "rotation": 0, "width": 12, "height": 14.25, "scaleX": 1, "scaleY": 1},
+      {"type": "sc_boxscarp01", "x": -16.8, "y": -26.3, "rotation": 0, "width": 66.9, "height": 49.55, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": -0.65, "y": 0.35, "rotation": 0, "width": 40, "height": 40, "scaleX": 4, "scaleY": 4}
+      ]},
+      {"type": "sc_boxscarp02", "x": 25.95, "y": -32.05, "rotation": 0, "width": 49.1, "height": 38.05, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 5.35, "y": -6.65, "rotation": 0, "width": 32, "height": 16.1, "scaleX": 3.1999969482421875, "scaleY": 1.60797119140625}
+      ]},
+      {"type": "sc_boxscarp003", "x": 0, "y": 6, "rotation": 0, "width": 101, "height": 85.7, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": -0.65, "y": 1.35, "rotation": 0, "width": 86, "height": 30, "scaleX": 8.600006103515625, "scaleY": 3}
+      ]},
+      {"type": "sc_boxscarp004", "x": 10.25, "y": 27.9, "rotation": 0, "width": 80.5, "height": 41.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 2.35, "y": 0.35, "rotation": 0, "width": 70, "height": 30, "scaleX": 7, "scaleY": 3}
+      ]},
+      {"type": "sc_boxscarp005", "x": -42, "y": 20.85, "rotation": 0, "width": 10.4, "height": 51.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 0.35, "y": 0.35, "rotation": 0, "width": 10, "height": 38, "scaleX": 1, "scaleY": 3.79998779296875}
+      ]},
+      {"type": "Mask_mk", "x": 1.05, "y": -0.55, "rotation": 0, "width": 12, "height": 14.25, "scaleX": 1, "scaleY": 1},
+      {"type": "Mask_mk", "x": 0.45, "y": 1.75, "rotation": 0, "width": 12, "height": 14.25, "scaleX": 1, "scaleY": 1},
+      {"type": "Rect_bd", "x": -0.05, "y": 0, "rotation": 0, "width": 93.8, "height": 93.8, "scaleX": 9.379928588867188, "scaleY": 9.379928588867188},
+      {"type": "Health_20", "x": 42.15, "y": -40.7, "rotation": 0, "width": 17.55, "height": 11.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "instance4662", "x": -2.25, "y": -9.9, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "value": "20hp"}
+      ]},
+      {"type": "Health_5", "x": 45.65, "y": -40.7, "rotation": 0, "width": 17.55, "height": 11.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "instance4665", "x": -2.25, "y": -9.9, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "value": "5hp"}
+      ]}
+    ]},
+    {"type": "ImpulseArrow_mk", "x": 25846.3, "y": 239.35, "rotation": -1.5613972323596799, "width": 40.35, "height": 194.25, "scaleX": 1.8430073991490128, "scaleY": 1.8430073991490128, "realWidth": 193.85, "realHeight": 38.5},
+    {"type": "it_BOX", "x": 25839.2, "y": 241.15, "rotation": 0, "width": 67.4, "height": 61.8, "scaleX": 0.6045379638671875, "scaleY": 0.6045379638671875, "realWidth": 67.4, "realHeight": 61.8, "children": [
+      {"type": "Mask_mk", "x": 2.95, "y": 0.5, "rotation": 0, "width": 12, "height": 14.25, "scaleX": 1, "scaleY": 1},
+      {"type": "sc_boxscarp01", "x": -16.8, "y": -26.3, "rotation": 0, "width": 66.9, "height": 49.55, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": -0.65, "y": 0.35, "rotation": 0, "width": 40, "height": 40, "scaleX": 4, "scaleY": 4}
+      ]},
+      {"type": "sc_boxscarp02", "x": 25.95, "y": -32.05, "rotation": 0, "width": 49.1, "height": 38.05, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 5.35, "y": -6.65, "rotation": 0, "width": 32, "height": 16.1, "scaleX": 3.1999969482421875, "scaleY": 1.60797119140625}
+      ]},
+      {"type": "sc_boxscarp003", "x": 0, "y": 6, "rotation": 0, "width": 101, "height": 85.7, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": -0.65, "y": 1.35, "rotation": 0, "width": 86, "height": 30, "scaleX": 8.600006103515625, "scaleY": 3}
+      ]},
+      {"type": "sc_boxscarp004", "x": 10.25, "y": 27.9, "rotation": 0, "width": 80.5, "height": 41.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 2.35, "y": 0.35, "rotation": 0, "width": 70, "height": 30, "scaleX": 7, "scaleY": 3}
+      ]},
+      {"type": "sc_boxscarp005", "x": -42, "y": 20.85, "rotation": 0, "width": 10.4, "height": 51.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 0.35, "y": 0.35, "rotation": 0, "width": 10, "height": 38, "scaleX": 1, "scaleY": 3.79998779296875}
+      ]},
+      {"type": "Mask_mk", "x": 1.05, "y": -0.55, "rotation": 0, "width": 12, "height": 14.25, "scaleX": 1, "scaleY": 1},
+      {"type": "Mask_mk", "x": 0.45, "y": 1.75, "rotation": 0, "width": 12, "height": 14.25, "scaleX": 1, "scaleY": 1},
+      {"type": "Rect_bd", "x": -0.05, "y": 0, "rotation": 0, "width": 93.8, "height": 93.8, "scaleX": 9.379928588867188, "scaleY": 9.379928588867188},
+      {"type": "Health_20", "x": 42.15, "y": -40.7, "rotation": 0, "width": 17.55, "height": 11.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "instance4622", "x": -2.25, "y": -9.9, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "value": "20hp"}
+      ]},
+      {"type": "Health_5", "x": 45.65, "y": -40.7, "rotation": 0, "width": 17.55, "height": 11.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "instance4625", "x": -2.25, "y": -9.9, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "value": "5hp"}
+      ]}
+    ]},
+    {"type": "ImpulseArrow_mk", "x": 25100.7, "y": 264.3, "rotation": -1.5613972323596799, "width": 40.35, "height": 194.25, "scaleX": 1.8430073991490128, "scaleY": 1.8430073991490128, "realWidth": 193.85, "realHeight": 38.5},
+    {"type": "it_BOX", "x": 25093.6, "y": 266.1, "rotation": 0, "width": 67.4, "height": 61.8, "scaleX": 0.6045379638671875, "scaleY": 0.6045379638671875, "realWidth": 67.4, "realHeight": 61.8, "children": [
+      {"type": "Mask_mk", "x": 2.95, "y": 0.5, "rotation": 0, "width": 12, "height": 14.25, "scaleX": 1, "scaleY": 1},
+      {"type": "sc_boxscarp01", "x": -16.8, "y": -26.3, "rotation": 0, "width": 66.9, "height": 49.55, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": -0.65, "y": 0.35, "rotation": 0, "width": 40, "height": 40, "scaleX": 4, "scaleY": 4}
+      ]},
+      {"type": "sc_boxscarp02", "x": 25.95, "y": -32.05, "rotation": 0, "width": 49.1, "height": 38.05, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 5.35, "y": -6.65, "rotation": 0, "width": 32, "height": 16.1, "scaleX": 3.1999969482421875, "scaleY": 1.60797119140625}
+      ]},
+      {"type": "sc_boxscarp003", "x": 0, "y": 6, "rotation": 0, "width": 101, "height": 85.7, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": -0.65, "y": 1.35, "rotation": 0, "width": 86, "height": 30, "scaleX": 8.600006103515625, "scaleY": 3}
+      ]},
+      {"type": "sc_boxscarp004", "x": 10.25, "y": 27.9, "rotation": 0, "width": 80.5, "height": 41.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 2.35, "y": 0.35, "rotation": 0, "width": 70, "height": 30, "scaleX": 7, "scaleY": 3}
+      ]},
+      {"type": "sc_boxscarp005", "x": -42, "y": 20.85, "rotation": 0, "width": 10.4, "height": 51.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 0.35, "y": 0.35, "rotation": 0, "width": 10, "height": 38, "scaleX": 1, "scaleY": 3.79998779296875}
+      ]},
+      {"type": "Mask_mk", "x": 1.05, "y": -0.55, "rotation": 0, "width": 12, "height": 14.25, "scaleX": 1, "scaleY": 1},
+      {"type": "Mask_mk", "x": 0.45, "y": 1.75, "rotation": 0, "width": 12, "height": 14.25, "scaleX": 1, "scaleY": 1},
+      {"type": "Rect_bd", "x": -0.05, "y": 0, "rotation": 0, "width": 93.8, "height": 93.8, "scaleX": 9.379928588867188, "scaleY": 9.379928588867188},
+      {"type": "Health_20", "x": 42.15, "y": -40.7, "rotation": 0, "width": 17.55, "height": 11.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "instance4582", "x": -2.25, "y": -9.9, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "value": "20hp"}
+      ]},
+      {"type": "Health_5", "x": 45.65, "y": -40.7, "rotation": 0, "width": 17.55, "height": 11.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "instance4585", "x": -2.25, "y": -9.9, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "value": "5hp"}
+      ]}
+    ]},
+    {"type": "ImpulseArrow_mk", "x": 24961.6, "y": 285.45, "rotation": -1.5613972323596799, "width": 40.35, "height": 194.25, "scaleX": 1.8430073991490128, "scaleY": 1.8430073991490128, "realWidth": 193.85, "realHeight": 38.5},
+    {"type": "it_BOX", "x": 24954.5, "y": 287.25, "rotation": 0, "width": 67.4, "height": 61.8, "scaleX": 0.6045379638671875, "scaleY": 0.6045379638671875, "realWidth": 67.4, "realHeight": 61.8, "children": [
+      {"type": "Mask_mk", "x": 2.95, "y": 0.5, "rotation": 0, "width": 12, "height": 14.25, "scaleX": 1, "scaleY": 1},
+      {"type": "sc_boxscarp01", "x": -16.8, "y": -26.3, "rotation": 0, "width": 66.9, "height": 49.55, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": -0.65, "y": 0.35, "rotation": 0, "width": 40, "height": 40, "scaleX": 4, "scaleY": 4}
+      ]},
+      {"type": "sc_boxscarp02", "x": 25.95, "y": -32.05, "rotation": 0, "width": 49.1, "height": 38.05, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 5.35, "y": -6.65, "rotation": 0, "width": 32, "height": 16.1, "scaleX": 3.1999969482421875, "scaleY": 1.60797119140625}
+      ]},
+      {"type": "sc_boxscarp003", "x": 0, "y": 6, "rotation": 0, "width": 101, "height": 85.7, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": -0.65, "y": 1.35, "rotation": 0, "width": 86, "height": 30, "scaleX": 8.600006103515625, "scaleY": 3}
+      ]},
+      {"type": "sc_boxscarp004", "x": 10.25, "y": 27.9, "rotation": 0, "width": 80.5, "height": 41.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 2.35, "y": 0.35, "rotation": 0, "width": 70, "height": 30, "scaleX": 7, "scaleY": 3}
+      ]},
+      {"type": "sc_boxscarp005", "x": -42, "y": 20.85, "rotation": 0, "width": 10.4, "height": 51.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 0.35, "y": 0.35, "rotation": 0, "width": 10, "height": 38, "scaleX": 1, "scaleY": 3.79998779296875}
+      ]},
+      {"type": "Mask_mk", "x": 1.05, "y": -0.55, "rotation": 0, "width": 12, "height": 14.25, "scaleX": 1, "scaleY": 1},
+      {"type": "Mask_mk", "x": 0.45, "y": 1.75, "rotation": 0, "width": 12, "height": 14.25, "scaleX": 1, "scaleY": 1},
+      {"type": "Rect_bd", "x": -0.05, "y": 0, "rotation": 0, "width": 93.8, "height": 93.8, "scaleX": 9.379928588867188, "scaleY": 9.379928588867188},
+      {"type": "Health_20", "x": 42.15, "y": -40.7, "rotation": 0, "width": 17.55, "height": 11.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "instance4542", "x": -2.25, "y": -9.9, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "value": "20hp"}
+      ]},
+      {"type": "Health_5", "x": 45.65, "y": -40.7, "rotation": 0, "width": 17.55, "height": 11.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "instance4545", "x": -2.25, "y": -9.9, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "value": "5hp"}
+      ]}
+    ]},
+    {"type": "it_Barrel2", "x": 32546, "y": 339.8, "rotation": 1.5707963267948966, "width": 100.5, "height": 53.2, "scaleX": 0.7406005859375, "scaleY": 0.7406005859375, "realWidth": 53.2, "realHeight": 100.5, "children": [
+      {"type": "Rect_bd", "x": 0.35, "y": 1.35, "rotation": 0, "width": 58, "height": 126, "scaleX": 5.800018310546875, "scaleY": 12.600021362304688}
+    ]},
+    {"type": "it_tramp_7_static", "x": 32423.95, "y": 339.8, "rotation": 0, "width": 102.2, "height": 52.55, "scaleX": 1, "scaleY": 1, "realWidth": 102.2, "realHeight": 52.55, "children": [
+      {"type": "Body_st", "x": -46.65, "y": 23.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 46.35, "y": -21.25, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 45.85, "y": 22.05, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "it_Barrel2", "x": 31027.2, "y": 339.8, "rotation": 1.5707963267948966, "width": 100.5, "height": 53.2, "scaleX": 0.7406005859375, "scaleY": 0.7406005859375, "realWidth": 53.2, "realHeight": 100.5, "children": [
+      {"type": "Rect_bd", "x": 0.35, "y": 1.35, "rotation": 0, "width": 58, "height": 126, "scaleX": 5.800018310546875, "scaleY": 12.600021362304688}
+    ]},
+    {"type": "it_tramp_7_static", "x": 30905.15, "y": 339.8, "rotation": 0, "width": 102.2, "height": 52.55, "scaleX": 1, "scaleY": 1, "realWidth": 102.2, "realHeight": 52.55, "children": [
+      {"type": "Body_st", "x": -46.65, "y": 23.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 46.35, "y": -21.25, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 45.85, "y": 22.05, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "it_Brick_02", "x": 28068, "y": 303.15, "rotation": 0, "width": 35.4, "height": 16.45, "scaleX": 1, "scaleY": 1, "realWidth": 35.4, "realHeight": 16.45, "children": [
+      {"type": "Mask_mk", "x": -0.85, "y": 0.4, "rotation": 0, "width": 6.15, "height": 7.25, "scaleX": 0.508575439453125, "scaleY": 0.508575439453125},
+      {"type": "Rect_bd", "x": 0.05, "y": 0.05, "rotation": 0, "width": 30.5, "height": 11.5, "scaleX": 3.04718017578125, "scaleY": 1.149993896484375},
+      {"type": "Mass_0001kg", "x": 12.55, "y": 3.45, "rotation": 0, "width": 5.4, "height": 4.3, "scaleX": 0.420166015625, "scaleY": 0.420166015625},
+      {"type": "Health_20", "x": 12.3, "y": -5.4, "rotation": 0, "width": 6.4, "height": 4.35, "scaleX": 0.364410400390625, "scaleY": 0.364410400390625, "children": [
+        {"type": "instance4431", "x": -2.25, "y": -9.9, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "value": "20hp"}
+      ]},
+      {"type": "Mask_mk", "x": -0.65, "y": 0.5, "rotation": 0, "width": 4.45, "height": 5.3, "scaleX": 0.371429443359375, "scaleY": 0.371429443359375},
+      {"type": "Mask_mk", "x": 0.05, "y": -0.3, "rotation": 0, "width": 4.15, "height": 5, "scaleX": 0.34857177734375, "scaleY": 0.34857177734375},
+      {"type": "sc_Brick_part3", "x": -0.95, "y": -5.95, "rotation": 0, "width": 12.4, "height": 7.95, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": 0.85, "y": 0.7, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": 9.85, "y": 5.3, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": 0.85, "y": 5.3, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875}
+      ]},
+      {"type": "sc_Brick_part", "x": 6.8, "y": 0.2, "rotation": 0, "width": 12.55, "height": 10.15, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": -2.6, "y": -5.7, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375},
+        {"type": "Body_mk", "x": 7.25, "y": -5.45, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375},
+        {"type": "Body_mk", "x": 7.25, "y": 1.3, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375}
+      ]},
+      {"type": "sc_Brick_part2", "x": 6.95, "y": -0.25, "rotation": 0, "width": 18.3, "height": 14.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": -3.65, "y": -5.6, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": 7.5, "y": 5.85, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": -7.4, "y": 5.85, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875}
+      ]},
+      {"type": "sc_Brick_part3", "x": -0.45, "y": 5.8, "rotation": 3.141592653589793, "width": 12.4, "height": 7.95, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": 0.85, "y": 0.7, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": 9.85, "y": 5.3, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": 0.85, "y": 5.3, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875}
+      ]},
+      {"type": "sc_Brick_part", "x": -8.2, "y": -0.35, "rotation": 3.141592653589793, "width": 12.55, "height": 10.15, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": -2.6, "y": -5.7, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375},
+        {"type": "Body_mk", "x": 7.25, "y": -5.45, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375},
+        {"type": "Body_mk", "x": 7.25, "y": 1.3, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375}
+      ]},
+      {"type": "sc_Brick_part2", "x": -8.35, "y": 0.1, "rotation": 3.141592653589793, "width": 18.3, "height": 14.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": -3.65, "y": -5.6, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": 7.5, "y": 5.85, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": -7.4, "y": 5.85, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875}
+      ]}
+    ]},
+    {"type": "it_Brick_02", "x": 28084, "y": 316.05, "rotation": 0, "width": 35.4, "height": 16.45, "scaleX": 1, "scaleY": 1, "realWidth": 35.4, "realHeight": 16.45, "children": [
+      {"type": "Mask_mk", "x": -0.85, "y": 0.4, "rotation": 0, "width": 6.15, "height": 7.25, "scaleX": 0.508575439453125, "scaleY": 0.508575439453125},
+      {"type": "Rect_bd", "x": 0.05, "y": 0.05, "rotation": 0, "width": 30.5, "height": 11.5, "scaleX": 3.04718017578125, "scaleY": 1.149993896484375},
+      {"type": "Mass_0001kg", "x": 12.55, "y": 3.45, "rotation": 0, "width": 5.4, "height": 4.3, "scaleX": 0.420166015625, "scaleY": 0.420166015625},
+      {"type": "Health_20", "x": 12.3, "y": -5.4, "rotation": 0, "width": 6.4, "height": 4.35, "scaleX": 0.364410400390625, "scaleY": 0.364410400390625, "children": [
+        {"type": "instance4368", "x": -2.25, "y": -9.9, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "value": "20hp"}
+      ]},
+      {"type": "Mask_mk", "x": -0.65, "y": 0.5, "rotation": 0, "width": 4.45, "height": 5.3, "scaleX": 0.371429443359375, "scaleY": 0.371429443359375},
+      {"type": "Mask_mk", "x": 0.05, "y": -0.3, "rotation": 0, "width": 4.15, "height": 5, "scaleX": 0.34857177734375, "scaleY": 0.34857177734375},
+      {"type": "sc_Brick_part3", "x": -0.95, "y": -5.95, "rotation": 0, "width": 12.4, "height": 7.95, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": 0.85, "y": 0.7, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": 9.85, "y": 5.3, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": 0.85, "y": 5.3, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875}
+      ]},
+      {"type": "sc_Brick_part", "x": 6.8, "y": 0.2, "rotation": 0, "width": 12.55, "height": 10.15, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": -2.6, "y": -5.7, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375},
+        {"type": "Body_mk", "x": 7.25, "y": -5.45, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375},
+        {"type": "Body_mk", "x": 7.25, "y": 1.3, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375}
+      ]},
+      {"type": "sc_Brick_part2", "x": 6.95, "y": -0.25, "rotation": 0, "width": 18.3, "height": 14.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": -3.65, "y": -5.6, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": 7.5, "y": 5.85, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": -7.4, "y": 5.85, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875}
+      ]},
+      {"type": "sc_Brick_part3", "x": -0.45, "y": 5.8, "rotation": 3.141592653589793, "width": 12.4, "height": 7.95, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": 0.85, "y": 0.7, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": 9.85, "y": 5.3, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": 0.85, "y": 5.3, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875}
+      ]},
+      {"type": "sc_Brick_part", "x": -8.2, "y": -0.35, "rotation": 3.141592653589793, "width": 12.55, "height": 10.15, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": -2.6, "y": -5.7, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375},
+        {"type": "Body_mk", "x": 7.25, "y": -5.45, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375},
+        {"type": "Body_mk", "x": 7.25, "y": 1.3, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375}
+      ]},
+      {"type": "sc_Brick_part2", "x": -8.35, "y": 0.1, "rotation": 3.141592653589793, "width": 18.3, "height": 14.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": -3.65, "y": -5.6, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": 7.5, "y": 5.85, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": -7.4, "y": 5.85, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875}
+      ]}
+    ]},
+    {"type": "it_Brick_02", "x": 28052.85, "y": 315.8, "rotation": 0, "width": 35.4, "height": 16.45, "scaleX": 1, "scaleY": 1, "realWidth": 35.4, "realHeight": 16.45, "children": [
+      {"type": "Mask_mk", "x": -0.85, "y": 0.4, "rotation": 0, "width": 6.15, "height": 7.25, "scaleX": 0.508575439453125, "scaleY": 0.508575439453125},
+      {"type": "Rect_bd", "x": 0.05, "y": 0.05, "rotation": 0, "width": 30.5, "height": 11.5, "scaleX": 3.04718017578125, "scaleY": 1.149993896484375},
+      {"type": "Mass_0001kg", "x": 12.55, "y": 3.45, "rotation": 0, "width": 5.4, "height": 4.3, "scaleX": 0.420166015625, "scaleY": 0.420166015625},
+      {"type": "Health_20", "x": 12.3, "y": -5.4, "rotation": 0, "width": 6.4, "height": 4.35, "scaleX": 0.364410400390625, "scaleY": 0.364410400390625, "children": [
+        {"type": "instance4305", "x": -2.25, "y": -9.9, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "value": "20hp"}
+      ]},
+      {"type": "Mask_mk", "x": -0.65, "y": 0.5, "rotation": 0, "width": 4.45, "height": 5.3, "scaleX": 0.371429443359375, "scaleY": 0.371429443359375},
+      {"type": "Mask_mk", "x": 0.05, "y": -0.3, "rotation": 0, "width": 4.15, "height": 5, "scaleX": 0.34857177734375, "scaleY": 0.34857177734375},
+      {"type": "sc_Brick_part3", "x": -0.95, "y": -5.95, "rotation": 0, "width": 12.4, "height": 7.95, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": 0.85, "y": 0.7, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": 9.85, "y": 5.3, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": 0.85, "y": 5.3, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875}
+      ]},
+      {"type": "sc_Brick_part", "x": 6.8, "y": 0.2, "rotation": 0, "width": 12.55, "height": 10.15, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": -2.6, "y": -5.7, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375},
+        {"type": "Body_mk", "x": 7.25, "y": -5.45, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375},
+        {"type": "Body_mk", "x": 7.25, "y": 1.3, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375}
+      ]},
+      {"type": "sc_Brick_part2", "x": 6.95, "y": -0.25, "rotation": 0, "width": 18.3, "height": 14.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": -3.65, "y": -5.6, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": 7.5, "y": 5.85, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": -7.4, "y": 5.85, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875}
+      ]},
+      {"type": "sc_Brick_part3", "x": -0.45, "y": 5.8, "rotation": 3.141592653589793, "width": 12.4, "height": 7.95, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": 0.85, "y": 0.7, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": 9.85, "y": 5.3, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": 0.85, "y": 5.3, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875}
+      ]},
+      {"type": "sc_Brick_part", "x": -8.2, "y": -0.35, "rotation": 3.141592653589793, "width": 12.55, "height": 10.15, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": -2.6, "y": -5.7, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375},
+        {"type": "Body_mk", "x": 7.25, "y": -5.45, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375},
+        {"type": "Body_mk", "x": 7.25, "y": 1.3, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375}
+      ]},
+      {"type": "sc_Brick_part2", "x": -8.35, "y": 0.1, "rotation": 3.141592653589793, "width": 18.3, "height": 14.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": -3.65, "y": -5.6, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": 7.5, "y": 5.85, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": -7.4, "y": 5.85, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875}
+      ]}
+    ]},
+    {"type": "it_Brick_02", "x": 28084, "y": 328.7, "rotation": 0, "width": 35.4, "height": 16.45, "scaleX": 1, "scaleY": 1, "realWidth": 35.4, "realHeight": 16.45, "children": [
+      {"type": "Mask_mk", "x": -0.85, "y": 0.4, "rotation": 0, "width": 6.15, "height": 7.25, "scaleX": 0.508575439453125, "scaleY": 0.508575439453125},
+      {"type": "Rect_bd", "x": 0.05, "y": 0.05, "rotation": 0, "width": 30.5, "height": 11.5, "scaleX": 3.04718017578125, "scaleY": 1.149993896484375},
+      {"type": "Mass_0001kg", "x": 12.55, "y": 3.45, "rotation": 0, "width": 5.4, "height": 4.3, "scaleX": 0.420166015625, "scaleY": 0.420166015625},
+      {"type": "Health_20", "x": 12.3, "y": -5.4, "rotation": 0, "width": 6.4, "height": 4.35, "scaleX": 0.364410400390625, "scaleY": 0.364410400390625, "children": [
+        {"type": "instance4242", "x": -2.25, "y": -9.9, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "value": "20hp"}
+      ]},
+      {"type": "Mask_mk", "x": -0.65, "y": 0.5, "rotation": 0, "width": 4.45, "height": 5.3, "scaleX": 0.371429443359375, "scaleY": 0.371429443359375},
+      {"type": "Mask_mk", "x": 0.05, "y": -0.3, "rotation": 0, "width": 4.15, "height": 5, "scaleX": 0.34857177734375, "scaleY": 0.34857177734375},
+      {"type": "sc_Brick_part3", "x": -0.95, "y": -5.95, "rotation": 0, "width": 12.4, "height": 7.95, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": 0.85, "y": 0.7, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": 9.85, "y": 5.3, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": 0.85, "y": 5.3, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875}
+      ]},
+      {"type": "sc_Brick_part", "x": 6.8, "y": 0.2, "rotation": 0, "width": 12.55, "height": 10.15, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": -2.6, "y": -5.7, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375},
+        {"type": "Body_mk", "x": 7.25, "y": -5.45, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375},
+        {"type": "Body_mk", "x": 7.25, "y": 1.3, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375}
+      ]},
+      {"type": "sc_Brick_part2", "x": 6.95, "y": -0.25, "rotation": 0, "width": 18.3, "height": 14.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": -3.65, "y": -5.6, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": 7.5, "y": 5.85, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": -7.4, "y": 5.85, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875}
+      ]},
+      {"type": "sc_Brick_part3", "x": -0.45, "y": 5.8, "rotation": 3.141592653589793, "width": 12.4, "height": 7.95, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": 0.85, "y": 0.7, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": 9.85, "y": 5.3, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": 0.85, "y": 5.3, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875}
+      ]},
+      {"type": "sc_Brick_part", "x": -8.2, "y": -0.35, "rotation": 3.141592653589793, "width": 12.55, "height": 10.15, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": -2.6, "y": -5.7, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375},
+        {"type": "Body_mk", "x": 7.25, "y": -5.45, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375},
+        {"type": "Body_mk", "x": 7.25, "y": 1.3, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375}
+      ]},
+      {"type": "sc_Brick_part2", "x": -8.35, "y": 0.1, "rotation": 3.141592653589793, "width": 18.3, "height": 14.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": -3.65, "y": -5.6, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": 7.5, "y": 5.85, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": -7.4, "y": 5.85, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875}
+      ]}
+    ]},
+    {"type": "it_Brick_02", "x": 28052.85, "y": 328.65, "rotation": 0, "width": 35.4, "height": 16.45, "scaleX": 1, "scaleY": 1, "realWidth": 35.4, "realHeight": 16.45, "children": [
+      {"type": "Mask_mk", "x": -0.85, "y": 0.4, "rotation": 0, "width": 6.15, "height": 7.25, "scaleX": 0.508575439453125, "scaleY": 0.508575439453125},
+      {"type": "Rect_bd", "x": 0.05, "y": 0.05, "rotation": 0, "width": 30.5, "height": 11.5, "scaleX": 3.04718017578125, "scaleY": 1.149993896484375},
+      {"type": "Mass_0001kg", "x": 12.55, "y": 3.45, "rotation": 0, "width": 5.4, "height": 4.3, "scaleX": 0.420166015625, "scaleY": 0.420166015625},
+      {"type": "Health_20", "x": 12.3, "y": -5.4, "rotation": 0, "width": 6.4, "height": 4.35, "scaleX": 0.364410400390625, "scaleY": 0.364410400390625, "children": [
+        {"type": "instance4179", "x": -2.25, "y": -9.9, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "value": "20hp"}
+      ]},
+      {"type": "Mask_mk", "x": -0.65, "y": 0.5, "rotation": 0, "width": 4.45, "height": 5.3, "scaleX": 0.371429443359375, "scaleY": 0.371429443359375},
+      {"type": "Mask_mk", "x": 0.05, "y": -0.3, "rotation": 0, "width": 4.15, "height": 5, "scaleX": 0.34857177734375, "scaleY": 0.34857177734375},
+      {"type": "sc_Brick_part3", "x": -0.95, "y": -5.95, "rotation": 0, "width": 12.4, "height": 7.95, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": 0.85, "y": 0.7, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": 9.85, "y": 5.3, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": 0.85, "y": 5.3, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875}
+      ]},
+      {"type": "sc_Brick_part", "x": 6.8, "y": 0.2, "rotation": 0, "width": 12.55, "height": 10.15, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": -2.6, "y": -5.7, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375},
+        {"type": "Body_mk", "x": 7.25, "y": -5.45, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375},
+        {"type": "Body_mk", "x": 7.25, "y": 1.3, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375}
+      ]},
+      {"type": "sc_Brick_part2", "x": 6.95, "y": -0.25, "rotation": 0, "width": 18.3, "height": 14.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": -3.65, "y": -5.6, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": 7.5, "y": 5.85, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": -7.4, "y": 5.85, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875}
+      ]},
+      {"type": "sc_Brick_part3", "x": -0.45, "y": 5.8, "rotation": 3.141592653589793, "width": 12.4, "height": 7.95, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": 0.85, "y": 0.7, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": 9.85, "y": 5.3, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": 0.85, "y": 5.3, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875}
+      ]},
+      {"type": "sc_Brick_part", "x": -8.2, "y": -0.35, "rotation": 3.141592653589793, "width": 12.55, "height": 10.15, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": -2.6, "y": -5.7, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375},
+        {"type": "Body_mk", "x": 7.25, "y": -5.45, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375},
+        {"type": "Body_mk", "x": 7.25, "y": 1.3, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375}
+      ]},
+      {"type": "sc_Brick_part2", "x": -8.35, "y": 0.1, "rotation": 3.141592653589793, "width": 18.3, "height": 14.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": -3.65, "y": -5.6, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": 7.5, "y": 5.85, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": -7.4, "y": 5.85, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875}
+      ]}
+    ]},
+    {"type": "it_Brick_02", "x": 28052.25, "y": 341.4, "rotation": 0, "width": 35.4, "height": 16.45, "scaleX": 1, "scaleY": 1, "realWidth": 35.4, "realHeight": 16.45, "children": [
+      {"type": "Mask_mk", "x": -0.85, "y": 0.4, "rotation": 0, "width": 6.15, "height": 7.25, "scaleX": 0.508575439453125, "scaleY": 0.508575439453125},
+      {"type": "Rect_bd", "x": 0.05, "y": 0.05, "rotation": 0, "width": 30.5, "height": 11.5, "scaleX": 3.04718017578125, "scaleY": 1.149993896484375},
+      {"type": "Mass_0001kg", "x": 12.55, "y": 3.45, "rotation": 0, "width": 5.4, "height": 4.3, "scaleX": 0.420166015625, "scaleY": 0.420166015625},
+      {"type": "Health_20", "x": 12.3, "y": -5.4, "rotation": 0, "width": 6.4, "height": 4.35, "scaleX": 0.364410400390625, "scaleY": 0.364410400390625, "children": [
+        {"type": "instance4116", "x": -2.25, "y": -9.9, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "value": "20hp"}
+      ]},
+      {"type": "Mask_mk", "x": -0.65, "y": 0.5, "rotation": 0, "width": 4.45, "height": 5.3, "scaleX": 0.371429443359375, "scaleY": 0.371429443359375},
+      {"type": "Mask_mk", "x": 0.05, "y": -0.3, "rotation": 0, "width": 4.15, "height": 5, "scaleX": 0.34857177734375, "scaleY": 0.34857177734375},
+      {"type": "sc_Brick_part3", "x": -0.95, "y": -5.95, "rotation": 0, "width": 12.4, "height": 7.95, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": 0.85, "y": 0.7, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": 9.85, "y": 5.3, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": 0.85, "y": 5.3, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875}
+      ]},
+      {"type": "sc_Brick_part", "x": 6.8, "y": 0.2, "rotation": 0, "width": 12.55, "height": 10.15, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": -2.6, "y": -5.7, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375},
+        {"type": "Body_mk", "x": 7.25, "y": -5.45, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375},
+        {"type": "Body_mk", "x": 7.25, "y": 1.3, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375}
+      ]},
+      {"type": "sc_Brick_part2", "x": 6.95, "y": -0.25, "rotation": 0, "width": 18.3, "height": 14.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": -3.65, "y": -5.6, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": 7.5, "y": 5.85, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": -7.4, "y": 5.85, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875}
+      ]},
+      {"type": "sc_Brick_part3", "x": -0.45, "y": 5.8, "rotation": 3.141592653589793, "width": 12.4, "height": 7.95, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": 0.85, "y": 0.7, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": 9.85, "y": 5.3, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": 0.85, "y": 5.3, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875}
+      ]},
+      {"type": "sc_Brick_part", "x": -8.2, "y": -0.35, "rotation": 3.141592653589793, "width": 12.55, "height": 10.15, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": -2.6, "y": -5.7, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375},
+        {"type": "Body_mk", "x": 7.25, "y": -5.45, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375},
+        {"type": "Body_mk", "x": 7.25, "y": 1.3, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375}
+      ]},
+      {"type": "sc_Brick_part2", "x": -8.35, "y": 0.1, "rotation": 3.141592653589793, "width": 18.3, "height": 14.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": -3.65, "y": -5.6, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": 7.5, "y": 5.85, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": -7.4, "y": 5.85, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875}
+      ]}
+    ]},
+    {"type": "it_Brick_02", "x": 28083.85, "y": 341.45, "rotation": 0, "width": 35.4, "height": 16.45, "scaleX": 1, "scaleY": 1, "realWidth": 35.4, "realHeight": 16.45, "children": [
+      {"type": "Mask_mk", "x": -0.85, "y": 0.4, "rotation": 0, "width": 6.15, "height": 7.25, "scaleX": 0.508575439453125, "scaleY": 0.508575439453125},
+      {"type": "Rect_bd", "x": 0.05, "y": 0.05, "rotation": 0, "width": 30.5, "height": 11.5, "scaleX": 3.04718017578125, "scaleY": 1.149993896484375},
+      {"type": "Mass_0001kg", "x": 12.55, "y": 3.45, "rotation": 0, "width": 5.4, "height": 4.3, "scaleX": 0.420166015625, "scaleY": 0.420166015625},
+      {"type": "Health_20", "x": 12.3, "y": -5.4, "rotation": 0, "width": 6.4, "height": 4.35, "scaleX": 0.364410400390625, "scaleY": 0.364410400390625, "children": [
+        {"type": "instance4053", "x": -2.25, "y": -9.9, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "value": "20hp"}
+      ]},
+      {"type": "Mask_mk", "x": -0.65, "y": 0.5, "rotation": 0, "width": 4.45, "height": 5.3, "scaleX": 0.371429443359375, "scaleY": 0.371429443359375},
+      {"type": "Mask_mk", "x": 0.05, "y": -0.3, "rotation": 0, "width": 4.15, "height": 5, "scaleX": 0.34857177734375, "scaleY": 0.34857177734375},
+      {"type": "sc_Brick_part3", "x": -0.95, "y": -5.95, "rotation": 0, "width": 12.4, "height": 7.95, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": 0.85, "y": 0.7, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": 9.85, "y": 5.3, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": 0.85, "y": 5.3, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875}
+      ]},
+      {"type": "sc_Brick_part", "x": 6.8, "y": 0.2, "rotation": 0, "width": 12.55, "height": 10.15, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": -2.6, "y": -5.7, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375},
+        {"type": "Body_mk", "x": 7.25, "y": -5.45, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375},
+        {"type": "Body_mk", "x": 7.25, "y": 1.3, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375}
+      ]},
+      {"type": "sc_Brick_part2", "x": 6.95, "y": -0.25, "rotation": 0, "width": 18.3, "height": 14.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": -3.65, "y": -5.6, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": 7.5, "y": 5.85, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": -7.4, "y": 5.85, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875}
+      ]},
+      {"type": "sc_Brick_part3", "x": -0.45, "y": 5.8, "rotation": 3.141592653589793, "width": 12.4, "height": 7.95, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": 0.85, "y": 0.7, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": 9.85, "y": 5.3, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": 0.85, "y": 5.3, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875}
+      ]},
+      {"type": "sc_Brick_part", "x": -8.2, "y": -0.35, "rotation": 3.141592653589793, "width": 12.55, "height": 10.15, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": -2.6, "y": -5.7, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375},
+        {"type": "Body_mk", "x": 7.25, "y": -5.45, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375},
+        {"type": "Body_mk", "x": 7.25, "y": 1.3, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375}
+      ]},
+      {"type": "sc_Brick_part2", "x": -8.35, "y": 0.1, "rotation": 3.141592653589793, "width": 18.3, "height": 14.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": -3.65, "y": -5.6, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": 7.5, "y": 5.85, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": -7.4, "y": 5.85, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875}
+      ]}
+    ]},
+    {"type": "ImpulseArrow_mk", "x": 15959.55, "y": -176.5, "rotation": 1.5796920837840884, "width": 22.5, "height": 180.45, "scaleX": 1.7131720666329597, "scaleY": 0.9999937929486071, "realWidth": 180.25, "realHeight": 20.9},
+    {"type": "ImpulseArrow_mk", "x": 15724.35, "y": -138.1, "rotation": 1.5796920837840884, "width": 22.5, "height": 180.45, "scaleX": 1.7131720666329597, "scaleY": 0.9999937929486071, "realWidth": 180.25, "realHeight": 20.9},
+    {"type": "ImpulseArrow_mk", "x": 15657.15, "y": -281.3, "rotation": 1.5796920837840884, "width": 22.5, "height": 180.45, "scaleX": 1.7131720666329597, "scaleY": 0.9999937929486071, "realWidth": 180.25, "realHeight": 20.9},
+    {"type": "ImpulseArrow_mk", "x": 15469.95, "y": -214.9, "rotation": 1.5796920837840884, "width": 22.5, "height": 180.45, "scaleX": 1.7131720666329597, "scaleY": 0.9999937929486071, "realWidth": 180.25, "realHeight": 20.9},
+    {"type": "it_lok1_wheel", "x": 15657.95, "y": -280.1, "rotation": 0, "width": 39.7, "height": 39.7, "scaleX": 1, "scaleY": 1, "realWidth": 39.7, "realHeight": 39.7, "children": [
+      {"type": "Circle_bd", "x": -0.15, "y": 0.05, "rotation": 0, "width": 36.5, "height": 36.5, "scaleX": 3.649993896484375, "scaleY": 3.649993896484375}
+    ]},
+    {"type": "it_lok1_wheal2", "x": 15469.15, "y": -218.55, "rotation": 0, "width": 39.7, "height": 39.7, "scaleX": 1, "scaleY": 1, "realWidth": 39.7, "realHeight": 39.7, "children": [
+      {"type": "Circle_bd", "x": 0.1, "y": 0.3, "rotation": 0, "width": 37, "height": 37, "scaleX": 3.6999969482421875, "scaleY": 3.6999969482421875}
+    ]},
+    {"type": "it_lok1_wheel", "x": 15958.75, "y": -178.85, "rotation": 0, "width": 39.7, "height": 39.7, "scaleX": 1, "scaleY": 1, "realWidth": 39.7, "realHeight": 39.7, "children": [
+      {"type": "Circle_bd", "x": -0.15, "y": 0.05, "rotation": 0, "width": 36.5, "height": 36.5, "scaleX": 3.649993896484375, "scaleY": 3.649993896484375}
+    ]},
+    {"type": "it_lok1_wheal2", "x": 15725.15, "y": -140.45, "rotation": 0, "width": 39.7, "height": 39.7, "scaleX": 1, "scaleY": 1, "realWidth": 39.7, "realHeight": 39.7, "children": [
+      {"type": "Circle_bd", "x": 0.1, "y": 0.3, "rotation": 0, "width": 37, "height": 37, "scaleX": 3.6999969482421875, "scaleY": 3.6999969482421875}
+    ]},
+    {"type": "it_BOX", "x": 12591.55, "y": 318.6, "rotation": 0, "width": 91.8, "height": 84.2, "scaleX": 0.824005126953125, "scaleY": 0.824005126953125, "realWidth": 91.8, "realHeight": 84.2, "children": [
+      {"type": "Mask_mk", "x": 2.95, "y": 0.5, "rotation": 0, "width": 12, "height": 14.25, "scaleX": 1, "scaleY": 1},
+      {"type": "sc_boxscarp01", "x": -16.8, "y": -26.3, "rotation": 0, "width": 66.9, "height": 49.55, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": -0.65, "y": 0.35, "rotation": 0, "width": 40, "height": 40, "scaleX": 4, "scaleY": 4}
+      ]},
+      {"type": "sc_boxscarp02", "x": 25.95, "y": -32.05, "rotation": 0, "width": 49.1, "height": 38.05, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 5.35, "y": -6.65, "rotation": 0, "width": 32, "height": 16.1, "scaleX": 3.1999969482421875, "scaleY": 1.60797119140625}
+      ]},
+      {"type": "sc_boxscarp003", "x": 0, "y": 6, "rotation": 0, "width": 101, "height": 85.7, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": -0.65, "y": 1.35, "rotation": 0, "width": 86, "height": 30, "scaleX": 8.600006103515625, "scaleY": 3}
+      ]},
+      {"type": "sc_boxscarp004", "x": 10.25, "y": 27.9, "rotation": 0, "width": 80.5, "height": 41.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 2.35, "y": 0.35, "rotation": 0, "width": 70, "height": 30, "scaleX": 7, "scaleY": 3}
+      ]},
+      {"type": "sc_boxscarp005", "x": -42, "y": 20.85, "rotation": 0, "width": 10.4, "height": 51.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 0.35, "y": 0.35, "rotation": 0, "width": 10, "height": 38, "scaleX": 1, "scaleY": 3.79998779296875}
+      ]},
+      {"type": "Mask_mk", "x": 1.05, "y": -0.55, "rotation": 0, "width": 12, "height": 14.25, "scaleX": 1, "scaleY": 1},
+      {"type": "Mask_mk", "x": 0.45, "y": 1.75, "rotation": 0, "width": 12, "height": 14.25, "scaleX": 1, "scaleY": 1},
+      {"type": "Rect_bd", "x": -0.05, "y": 0, "rotation": 0, "width": 93.8, "height": 93.8, "scaleX": 9.379928588867188, "scaleY": 9.379928588867188},
+      {"type": "Health_20", "x": 42.15, "y": -40.7, "rotation": 0, "width": 17.55, "height": 11.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "instance4015", "x": -2.25, "y": -9.9, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "value": "20hp"}
+      ]},
+      {"type": "Health_5", "x": 45.65, "y": -40.7, "rotation": 0, "width": 17.55, "height": 11.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "instance4018", "x": -2.25, "y": -9.9, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "value": "5hp"}
+      ]}
+    ]},
+    {"type": "it_BOX", "x": 12591.55, "y": 402.2, "rotation": 0, "width": 91.8, "height": 84.2, "scaleX": 0.824005126953125, "scaleY": 0.824005126953125, "realWidth": 91.8, "realHeight": 84.2, "children": [
+      {"type": "Mask_mk", "x": 2.95, "y": 0.5, "rotation": 0, "width": 12, "height": 14.25, "scaleX": 1, "scaleY": 1},
+      {"type": "sc_boxscarp01", "x": -16.8, "y": -26.3, "rotation": 0, "width": 66.9, "height": 49.55, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": -0.65, "y": 0.35, "rotation": 0, "width": 40, "height": 40, "scaleX": 4, "scaleY": 4}
+      ]},
+      {"type": "sc_boxscarp02", "x": 25.95, "y": -32.05, "rotation": 0, "width": 49.1, "height": 38.05, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 5.35, "y": -6.65, "rotation": 0, "width": 32, "height": 16.1, "scaleX": 3.1999969482421875, "scaleY": 1.60797119140625}
+      ]},
+      {"type": "sc_boxscarp003", "x": 0, "y": 6, "rotation": 0, "width": 101, "height": 85.7, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": -0.65, "y": 1.35, "rotation": 0, "width": 86, "height": 30, "scaleX": 8.600006103515625, "scaleY": 3}
+      ]},
+      {"type": "sc_boxscarp004", "x": 10.25, "y": 27.9, "rotation": 0, "width": 80.5, "height": 41.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 2.35, "y": 0.35, "rotation": 0, "width": 70, "height": 30, "scaleX": 7, "scaleY": 3}
+      ]},
+      {"type": "sc_boxscarp005", "x": -42, "y": 20.85, "rotation": 0, "width": 10.4, "height": 51.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 0.35, "y": 0.35, "rotation": 0, "width": 10, "height": 38, "scaleX": 1, "scaleY": 3.79998779296875}
+      ]},
+      {"type": "Mask_mk", "x": 1.05, "y": -0.55, "rotation": 0, "width": 12, "height": 14.25, "scaleX": 1, "scaleY": 1},
+      {"type": "Mask_mk", "x": 0.45, "y": 1.75, "rotation": 0, "width": 12, "height": 14.25, "scaleX": 1, "scaleY": 1},
+      {"type": "Rect_bd", "x": -0.05, "y": 0, "rotation": 0, "width": 93.8, "height": 93.8, "scaleX": 9.379928588867188, "scaleY": 9.379928588867188},
+      {"type": "Health_20", "x": 42.15, "y": -40.7, "rotation": 0, "width": 17.55, "height": 11.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "instance3977", "x": -2.25, "y": -9.9, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "value": "20hp"}
+      ]},
+      {"type": "Health_5", "x": 45.65, "y": -40.7, "rotation": 0, "width": 17.55, "height": 11.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "instance3980", "x": -2.25, "y": -9.9, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "value": "5hp"}
+      ]}
+    ]},
+    {"type": "it_BOX", "x": 12591.55, "y": 485.25, "rotation": 0, "width": 91.8, "height": 84.2, "scaleX": 0.824005126953125, "scaleY": 0.824005126953125, "realWidth": 91.8, "realHeight": 84.2, "children": [
+      {"type": "Mask_mk", "x": 2.95, "y": 0.5, "rotation": 0, "width": 12, "height": 14.25, "scaleX": 1, "scaleY": 1},
+      {"type": "sc_boxscarp01", "x": -16.8, "y": -26.3, "rotation": 0, "width": 66.9, "height": 49.55, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": -0.65, "y": 0.35, "rotation": 0, "width": 40, "height": 40, "scaleX": 4, "scaleY": 4}
+      ]},
+      {"type": "sc_boxscarp02", "x": 25.95, "y": -32.05, "rotation": 0, "width": 49.1, "height": 38.05, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 5.35, "y": -6.65, "rotation": 0, "width": 32, "height": 16.1, "scaleX": 3.1999969482421875, "scaleY": 1.60797119140625}
+      ]},
+      {"type": "sc_boxscarp003", "x": 0, "y": 6, "rotation": 0, "width": 101, "height": 85.7, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": -0.65, "y": 1.35, "rotation": 0, "width": 86, "height": 30, "scaleX": 8.600006103515625, "scaleY": 3}
+      ]},
+      {"type": "sc_boxscarp004", "x": 10.25, "y": 27.9, "rotation": 0, "width": 80.5, "height": 41.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 2.35, "y": 0.35, "rotation": 0, "width": 70, "height": 30, "scaleX": 7, "scaleY": 3}
+      ]},
+      {"type": "sc_boxscarp005", "x": -42, "y": 20.85, "rotation": 0, "width": 10.4, "height": 51.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 0.35, "y": 0.35, "rotation": 0, "width": 10, "height": 38, "scaleX": 1, "scaleY": 3.79998779296875}
+      ]},
+      {"type": "Mask_mk", "x": 1.05, "y": -0.55, "rotation": 0, "width": 12, "height": 14.25, "scaleX": 1, "scaleY": 1},
+      {"type": "Mask_mk", "x": 0.45, "y": 1.75, "rotation": 0, "width": 12, "height": 14.25, "scaleX": 1, "scaleY": 1},
+      {"type": "Rect_bd", "x": -0.05, "y": 0, "rotation": 0, "width": 93.8, "height": 93.8, "scaleX": 9.379928588867188, "scaleY": 9.379928588867188},
+      {"type": "Health_20", "x": 42.15, "y": -40.7, "rotation": 0, "width": 17.55, "height": 11.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "instance3939", "x": -2.25, "y": -9.9, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "value": "20hp"}
+      ]},
+      {"type": "Health_5", "x": 45.65, "y": -40.7, "rotation": 0, "width": 17.55, "height": 11.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "instance3942", "x": -2.25, "y": -9.9, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "value": "5hp"}
+      ]}
+    ]},
+    {"type": "it_BOX", "x": 12591.55, "y": 566.85, "rotation": 0, "width": 91.8, "height": 84.2, "scaleX": 0.824005126953125, "scaleY": 0.824005126953125, "realWidth": 91.8, "realHeight": 84.2, "children": [
+      {"type": "Mask_mk", "x": 2.95, "y": 0.5, "rotation": 0, "width": 12, "height": 14.25, "scaleX": 1, "scaleY": 1},
+      {"type": "sc_boxscarp01", "x": -16.8, "y": -26.3, "rotation": 0, "width": 66.9, "height": 49.55, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": -0.65, "y": 0.35, "rotation": 0, "width": 40, "height": 40, "scaleX": 4, "scaleY": 4}
+      ]},
+      {"type": "sc_boxscarp02", "x": 25.95, "y": -32.05, "rotation": 0, "width": 49.1, "height": 38.05, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 5.35, "y": -6.65, "rotation": 0, "width": 32, "height": 16.1, "scaleX": 3.1999969482421875, "scaleY": 1.60797119140625}
+      ]},
+      {"type": "sc_boxscarp003", "x": 0, "y": 6, "rotation": 0, "width": 101, "height": 85.7, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": -0.65, "y": 1.35, "rotation": 0, "width": 86, "height": 30, "scaleX": 8.600006103515625, "scaleY": 3}
+      ]},
+      {"type": "sc_boxscarp004", "x": 10.25, "y": 27.9, "rotation": 0, "width": 80.5, "height": 41.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 2.35, "y": 0.35, "rotation": 0, "width": 70, "height": 30, "scaleX": 7, "scaleY": 3}
+      ]},
+      {"type": "sc_boxscarp005", "x": -42, "y": 20.85, "rotation": 0, "width": 10.4, "height": 51.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 0.35, "y": 0.35, "rotation": 0, "width": 10, "height": 38, "scaleX": 1, "scaleY": 3.79998779296875}
+      ]},
+      {"type": "Mask_mk", "x": 1.05, "y": -0.55, "rotation": 0, "width": 12, "height": 14.25, "scaleX": 1, "scaleY": 1},
+      {"type": "Mask_mk", "x": 0.45, "y": 1.75, "rotation": 0, "width": 12, "height": 14.25, "scaleX": 1, "scaleY": 1},
+      {"type": "Rect_bd", "x": -0.05, "y": 0, "rotation": 0, "width": 93.8, "height": 93.8, "scaleX": 9.379928588867188, "scaleY": 9.379928588867188},
+      {"type": "Health_20", "x": 42.15, "y": -40.7, "rotation": 0, "width": 17.55, "height": 11.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "instance3901", "x": -2.25, "y": -9.9, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "value": "20hp"}
+      ]},
+      {"type": "Health_5", "x": 45.65, "y": -40.7, "rotation": 0, "width": 17.55, "height": 11.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "instance3904", "x": -2.25, "y": -9.9, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "value": "5hp"}
+      ]}
+    ]},
+    {"type": "it_tramp_2_static", "x": 11456.35, "y": 475.1, "rotation": 0, "width": 102.2, "height": 52.55, "scaleX": 1, "scaleY": 1, "realWidth": 102.2, "realHeight": 52.55, "children": [
+      {"type": "Body_st", "x": -45.4, "y": 23.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 47.35, "y": -20.6, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 46.1, "y": 22.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "it_rod04copy", "x": 30134.75, "y": -629.75, "rotation": -0.7877449409500261, "width": 79.85, "height": 80.05, "scaleX": 0.19356583280260742, "scaleY": 0.4422233817408427, "realWidth": 85.15, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 30232.5, "y": -769.4, "rotation": -1.175793078121036, "width": 58.45, "height": 89.3, "scaleX": 0.1935049247334096, "scaleY": 0.4422525538845493, "realWidth": 85.15, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 29561.25, "y": -1010.15, "rotation": -1.363476160151062, "width": 44.8, "height": 89.1, "scaleX": 0.19355212463968668, "scaleY": 0.44228865872034634, "realWidth": 85.15, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 29566, "y": -817.25, "rotation": -1.896190669844593, "width": 53.6, "height": 89.6, "scaleX": 0.1935035692917378, "scaleY": 0.44232403446809665, "realWidth": 85.15, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 29711.45, "y": -1240.25, "rotation": -0.4205267182450711, "width": 89.1, "height": 60.2, "scaleX": 0.19346101815488093, "scaleY": 0.442287827498644, "realWidth": 85.1, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 29901.6, "y": -1274.05, "rotation": -3.0910376003007096, "width": 86.45, "height": 32.1, "scaleX": 0.19354563770347555, "scaleY": 0.4423262928968694, "realWidth": 85.15, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 30103.6, "y": -1210.7, "rotation": -2.6193361111808944, "width": 87.7, "height": 66.65, "scaleX": 0.19350428220831473, "scaleY": 0.4423229209092387, "realWidth": 85.15, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 30226.05, "y": -1080.85, "rotation": -2.0952851308294997, "width": 66.75, "height": 87.65, "scaleX": 0.19348907214996122, "scaleY": 0.44231345857251503, "realWidth": 85.15, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 30266.7, "y": -927.8, "rotation": -1.5466616957321624, "width": 29.9, "height": 85.8, "scaleX": 0.19350726800675877, "scaleY": 0.4423145410980938, "realWidth": 85.15, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 30075.9, "y": -583.85, "rotation": 2.563881640434392, "width": 187.55, "height": 135.7, "scaleX": 0.4675917586192926, "scaleY": 0.4423794338379399, "realWidth": 205.75, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 30188.8, "y": -695.5, "rotation": -0.9969066834876504, "width": 135.1, "height": 187.95, "scaleX": 0.4675966204384844, "scaleY": 0.44234572764611135, "realWidth": 205.75, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 30258.1, "y": -856, "rotation": -1.3601032666304766, "width": 70.25, "height": 207, "scaleX": 0.4676156188417362, "scaleY": 0.44231860008483, "realWidth": 205.75, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 30256.65, "y": -999.3, "rotation": -1.839582517713869, "width": 81.5, "height": 205.75, "scaleX": 0.4675953721249225, "scaleY": 0.442295247110439, "realWidth": 205.75, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 30174, "y": -1148.5, "rotation": -2.315543200365048, "width": 159.9, "height": 170.15, "scaleX": 0.46754325691476756, "scaleY": 0.4422528107995634, "realWidth": 205.7, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 30026.45, "y": -1243.1, "rotation": -2.8385550152590935, "width": 252.9, "height": 103.05, "scaleX": 0.5823507993879554, "scaleY": 0.4423368634851258, "realWidth": 256.25, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 29812.95, "y": -1267.55, "rotation": 2.97894914476091, "width": 216.4, "height": 62.25, "scaleX": 0.48802339468726236, "scaleY": 0.4423202763602107, "realWidth": 214.7, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 29706.3, "y": -635.25, "rotation": -2.458846300725558, "width": 197.85, "height": 170.75, "scaleX": 0.5100546580160418, "scaleY": 0.5967688729910545, "realWidth": 224.4, "realHeight": 37.6, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 29593, "y": -758.15, "rotation": -2.196305488878931, "width": 162.35, "height": 203.25, "scaleX": 0.5040885042164196, "scaleY": 0.6357985913178579, "realWidth": 221.8, "realHeight": 40.1, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 29551.85, "y": -908.45, "rotation": -1.599856207977623, "width": 41.6, "height": 216.5, "scaleX": 0.4898614559764689, "scaleY": 0.5614870946982032, "realWidth": 215.5, "realHeight": 35.4, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 29584.8, "y": -1085.55, "rotation": 2.023199751707671, "width": 127.5, "height": 211.25, "scaleX": 0.4939342131749689, "scaleY": 0.5729800251132768, "realWidth": 217.3, "realHeight": 36.1, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 29662.6, "y": -1205.65, "rotation": 2.4386938944408194, "width": 142.7, "height": 126.9, "scaleX": 0.37134590115205407, "scaleY": 0.44226105648138053, "realWidth": 163.35, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_Tramp2_static", "x": 29926.05, "y": -456, "rotation": -3.130896599703708, "width": 148.7, "height": 68.45, "scaleX": -0.9999961733046344, "scaleY": 0.8612693283498558, "realWidth": 147.95, "realHeight": 67.85, "children": [
+      {"type": "Body_st", "x": -67.9, "y": 35.15, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 70.65, "y": -35.35, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 70.75, "y": 36.3, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "it_Tramp2_static", "x": 29775.5, "y": -456, "rotation": 0.000015180018213451657, "width": 148.15, "height": 67.85, "scaleX": 0.9999694825382939, "scaleY": 0.8613039135503545, "realWidth": 148.05, "realHeight": 67.85, "children": [
+      {"type": "Body_st", "x": -67.9, "y": 35.15, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 70.65, "y": -35.35, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 70.75, "y": 36.3, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "it_BOX", "x": 31479.55, "y": -113.65, "rotation": 0, "width": 111.45, "height": 102.2, "scaleX": 1, "scaleY": 1, "realWidth": 111.45, "realHeight": 102.2, "children": [
+      {"type": "Mask_mk", "x": 2.95, "y": 0.5, "rotation": 0, "width": 12, "height": 14.25, "scaleX": 1, "scaleY": 1},
+      {"type": "sc_boxscarp01", "x": -16.8, "y": -26.3, "rotation": 0, "width": 66.9, "height": 49.55, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": -0.65, "y": 0.35, "rotation": 0, "width": 40, "height": 40, "scaleX": 4, "scaleY": 4}
+      ]},
+      {"type": "sc_boxscarp02", "x": 25.95, "y": -32.05, "rotation": 0, "width": 49.1, "height": 38.05, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 5.35, "y": -6.65, "rotation": 0, "width": 32, "height": 16.1, "scaleX": 3.1999969482421875, "scaleY": 1.60797119140625}
+      ]},
+      {"type": "sc_boxscarp003", "x": 0, "y": 6, "rotation": 0, "width": 101, "height": 85.7, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": -0.65, "y": 1.35, "rotation": 0, "width": 86, "height": 30, "scaleX": 8.600006103515625, "scaleY": 3}
+      ]},
+      {"type": "sc_boxscarp004", "x": 10.25, "y": 27.9, "rotation": 0, "width": 80.5, "height": 41.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 2.35, "y": 0.35, "rotation": 0, "width": 70, "height": 30, "scaleX": 7, "scaleY": 3}
+      ]},
+      {"type": "sc_boxscarp005", "x": -42, "y": 20.85, "rotation": 0, "width": 10.4, "height": 51.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Rect_bd", "x": 0.35, "y": 0.35, "rotation": 0, "width": 10, "height": 38, "scaleX": 1, "scaleY": 3.79998779296875}
+      ]},
+      {"type": "Mask_mk", "x": 1.05, "y": -0.55, "rotation": 0, "width": 12, "height": 14.25, "scaleX": 1, "scaleY": 1},
+      {"type": "Mask_mk", "x": 0.45, "y": 1.75, "rotation": 0, "width": 12, "height": 14.25, "scaleX": 1, "scaleY": 1},
+      {"type": "Rect_bd", "x": -0.05, "y": 0, "rotation": 0, "width": 93.8, "height": 93.8, "scaleX": 9.379928588867188, "scaleY": 9.379928588867188},
+      {"type": "Health_20", "x": 42.15, "y": -40.7, "rotation": 0, "width": 17.55, "height": 11.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "instance3755", "x": -2.25, "y": -9.9, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "value": "20hp"}
+      ]},
+      {"type": "Health_5", "x": 45.65, "y": -40.7, "rotation": 0, "width": 17.55, "height": 11.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "instance3758", "x": -2.25, "y": -9.9, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "value": "5hp"}
+      ]}
+    ]},
+    {"type": "it_rod02copy", "x": 31284.8, "y": -44.3, "rotation": -0.016432236558006914, "width": 499.8, "height": 46.8, "scaleX": 0.9999672003764902, "scaleY": 0.9347578974562619, "realWidth": 499.25, "realHeight": 38.7, "children": [
+      {"type": "Body_st", "x": -239.75, "y": -13.3, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 244.4, "y": -15.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 221.85, "y": 18.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -210.15, "y": 18.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "it_rod02copy", "x": 30437, "y": -266.15, "rotation": 0.1482720263223796, "width": 499.3, "height": 111.05, "scaleX": 0.9999695790495363, "scaleY": 0.9347537349260758, "realWidth": 499.25, "realHeight": 38.7, "children": [
+      {"type": "Body_st", "x": -239.75, "y": -13.3, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 244.4, "y": -15.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 221.85, "y": 18.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -210.15, "y": 18.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "it_rod02copy", "x": 29761.6, "y": -412.4, "rotation": -0.016432236558006914, "width": 499.8, "height": 46.8, "scaleX": 0.9999672003764902, "scaleY": 0.9347578974562619, "realWidth": 499.25, "realHeight": 38.7, "children": [
+      {"type": "Body_st", "x": -239.75, "y": -13.3, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 244.4, "y": -15.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 221.85, "y": 18.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -210.15, "y": 18.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "it_rod02copy", "x": 29320, "y": -406, "rotation": -0.016432236558006914, "width": 499.8, "height": 46.8, "scaleX": 0.9999672003764902, "scaleY": 0.9347578974562619, "realWidth": 499.25, "realHeight": 38.7, "children": [
+      {"type": "Body_st", "x": -239.75, "y": -13.3, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 244.4, "y": -15.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 221.85, "y": 18.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -210.15, "y": 18.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "it_rod02copy", "x": 28878.4, "y": -399.6, "rotation": -0.016432236558006914, "width": 499.8, "height": 46.8, "scaleX": 0.9999672003764902, "scaleY": 0.9347578974562619, "realWidth": 499.25, "realHeight": 38.7, "children": [
+      {"type": "Body_st", "x": -239.75, "y": -13.3, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 244.4, "y": -15.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 221.85, "y": 18.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -210.15, "y": 18.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "it_rod02copy", "x": 27783.7, "y": -332.85, "rotation": -0.2909415606595595, "width": 489.05, "height": 179.75, "scaleX": 0.9999724679794585, "scaleY": 0.9347518115103004, "realWidth": 499.25, "realHeight": 38.7, "children": [
+      {"type": "Body_st", "x": -239.75, "y": -13.3, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 244.4, "y": -15.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 221.85, "y": 18.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -210.15, "y": 18.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "it_rod02copy", "x": 26983.7, "y": -206.2, "rotation": -0.2909415606595595, "width": 489.05, "height": 179.75, "scaleX": 0.9999724679794585, "scaleY": 0.9347518115103004, "realWidth": 499.25, "realHeight": 38.7, "children": [
+      {"type": "Body_st", "x": -239.75, "y": -13.3, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 244.4, "y": -15.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 221.85, "y": 18.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -210.15, "y": 18.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "it_rod02copy", "x": 26215.7, "y": -71.8, "rotation": -0.2909415606595595, "width": 489.05, "height": 179.75, "scaleX": 0.9999724679794585, "scaleY": 0.9347518115103004, "realWidth": 499.25, "realHeight": 38.7, "children": [
+      {"type": "Body_st", "x": -239.75, "y": -13.3, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 244.4, "y": -15.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 221.85, "y": 18.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -210.15, "y": 18.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "it_rod02copy", "x": 25447.7, "y": 80.4, "rotation": -0.2909415606595595, "width": 489.05, "height": 179.75, "scaleX": 0.9999724679794585, "scaleY": 0.9347518115103004, "realWidth": 499.25, "realHeight": 38.7, "children": [
+      {"type": "Body_st", "x": -239.75, "y": -13.3, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 244.4, "y": -15.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 221.85, "y": 18.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -210.15, "y": 18.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "it_rod02copy", "x": 24625.45, "y": 178.55, "rotation": -0.15152427864558435, "width": 499.2, "height": 113.3, "scaleX": 0.9999826567606215, "scaleY": 0.9347545722159727, "realWidth": 499.25, "realHeight": 38.7, "children": [
+      {"type": "Body_st", "x": -239.75, "y": -13.3, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 244.4, "y": -15.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 221.85, "y": 18.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -210.15, "y": 18.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "it_rod02copy", "x": 24212.65, "y": 239.95, "rotation": -0.15152427864558435, "width": 499.2, "height": 113.3, "scaleX": 0.9999826567606215, "scaleY": 0.9347545722159727, "realWidth": 499.25, "realHeight": 38.7, "children": [
+      {"type": "Body_st", "x": -239.75, "y": -13.3, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 244.4, "y": -15.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 221.85, "y": 18.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -210.15, "y": 18.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "it_tramp_2_static", "x": 23509, "y": 404, "rotation": -0.060564277930037, "width": 105.1, "height": 58.5, "scaleX": 1.0000026599701508, "scaleY": 1.0000026599701508, "realWidth": 102.2, "realHeight": 52.55, "children": [
+      {"type": "Body_st", "x": -45.4, "y": 23.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 47.35, "y": -20.6, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 46.1, "y": 22.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "it_rod04copy", "x": 18680.6, "y": 215.3, "rotation": -0.7877449409500261, "width": 79.85, "height": 80.05, "scaleX": 0.19356583280260742, "scaleY": 0.4422233817408427, "realWidth": 85.15, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 18778.35, "y": 75.65, "rotation": -1.175793078121036, "width": 58.45, "height": 89.3, "scaleX": 0.1935049247334096, "scaleY": 0.4422525538845493, "realWidth": 85.15, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 18107.1, "y": -165.1, "rotation": -1.363476160151062, "width": 44.8, "height": 89.1, "scaleX": 0.19355212463968668, "scaleY": 0.44228865872034634, "realWidth": 85.15, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 18111.85, "y": 27.8, "rotation": -1.896190669844593, "width": 53.6, "height": 89.6, "scaleX": 0.1935035692917378, "scaleY": 0.44232403446809665, "realWidth": 85.15, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 18257.3, "y": -395.2, "rotation": -0.4205267182450711, "width": 89.1, "height": 60.2, "scaleX": 0.19346101815488093, "scaleY": 0.442287827498644, "realWidth": 85.1, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 18447.45, "y": -429, "rotation": -3.0910376003007096, "width": 86.45, "height": 32.1, "scaleX": 0.19354563770347555, "scaleY": 0.4423262928968694, "realWidth": 85.15, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 18649.45, "y": -365.65, "rotation": -2.6193361111808944, "width": 87.7, "height": 66.65, "scaleX": 0.19350428220831473, "scaleY": 0.4423229209092387, "realWidth": 85.15, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 18771.9, "y": -235.8, "rotation": -2.0952851308294997, "width": 66.75, "height": 87.65, "scaleX": 0.19348907214996122, "scaleY": 0.44231345857251503, "realWidth": 85.15, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 18812.55, "y": -82.75, "rotation": -1.5466616957321624, "width": 29.9, "height": 85.8, "scaleX": 0.19350726800675877, "scaleY": 0.4423145410980938, "realWidth": 85.15, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 18621.75, "y": 261.2, "rotation": 2.563881640434392, "width": 187.55, "height": 135.7, "scaleX": 0.4675917586192926, "scaleY": 0.4423794338379399, "realWidth": 205.75, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 18734.65, "y": 149.55, "rotation": -0.9969066834876504, "width": 135.1, "height": 187.95, "scaleX": 0.4675966204384844, "scaleY": 0.44234572764611135, "realWidth": 205.75, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 18803.95, "y": -10.95, "rotation": -1.3601032666304766, "width": 70.25, "height": 207, "scaleX": 0.4676156188417362, "scaleY": 0.44231860008483, "realWidth": 205.75, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 18802.5, "y": -154.25, "rotation": -1.839582517713869, "width": 81.5, "height": 205.75, "scaleX": 0.4675953721249225, "scaleY": 0.442295247110439, "realWidth": 205.75, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 18719.85, "y": -303.45, "rotation": -2.315543200365048, "width": 159.9, "height": 170.15, "scaleX": 0.46754325691476756, "scaleY": 0.4422528107995634, "realWidth": 205.7, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 18572.3, "y": -398.05, "rotation": -2.8385550152590935, "width": 252.9, "height": 103.05, "scaleX": 0.5823507993879554, "scaleY": 0.4423368634851258, "realWidth": 256.25, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 18358.8, "y": -422.5, "rotation": 2.97894914476091, "width": 216.4, "height": 62.25, "scaleX": 0.48802339468726236, "scaleY": 0.4423202763602107, "realWidth": 214.7, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 18252.15, "y": 209.8, "rotation": -2.458846300725558, "width": 197.85, "height": 170.75, "scaleX": 0.5100546580160418, "scaleY": 0.5967688729910545, "realWidth": 224.4, "realHeight": 37.6, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 18138.85, "y": 86.9, "rotation": -2.196305488878931, "width": 162.35, "height": 203.25, "scaleX": 0.5040885042164196, "scaleY": 0.6357985913178579, "realWidth": 221.8, "realHeight": 40.1, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 18097.7, "y": -63.4, "rotation": -1.599856207977623, "width": 41.6, "height": 216.5, "scaleX": 0.4898614559764689, "scaleY": 0.5614870946982032, "realWidth": 215.5, "realHeight": 35.4, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 18130.65, "y": -240.5, "rotation": 2.023199751707671, "width": 127.5, "height": 211.25, "scaleX": 0.4939342131749689, "scaleY": 0.5729800251132768, "realWidth": 217.3, "realHeight": 36.1, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 18208.45, "y": -360.6, "rotation": 2.4386938944408194, "width": 142.7, "height": 126.9, "scaleX": 0.37134590115205407, "scaleY": 0.44226105648138053, "realWidth": 163.35, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_Tramp2_static", "x": 18473.9, "y": 386.6, "rotation": -3.130896599703708, "width": 148.7, "height": 68.45, "scaleX": -0.9999961733046344, "scaleY": 0.8612693283498558, "realWidth": 147.95, "realHeight": 67.85, "children": [
+      {"type": "Body_st", "x": -67.9, "y": 35.15, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 70.65, "y": -35.35, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 70.75, "y": 36.3, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "it_Tramp2_static", "x": 18323, "y": 386.2, "rotation": 0.000015180018213451657, "width": 148.15, "height": 67.85, "scaleX": 0.9999694825382939, "scaleY": 0.8613039135503545, "realWidth": 148.05, "realHeight": 67.85, "children": [
+      {"type": "Body_st", "x": -67.9, "y": 35.15, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 70.65, "y": -35.35, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 70.75, "y": 36.3, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "Joint_mk", "x": 21656.75, "y": 112.6, "rotation": -1.6591277875145358, "width": 13.7, "height": 13.7, "scaleX": 0.5727130898926653, "scaleY": 0.5727130898926653, "realWidth": 12.6, "realHeight": 12.6},
+    {"type": "Joint_mk", "x": 21723.15, "y": 195.9, "rotation": -1.6591277875145358, "width": 13.7, "height": 13.7, "scaleX": 0.5727130898926653, "scaleY": 0.5727130898926653, "realWidth": 12.6, "realHeight": 12.6},
+    {"type": "Joint_mk", "x": 21767.3, "y": 294, "rotation": -1.6591277875145358, "width": 13.7, "height": 13.7, "scaleX": 0.5727130898926653, "scaleY": 0.5727130898926653, "realWidth": 12.6, "realHeight": 12.6},
+    {"type": "it_rod01", "x": 21690.75, "y": 153.3, "rotation": 0.904909647843626, "width": 84.1, "height": 102.2, "scaleX": 0.3515834659709046, "scaleY": 0.41333949674858445, "realWidth": 120.1, "realHeight": 12.6, "children": [
+      {"type": "Rect_bd", "x": -0.15, "y": 1.45, "rotation": 0, "width": 335.7, "height": 25, "scaleX": 33.57069396972656, "scaleY": 2.50360107421875}
+    ]},
+    {"type": "it_rod01", "x": 21747, "y": 246.45, "rotation": 1.1488589321204103, "width": 60.7, "height": 114.7, "scaleX": 0.35157471741534296, "scaleY": 0.413355477020801, "realWidth": 120.1, "realHeight": 12.6, "children": [
+      {"type": "Rect_bd", "x": -0.15, "y": 1.45, "rotation": 0, "width": 335.7, "height": 25, "scaleX": 33.57069396972656, "scaleY": 2.50360107421875}
+    ]},
+    {"type": "Joint_mk", "x": 21789.05, "y": 341.25, "rotation": -1.1487827657132341, "width": 29.1, "height": 29.1, "scaleX": 0.999993614482795, "scaleY": 0.999993614482795, "realWidth": 22, "realHeight": 22},
+    {"type": "Joint_mk", "x": 21778.45, "y": 318.05, "rotation": -0.42107346521686434, "width": 18, "height": 18, "scaleX": 0.6181604967571909, "scaleY": 0.6181604967571909, "realWidth": 13.6, "realHeight": 13.6},
+    {"type": "it_rod01", "x": 21784.55, "y": 328.65, "rotation": 1.1489225816704633, "width": 26.1, "height": 37.6, "scaleX": 0.10426517140446886, "scaleY": 0.413355477020801, "realWidth": 35.6, "realHeight": 12.6, "children": [
+      {"type": "Rect_bd", "x": -0.15, "y": 1.45, "rotation": 0, "width": 335.7, "height": 25, "scaleX": 33.57069396972656, "scaleY": 2.50360107421875}
+    ]},
+    {"type": "it_rod01", "x": 21775.95, "y": 309.3, "rotation": 1.1489225816704633, "width": 26.1, "height": 37.6, "scaleX": 0.10426517140446886, "scaleY": 0.413355477020801, "realWidth": 35.6, "realHeight": 12.6, "children": [
+      {"type": "Rect_bd", "x": -0.15, "y": 1.45, "rotation": 0, "width": 335.7, "height": 25, "scaleX": 33.57069396972656, "scaleY": 2.50360107421875}
+    ]},
+    {"type": "it_Brick", "x": 21800.6, "y": 350.25, "rotation": -1.1487955488864665, "width": 62.9, "height": 88.2, "scaleX": 3.196039317731291, "scaleY": 3.196039317731291, "realWidth": 75.95, "realHeight": 47.35, "children": [
+      {"type": "Mask_mk", "x": -0.85, "y": 0.4, "rotation": 0, "width": 6.15, "height": 7.25, "scaleX": 0.508575439453125, "scaleY": 0.508575439453125},
+      {"type": "Rect_bd", "x": -0.2, "y": -0.1, "rotation": 0, "width": 14.5, "height": 11.1, "scaleX": 1.4499969482421875, "scaleY": 1.114990234375},
+      {"type": "Mass_0001kg", "x": 4.05, "y": 2.55, "rotation": 0, "width": 5.4, "height": 4.3, "scaleX": 0.420166015625, "scaleY": 0.420166015625},
+      {"type": "Health_10", "x": 4.4, "y": -2.8, "rotation": 0, "width": 6.4, "height": 4.35, "scaleX": 0.364410400390625, "scaleY": 0.364410400390625, "children": [
+        {"type": "instance3453", "x": -2.25, "y": -9.9, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "value": "10hp"}
+      ]},
+      {"type": "Health_5", "x": 7.1, "y": -2.05, "rotation": 0, "width": 8.65, "height": 5.85, "scaleX": 0.4915313720703125, "scaleY": 0.4915313720703125, "children": [
+        {"type": "instance3456", "x": -2.25, "y": -9.9, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "value": "5hp"}
+      ]},
+      {"type": "Mask_mk", "x": -0.65, "y": 0.5, "rotation": 0, "width": 4.45, "height": 5.3, "scaleX": 0.371429443359375, "scaleY": 0.371429443359375},
+      {"type": "Mask_mk", "x": 0.05, "y": -0.3, "rotation": 0, "width": 4.15, "height": 5, "scaleX": 0.34857177734375, "scaleY": 0.34857177734375},
+      {"type": "sc_Brick_part", "x": 0.05, "y": 0, "rotation": 0, "width": 12.55, "height": 10.15, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": -2.6, "y": -5.7, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375},
+        {"type": "Body_mk", "x": 7.25, "y": -5.45, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375},
+        {"type": "Body_mk", "x": 7.25, "y": 1.3, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375}
+      ]},
+      {"type": "sc_Brick_part2", "x": -0.05, "y": 0, "rotation": 0, "width": 18.3, "height": 14.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": -3.65, "y": -5.6, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": 7.5, "y": 5.85, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": -7.4, "y": 5.85, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875}
+      ]}
+    ]},
+    {"type": "Joint_mk", "x": 21469.2, "y": 81, "rotation": -0.9853717338581901, "width": 17.5, "height": 17.5, "scaleX": 0.5727093741071804, "scaleY": 0.5727093741071804, "realWidth": 12.6, "realHeight": 12.6},
+    {"type": "Joint_mk", "x": 21469.15, "y": 187.5, "rotation": -0.9853717338581901, "width": 17.5, "height": 17.5, "scaleX": 0.5727093741071804, "scaleY": 0.5727093741071804, "realWidth": 12.6, "realHeight": 12.6},
+    {"type": "Joint_mk", "x": 21442.35, "y": 291.75, "rotation": -0.9853717338581901, "width": 17.5, "height": 17.5, "scaleX": 0.5727093741071804, "scaleY": 0.5727093741071804, "realWidth": 12.6, "realHeight": 12.6},
+    {"type": "it_rod01", "x": 21470.4, "y": 134, "rotation": 1.5786545162233931, "width": 13.5, "height": 120.2, "scaleX": 0.35157334820911373, "scaleY": 0.4133451070942955, "realWidth": 120.1, "realHeight": 12.6, "children": [
+      {"type": "Rect_bd", "x": -0.15, "y": 1.45, "rotation": 0, "width": 335.7, "height": 25, "scaleX": 33.57069396972656, "scaleY": 2.50360107421875}
+    ]},
+    {"type": "it_rod01", "x": 21456.25, "y": 241.85, "rotation": 1.8226706458435389, "width": 42.1, "height": 119.4, "scaleX": 0.3515621466767337, "scaleY": 0.4133390661119741, "realWidth": 120.1, "realHeight": 12.6, "children": [
+      {"type": "Rect_bd", "x": -0.15, "y": 1.45, "rotation": 0, "width": 335.7, "height": 25, "scaleX": 33.57069396972656, "scaleY": 2.50360107421875}
+    ]},
+    {"type": "Joint_mk", "x": 21429.95, "y": 342.15, "rotation": -0.47502005415416343, "width": 29.6, "height": 29.6, "scaleX": 0.999996720924254, "scaleY": 0.999996720924254, "realWidth": 22, "realHeight": 22},
+    {"type": "Joint_mk", "x": 21436.1, "y": 317.45, "rotation": 0.2526900452905334, "width": 16.6, "height": 16.6, "scaleX": 0.6181555624237337, "scaleY": 0.6181555624237337, "realWidth": 13.6, "realHeight": 13.6},
+    {"type": "it_rod01", "x": 21434.3, "y": 329.55, "rotation": 1.8226994079833116, "width": 21.1, "height": 37.6, "scaleX": 0.10425773280795651, "scaleY": 0.4133390661119741, "realWidth": 35.6, "realHeight": 12.6, "children": [
+      {"type": "Rect_bd", "x": -0.15, "y": 1.45, "rotation": 0, "width": 335.7, "height": 25, "scaleX": 33.57069396972656, "scaleY": 2.50360107421875}
+    ]},
+    {"type": "it_rod01", "x": 21439.65, "y": 309.05, "rotation": 1.8226994079833116, "width": 21.1, "height": 37.6, "scaleX": 0.10425773280795651, "scaleY": 0.4133390661119741, "realWidth": 35.6, "realHeight": 12.6, "children": [
+      {"type": "Rect_bd", "x": -0.15, "y": 1.45, "rotation": 0, "width": 335.7, "height": 25, "scaleX": 33.57069396972656, "scaleY": 2.50360107421875}
+    ]},
+    {"type": "it_Brick", "x": 21433.35, "y": 356.4, "rotation": -0.47502005415416343, "width": 72, "height": 75.7, "scaleX": 3.196047851739493, "scaleY": 3.196047851739493, "realWidth": 75.95, "realHeight": 47.35, "children": [
+      {"type": "Mask_mk", "x": -0.85, "y": 0.4, "rotation": 0, "width": 6.15, "height": 7.25, "scaleX": 0.508575439453125, "scaleY": 0.508575439453125},
+      {"type": "Rect_bd", "x": -0.2, "y": -0.1, "rotation": 0, "width": 14.5, "height": 11.1, "scaleX": 1.4499969482421875, "scaleY": 1.114990234375},
+      {"type": "Mass_0001kg", "x": 4.05, "y": 2.55, "rotation": 0, "width": 5.4, "height": 4.3, "scaleX": 0.420166015625, "scaleY": 0.420166015625},
+      {"type": "Health_10", "x": 4.4, "y": -2.8, "rotation": 0, "width": 6.4, "height": 4.35, "scaleX": 0.364410400390625, "scaleY": 0.364410400390625, "children": [
+        {"type": "instance3393", "x": -2.25, "y": -9.9, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "value": "10hp"}
+      ]},
+      {"type": "Health_5", "x": 7.1, "y": -2.05, "rotation": 0, "width": 8.65, "height": 5.85, "scaleX": 0.4915313720703125, "scaleY": 0.4915313720703125, "children": [
+        {"type": "instance3396", "x": -2.25, "y": -9.9, "rotation": 0, "width": 17.55, "height": 11.05, "scaleX": 1, "scaleY": 1, "value": "5hp"}
+      ]},
+      {"type": "Mask_mk", "x": -0.65, "y": 0.5, "rotation": 0, "width": 4.45, "height": 5.3, "scaleX": 0.371429443359375, "scaleY": 0.371429443359375},
+      {"type": "Mask_mk", "x": 0.05, "y": -0.3, "rotation": 0, "width": 4.15, "height": 5, "scaleX": 0.34857177734375, "scaleY": 0.34857177734375},
+      {"type": "sc_Brick_part", "x": 0.05, "y": 0, "rotation": 0, "width": 12.55, "height": 10.15, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": -2.6, "y": -5.7, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375},
+        {"type": "Body_mk", "x": 7.25, "y": -5.45, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375},
+        {"type": "Body_mk", "x": 7.25, "y": 1.3, "rotation": 0, "width": 2.7, "height": 2.65, "scaleX": 0.3725433349609375, "scaleY": 0.3725433349609375}
+      ]},
+      {"type": "sc_Brick_part2", "x": -0.05, "y": 0, "rotation": 0, "width": 18.3, "height": 14.8, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "Body_mk", "x": -3.65, "y": -5.6, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": 7.5, "y": 5.85, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875},
+        {"type": "Body_mk", "x": -7.4, "y": 5.85, "rotation": 0, "width": 3.4, "height": 3.35, "scaleX": 0.4705810546875, "scaleY": 0.4705810546875}
+      ]}
+    ]},
+    {"type": "it_tramp_2_static", "x": 21056.35, "y": 465, "rotation": 0, "width": 102.2, "height": 52.55, "scaleX": 1, "scaleY": 1, "realWidth": 102.2, "realHeight": 52.55, "children": [
+      {"type": "Body_st", "x": -45.4, "y": 23.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 47.35, "y": -20.6, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 46.1, "y": 22.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "it_rod02copy", "x": 14806.6, "y": -7.5, "rotation": 1.688038797992327, "width": 95.85, "height": 500.2, "scaleX": 0.9999682549005072, "scaleY": 0.9347620805170215, "realWidth": 499.25, "realHeight": 38.7, "children": [
+      {"type": "Body_st", "x": -239.75, "y": -13.3, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 244.4, "y": -15.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 221.85, "y": 18.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -210.15, "y": 18.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "it_rod04copy", "x": 17807.3, "y": 214.3, "rotation": -0.7822231427458558, "width": 80.05, "height": 79.75, "scaleX": 0.19353391074387022, "scaleY": 0.4422031231334254, "realWidth": 85.15, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 17905.85, "y": 75.1, "rotation": -1.1702422514609838, "width": 58.85, "height": 89.25, "scaleX": 0.19350930684205062, "scaleY": 0.44224360493606296, "realWidth": 85.15, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 17236, "y": -169.3, "rotation": -1.3580467736367177, "width": 45.2, "height": 89.1, "scaleX": 0.19352650223059656, "scaleY": 0.4422595650312155, "realWidth": 85.15, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 17239.6, "y": 23.65, "rotation": -1.8907008295735037, "width": 53.25, "height": 89.6, "scaleX": 0.19350261632573038, "scaleY": 0.4422980076196082, "realWidth": 85.15, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 17387.4, "y": -398.55, "rotation": -0.4150584495788114, "width": 89.15, "height": 59.85, "scaleX": 0.19344133569033578, "scaleY": 0.442278105668421, "realWidth": 85.1, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 17577.75, "y": -431.3, "rotation": -3.0855144705159945, "width": 86.6, "height": 32.6, "scaleX": 0.19354161491188468, "scaleY": 0.4423044687440037, "realWidth": 85.15, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 17779.3, "y": -366.85, "rotation": -2.613794871900766, "width": 87.6, "height": 66.95, "scaleX": 0.19350870283407065, "scaleY": 0.4422886445069421, "realWidth": 85.15, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 17901.1, "y": -236.3, "rotation": -2.0897340378533387, "width": 66.45, "height": 87.75, "scaleX": 0.19348820936250843, "scaleY": 0.4422882312651758, "realWidth": 85.15, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 17940.9, "y": -83.05, "rotation": -1.5411420280568644, "width": 30.4, "height": 85.95, "scaleX": 0.19350548242902366, "scaleY": 0.44228897036227915, "realWidth": 85.15, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 17748.2, "y": 259.85, "rotation": 2.5694053028513255, "width": 188.05, "height": 134.8, "scaleX": 0.46759159728808825, "scaleY": 0.44236464863133435, "realWidth": 205.75, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 17861.75, "y": 148.85, "rotation": -0.9913526610342901, "width": 136, "height": 187.45, "scaleX": 0.46757563916599637, "scaleY": 0.4423221776578052, "realWidth": 205.7, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 17931.9, "y": -11.3, "rotation": -1.3546232800554208, "width": 71.35, "height": 206.95, "scaleX": 0.4675939057132306, "scaleY": 0.442312839534086, "realWidth": 205.75, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 17931.25, "y": -154.6, "rotation": -1.8340854869078365, "width": 80.45, "height": 205.9, "scaleX": 0.46757451179928056, "scaleY": 0.44227263413312984, "realWidth": 205.7, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 17849.45, "y": -304.25, "rotation": -2.310020603212551, "width": 159.15, "height": 170.75, "scaleX": 0.46751503586495324, "scaleY": 0.4422395155148343, "realWidth": 205.7, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 17702.4, "y": -399.65, "rotation": -2.833046266544265, "width": 252.6, "height": 104.35, "scaleX": 0.5823719488411668, "scaleY": 0.4423119386105386, "realWidth": 256.25, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 17489.05, "y": -425.3, "rotation": 2.984451768205232, "width": 216.4, "height": 61.15, "scaleX": 0.4880074136104586, "scaleY": 0.44229781074175967, "realWidth": 214.7, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 17378.9, "y": 206.4, "rotation": -2.453296539329942, "width": 197.25, "height": 171.6, "scaleX": 0.5100422618752036, "scaleY": 0.596742650290637, "realWidth": 224.4, "realHeight": 37.6, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 17266.3, "y": 82.9, "rotation": -2.1907685106565467, "width": 161.45, "height": 203.75, "scaleX": 0.5040549321816349, "scaleY": 0.635819754321976, "realWidth": 221.8, "realHeight": 40.1, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 17225.95, "y": -67.65, "rotation": -1.5943514540044295, "width": 40.4, "height": 216.3, "scaleX": 0.4898361684681712, "scaleY": 0.5615121761519641, "realWidth": 215.5, "realHeight": 35.4, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 17259.9, "y": -244.55, "rotation": 2.028702375151993, "width": 128.45, "height": 210.9, "scaleX": 0.49390431288069586, "scaleY": 0.5729878625423843, "realWidth": 217.3, "realHeight": 36.1, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_rod04copy", "x": 17338.35, "y": -364.2, "rotation": 2.4441818704991456, "width": 143.1, "height": 126.3, "scaleX": 0.3713250850849613, "scaleY": 0.44224405033453373, "realWidth": 163.35, "realHeight": 27.9, "children": [
+      {"type": "Rect_st", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875}
+    ]},
+    {"type": "it_Tramp2_static", "x": 17597.65, "y": 385, "rotation": -3.1253740025512102, "width": 149, "height": 69.2, "scaleX": -0.9999942260161986, "scaleY": 0.8612717256711193, "realWidth": 147.95, "realHeight": 67.85, "children": [
+      {"type": "Body_st", "x": -67.9, "y": 35.15, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 70.65, "y": -35.35, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 70.75, "y": 36.3, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "it_Tramp2_static", "x": 17447.1, "y": 384, "rotation": 0.0055388424351468, "width": 147.95, "height": 67.9, "scaleX": 0.9999695641479217, "scaleY": 0.8612988530805427, "realWidth": 148.05, "realHeight": 67.85, "children": [
+      {"type": "Body_st", "x": -67.9, "y": 35.15, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 70.65, "y": -35.35, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 70.75, "y": 36.3, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "it_rod02copy", "x": 14250.5, "y": 81.85, "rotation": 0.046779756127786856, "width": 500.5, "height": 61.05, "scaleX": 0.9999803603095184, "scaleY": 0.9347691425342189, "realWidth": 499.25, "realHeight": 38.7, "children": [
+      {"type": "Body_st", "x": -239.75, "y": -13.3, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 244.4, "y": -15.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 221.85, "y": 18.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -210.15, "y": 18.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "it_rod02copy", "x": 13772.15, "y": 83.5, "rotation": -0.05329411447022968, "width": 500.55, "height": 65.1, "scaleX": 0.9999854653250262, "scaleY": 0.9347680944124389, "realWidth": 499.25, "realHeight": 38.7, "children": [
+      {"type": "Body_st", "x": -239.75, "y": -13.3, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 244.4, "y": -15.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 221.85, "y": 18.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -210.15, "y": 18.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "it_rod02copy", "x": 12881.7, "y": 123.8, "rotation": -0.2713372329271592, "width": 491.1, "height": 170.6, "scaleX": 0.9999816874693715, "scaleY": 0.9347728911540669, "realWidth": 499.25, "realHeight": 38.7, "children": [
+      {"type": "Body_st", "x": -239.75, "y": -13.3, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 244.4, "y": -15.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 221.85, "y": 18.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -210.15, "y": 18.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "it_rod02copy", "x": 12436.4, "y": 187.95, "rotation": -0.028068918941108148, "width": 500.1, "height": 52.55, "scaleX": 0.9999818048181581, "scaleY": 0.9347701179240595, "realWidth": 499.25, "realHeight": 38.7, "children": [
+      {"type": "Body_st", "x": -239.75, "y": -13.3, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 244.4, "y": -15.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 221.85, "y": 18.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -210.15, "y": 18.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "it_rod02copy", "x": 11715.6, "y": 39.45, "rotation": -0.05770564081594594, "width": 500.6, "height": 67.3, "scaleX": 0.9999863304194824, "scaleY": 0.9347680850719946, "realWidth": 499.25, "realHeight": 38.7, "children": [
+      {"type": "Body_st", "x": -239.75, "y": -13.3, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 244.4, "y": -15.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 221.85, "y": 18.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -210.15, "y": 18.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "it_rod02copy", "x": 11244.3, "y": 118.6, "rotation": -0.2713372329271592, "width": 491.1, "height": 170.6, "scaleX": 0.9999816874693715, "scaleY": 0.9347728911540669, "realWidth": 499.25, "realHeight": 38.7, "children": [
+      {"type": "Body_st", "x": -239.75, "y": -13.3, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 244.4, "y": -15.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 221.85, "y": 18.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -210.15, "y": 18.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "it_rod02copy", "x": 10841.2, "y": 229.6, "rotation": -0.2713372329271592, "width": 491.1, "height": 170.6, "scaleX": 0.9999816874693715, "scaleY": 0.9347728911540669, "realWidth": 499.25, "realHeight": 38.7, "children": [
+      {"type": "Body_st", "x": -239.75, "y": -13.3, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 244.4, "y": -15.9, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 221.85, "y": 18.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -210.15, "y": 18.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "Car_SpyCar1", "x": 489.35, "y": 401.85, "rotation": 0, "width": 179.4, "height": 59.15, "scaleX": 1, "scaleY": 1, "realWidth": 179.4, "realHeight": 59.15, "children": [
+      {"type": "Rifle", "x": -2.25, "y": -20.3, "rotation": 0.0026549052906999927, "width": 129.65, "height": 35.25, "scaleX": 0.9999882658487913, "scaleY": 0.9999882658487913, "gun": true, "children": [
+        {"type": "Mask_mk", "x": -18.15, "y": -9.05, "rotation": 0, "width": 5.95, "height": 7.05, "scaleX": 0.496002197265625, "scaleY": 0.496002197265625},
+        {"type": "lowerAngle_mk", "x": 0.05, "y": 0, "rotation": 0.44367731128502097, "width": 36, "height": 21.05, "scaleX": 1.0000019335402108, "scaleY": 1.0000019335402108},
+        {"type": "upperAngle_mk", "x": 0.05, "y": -0.05, "rotation": 3.019822542223119, "width": 37.65, "height": 10.1, "scaleX": 1.0000049855901445, "scaleY": 1.0000049855901445},
+        {"type": "BlackSmoke_mk", "x": 32.35, "y": -6.55, "rotation": 0, "width": 7.4, "height": 6.8, "scaleX": 0.2236785888671875, "scaleY": 0.2236785888671875},
+        {"type": "damage", "x": -5.85, "y": -16.8, "rotation": 0, "width": 7.1, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "12"},
+        {"type": "rate", "x": 1.25, "y": -16.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "1"},
+        {"type": "pouse", "x": 8.35, "y": -16.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "20"},
+        {"type": "shots", "x": 15.45, "y": -16.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "1"},
+        {"type": "Trace_mc", "x": 51.6, "y": -6.5, "rotation": 0, "width": 43, "height": 10, "scaleX": 1, "scaleY": 1}
+      ]},
+      {"type": "Wheel_SpyCar", "x": -32.95, "y": 8, "rotation": 0, "width": 25, "height": 25, "scaleX": 1, "scaleY": 1},
+      {"type": "Wheel_SpyCar", "x": 39.1, "y": 9.25, "rotation": 0, "width": 22.4, "height": 22.4, "scaleX": 0.8979949951171875, "scaleY": 0.8979949951171875},
+      {"type": "Corpus_SpyCar", "x": 0, "y": 0, "rotation": 0, "width": 162.15, "height": 50.95, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "TurboFierPorsche", "x": -67.8, "y": -2.5, "rotation": 0, "width": 32.35, "height": 11.35, "scaleX": 3.78570556640625, "scaleY": 3.78570556640625},
+        {"type": "maincar_turbo_mc_142", "x": -60.7, "y": -13.75, "rotation": 0, "width": 47.6, "height": 22.55, "scaleX": 1, "scaleY": 1},
+        {"type": "ac_Burning", "x": -10.7, "y": -14.6, "rotation": 0, "width": 43.7, "height": 22.65, "scaleX": 0.5480804443359375, "scaleY": 0.5480804443359375},
+        {"type": "ac_Burning", "x": -58.35, "y": -22.45, "rotation": -0.25389113094215915, "width": 31.9, "height": 21.85, "scaleX": 0.3643249042127064, "scaleY": 0.3643249042127064},
+        {"type": "ac_Burning", "x": -15.4, "y": -34.9, "rotation": 2.841727106433487, "width": 32.2, "height": 23, "scaleX": 0.36432624626603705, "scaleY": 0.36432624626603705},
+        {"type": "ac_Burning", "x": 45.25, "y": -26.15, "rotation": 3.063444055614181, "width": 30.15, "height": 17.3, "scaleX": 0.364332119927948, "scaleY": 0.364332119927948}
+      ]},
+      {"type": "Body_st", "x": -44.4, "y": -8.7, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -3.15, "y": -18.3, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 44.85, "y": -7.65, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 70.85, "y": 6.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 59.35, "y": 13.35, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -30.4, "y": 6.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Back_dr", "x": 4.65, "y": -29, "rotation": 0, "width": 14.9, "height": 6.6, "scaleX": 1, "scaleY": 1},
+      {"type": "Mass_1200kg", "x": 22.5, "y": -29.3, "rotation": 0, "width": 12.9, "height": 10.2, "scaleX": 1, "scaleY": 1},
+      {"type": "User_pl", "x": 41.1, "y": -29.5, "rotation": 0, "width": 15.45, "height": 10.45, "scaleX": 1, "scaleY": 1},
+      {"type": "Max_080", "x": 58.95, "y": -26.5, "rotation": 0, "width": 11.15, "height": 9.45, "scaleX": 1, "scaleY": 1},
+      {"type": "Smoke_mk", "x": -62.2, "y": 8.6, "rotation": 0, "width": 12.4, "height": 11.4, "scaleX": 0.375, "scaleY": 0.375},
+      {"type": "BlackSmoke_mk", "x": 44.65, "y": -5.4, "rotation": 0.07814859797561219, "width": 33.7, "height": 11, "scaleX": 0.9999998901039302, "scaleY": 0.2763258057201186},
+      {"type": "Back_br", "x": 4.65, "y": -36.35, "rotation": 0, "width": 13.9, "height": 4.8, "scaleX": 1, "scaleY": 1},
+      {"type": "Acc_10", "x": -28.6, "y": -29.6, "rotation": 0, "width": 19.8, "height": 11.65, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "Car_SpyCar1", "x": 2229.6, "y": 401.85, "rotation": 0, "width": 179.4, "height": 59.15, "scaleX": 1, "scaleY": 1, "realWidth": 179.4, "realHeight": 59.15, "children": [
+      {"type": "Rifle", "x": -2.25, "y": -20.3, "rotation": 0.0026549052906999927, "width": 129.65, "height": 35.25, "scaleX": 0.9999882658487913, "scaleY": 0.9999882658487913, "gun": true, "children": [
+        {"type": "Mask_mk", "x": -18.15, "y": -9.05, "rotation": 0, "width": 5.95, "height": 7.05, "scaleX": 0.496002197265625, "scaleY": 0.496002197265625},
+        {"type": "lowerAngle_mk", "x": 0.05, "y": 0, "rotation": 0.44367731128502097, "width": 36, "height": 21.05, "scaleX": 1.0000019335402108, "scaleY": 1.0000019335402108},
+        {"type": "upperAngle_mk", "x": 0.05, "y": -0.05, "rotation": 3.019822542223119, "width": 37.65, "height": 10.1, "scaleX": 1.0000049855901445, "scaleY": 1.0000049855901445},
+        {"type": "BlackSmoke_mk", "x": 32.35, "y": -6.55, "rotation": 0, "width": 7.4, "height": 6.8, "scaleX": 0.2236785888671875, "scaleY": 0.2236785888671875},
+        {"type": "damage", "x": -5.85, "y": -16.8, "rotation": 0, "width": 7.1, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "12"},
+        {"type": "rate", "x": 1.25, "y": -16.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "1"},
+        {"type": "pouse", "x": 8.35, "y": -16.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "20"},
+        {"type": "shots", "x": 15.45, "y": -16.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "1"},
+        {"type": "Trace_mc", "x": 51.6, "y": -6.5, "rotation": 0, "width": 43, "height": 10, "scaleX": 1, "scaleY": 1}
+      ]},
+      {"type": "Wheel_SpyCar", "x": -32.95, "y": 8, "rotation": 0, "width": 25, "height": 25, "scaleX": 1, "scaleY": 1},
+      {"type": "Wheel_SpyCar", "x": 39.1, "y": 9.25, "rotation": 0, "width": 22.4, "height": 22.4, "scaleX": 0.8979949951171875, "scaleY": 0.8979949951171875},
+      {"type": "Corpus_SpyCar", "x": 0, "y": 0, "rotation": 0, "width": 162.15, "height": 50.95, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "TurboFierPorsche", "x": -67.8, "y": -2.5, "rotation": 0, "width": 32.35, "height": 11.35, "scaleX": 3.78570556640625, "scaleY": 3.78570556640625},
+        {"type": "maincar_turbo_mc_142", "x": -60.7, "y": -13.75, "rotation": 0, "width": 47.6, "height": 22.55, "scaleX": 1, "scaleY": 1},
+        {"type": "ac_Burning", "x": -10.7, "y": -14.6, "rotation": 0, "width": 43.7, "height": 22.65, "scaleX": 0.5480804443359375, "scaleY": 0.5480804443359375},
+        {"type": "ac_Burning", "x": -58.35, "y": -22.45, "rotation": -0.25389113094215915, "width": 31.9, "height": 21.85, "scaleX": 0.3643249042127064, "scaleY": 0.3643249042127064},
+        {"type": "ac_Burning", "x": -15.4, "y": -34.9, "rotation": 2.841727106433487, "width": 32.2, "height": 23, "scaleX": 0.36432624626603705, "scaleY": 0.36432624626603705},
+        {"type": "ac_Burning", "x": 45.25, "y": -26.15, "rotation": 3.063444055614181, "width": 30.15, "height": 17.3, "scaleX": 0.364332119927948, "scaleY": 0.364332119927948}
+      ]},
+      {"type": "Body_st", "x": -44.4, "y": -8.7, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -3.15, "y": -18.3, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 44.85, "y": -7.65, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 70.85, "y": 6.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 59.35, "y": 13.35, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -30.4, "y": 6.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Back_dr", "x": 4.65, "y": -29, "rotation": 0, "width": 14.9, "height": 6.6, "scaleX": 1, "scaleY": 1},
+      {"type": "Mass_1200kg", "x": 22.5, "y": -29.3, "rotation": 0, "width": 12.9, "height": 10.2, "scaleX": 1, "scaleY": 1},
+      {"type": "User_pl", "x": 41.1, "y": -29.5, "rotation": 0, "width": 15.45, "height": 10.45, "scaleX": 1, "scaleY": 1},
+      {"type": "Max_080", "x": 58.95, "y": -26.5, "rotation": 0, "width": 11.15, "height": 9.45, "scaleX": 1, "scaleY": 1},
+      {"type": "Smoke_mk", "x": -62.2, "y": 8.6, "rotation": 0, "width": 12.4, "height": 11.4, "scaleX": 0.375, "scaleY": 0.375},
+      {"type": "BlackSmoke_mk", "x": 44.65, "y": -5.4, "rotation": 0.07814859797561219, "width": 33.7, "height": 11, "scaleX": 0.9999998901039302, "scaleY": 0.2763258057201186},
+      {"type": "Back_br", "x": 4.65, "y": -36.35, "rotation": 0, "width": 13.9, "height": 4.8, "scaleX": 1, "scaleY": 1},
+      {"type": "Acc_10", "x": -28.6, "y": -29.6, "rotation": 0, "width": 19.8, "height": 11.65, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "Car_SpyCar1", "x": 2046.75, "y": 401.85, "rotation": 0, "width": 179.4, "height": 59.15, "scaleX": 1, "scaleY": 1, "realWidth": 179.4, "realHeight": 59.15, "children": [
+      {"type": "Rifle", "x": -2.25, "y": -20.3, "rotation": 0.0026549052906999927, "width": 129.65, "height": 35.25, "scaleX": 0.9999882658487913, "scaleY": 0.9999882658487913, "gun": true, "children": [
+        {"type": "Mask_mk", "x": -18.15, "y": -9.05, "rotation": 0, "width": 5.95, "height": 7.05, "scaleX": 0.496002197265625, "scaleY": 0.496002197265625},
+        {"type": "lowerAngle_mk", "x": 0.05, "y": 0, "rotation": 0.44367731128502097, "width": 36, "height": 21.05, "scaleX": 1.0000019335402108, "scaleY": 1.0000019335402108},
+        {"type": "upperAngle_mk", "x": 0.05, "y": -0.05, "rotation": 3.019822542223119, "width": 37.65, "height": 10.1, "scaleX": 1.0000049855901445, "scaleY": 1.0000049855901445},
+        {"type": "BlackSmoke_mk", "x": 32.35, "y": -6.55, "rotation": 0, "width": 7.4, "height": 6.8, "scaleX": 0.2236785888671875, "scaleY": 0.2236785888671875},
+        {"type": "damage", "x": -5.85, "y": -16.8, "rotation": 0, "width": 7.1, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "12"},
+        {"type": "rate", "x": 1.25, "y": -16.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "1"},
+        {"type": "pouse", "x": 8.35, "y": -16.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "20"},
+        {"type": "shots", "x": 15.45, "y": -16.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "1"},
+        {"type": "Trace_mc", "x": 51.6, "y": -6.5, "rotation": 0, "width": 43, "height": 10, "scaleX": 1, "scaleY": 1}
+      ]},
+      {"type": "Wheel_SpyCar", "x": -32.95, "y": 8, "rotation": 0, "width": 25, "height": 25, "scaleX": 1, "scaleY": 1},
+      {"type": "Wheel_SpyCar", "x": 39.1, "y": 9.25, "rotation": 0, "width": 22.4, "height": 22.4, "scaleX": 0.8979949951171875, "scaleY": 0.8979949951171875},
+      {"type": "Corpus_SpyCar", "x": 0, "y": 0, "rotation": 0, "width": 162.15, "height": 50.95, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "TurboFierPorsche", "x": -67.8, "y": -2.5, "rotation": 0, "width": 32.35, "height": 11.35, "scaleX": 3.78570556640625, "scaleY": 3.78570556640625},
+        {"type": "maincar_turbo_mc_142", "x": -60.7, "y": -13.75, "rotation": 0, "width": 47.6, "height": 22.55, "scaleX": 1, "scaleY": 1},
+        {"type": "ac_Burning", "x": -10.7, "y": -14.6, "rotation": 0, "width": 43.7, "height": 22.65, "scaleX": 0.5480804443359375, "scaleY": 0.5480804443359375},
+        {"type": "ac_Burning", "x": -58.35, "y": -22.45, "rotation": -0.25389113094215915, "width": 31.9, "height": 21.85, "scaleX": 0.3643249042127064, "scaleY": 0.3643249042127064},
+        {"type": "ac_Burning", "x": -15.4, "y": -34.9, "rotation": 2.841727106433487, "width": 32.2, "height": 23, "scaleX": 0.36432624626603705, "scaleY": 0.36432624626603705},
+        {"type": "ac_Burning", "x": 45.25, "y": -26.15, "rotation": 3.063444055614181, "width": 30.15, "height": 17.3, "scaleX": 0.364332119927948, "scaleY": 0.364332119927948}
+      ]},
+      {"type": "Body_st", "x": -44.4, "y": -8.7, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -3.15, "y": -18.3, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 44.85, "y": -7.65, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 70.85, "y": 6.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 59.35, "y": 13.35, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -30.4, "y": 6.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Back_dr", "x": 4.65, "y": -29, "rotation": 0, "width": 14.9, "height": 6.6, "scaleX": 1, "scaleY": 1},
+      {"type": "Mass_1200kg", "x": 22.5, "y": -29.3, "rotation": 0, "width": 12.9, "height": 10.2, "scaleX": 1, "scaleY": 1},
+      {"type": "User_pl", "x": 41.1, "y": -29.5, "rotation": 0, "width": 15.45, "height": 10.45, "scaleX": 1, "scaleY": 1},
+      {"type": "Max_080", "x": 58.95, "y": -26.5, "rotation": 0, "width": 11.15, "height": 9.45, "scaleX": 1, "scaleY": 1},
+      {"type": "Smoke_mk", "x": -62.2, "y": 8.6, "rotation": 0, "width": 12.4, "height": 11.4, "scaleX": 0.375, "scaleY": 0.375},
+      {"type": "BlackSmoke_mk", "x": 44.65, "y": -5.4, "rotation": 0.07814859797561219, "width": 33.7, "height": 11, "scaleX": 0.9999998901039302, "scaleY": 0.2763258057201186},
+      {"type": "Back_br", "x": 4.65, "y": -36.35, "rotation": 0, "width": 13.9, "height": 4.8, "scaleX": 1, "scaleY": 1},
+      {"type": "Acc_10", "x": -28.6, "y": -29.6, "rotation": 0, "width": 19.8, "height": 11.65, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "Car_SpyCar1", "x": 1873.35, "y": 401.85, "rotation": 0, "width": 179.4, "height": 59.15, "scaleX": 1, "scaleY": 1, "realWidth": 179.4, "realHeight": 59.15, "children": [
+      {"type": "Rifle", "x": -2.25, "y": -20.3, "rotation": 0.0026549052906999927, "width": 129.65, "height": 35.25, "scaleX": 0.9999882658487913, "scaleY": 0.9999882658487913, "gun": true, "children": [
+        {"type": "Mask_mk", "x": -18.15, "y": -9.05, "rotation": 0, "width": 5.95, "height": 7.05, "scaleX": 0.496002197265625, "scaleY": 0.496002197265625},
+        {"type": "lowerAngle_mk", "x": 0.05, "y": 0, "rotation": 0.44367731128502097, "width": 36, "height": 21.05, "scaleX": 1.0000019335402108, "scaleY": 1.0000019335402108},
+        {"type": "upperAngle_mk", "x": 0.05, "y": -0.05, "rotation": 3.019822542223119, "width": 37.65, "height": 10.1, "scaleX": 1.0000049855901445, "scaleY": 1.0000049855901445},
+        {"type": "BlackSmoke_mk", "x": 32.35, "y": -6.55, "rotation": 0, "width": 7.4, "height": 6.8, "scaleX": 0.2236785888671875, "scaleY": 0.2236785888671875},
+        {"type": "damage", "x": -5.85, "y": -16.8, "rotation": 0, "width": 7.1, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "12"},
+        {"type": "rate", "x": 1.25, "y": -16.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "1"},
+        {"type": "pouse", "x": 8.35, "y": -16.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "20"},
+        {"type": "shots", "x": 15.45, "y": -16.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "1"},
+        {"type": "Trace_mc", "x": 51.6, "y": -6.5, "rotation": 0, "width": 43, "height": 10, "scaleX": 1, "scaleY": 1}
+      ]},
+      {"type": "Wheel_SpyCar", "x": -32.95, "y": 8, "rotation": 0, "width": 25, "height": 25, "scaleX": 1, "scaleY": 1},
+      {"type": "Wheel_SpyCar", "x": 39.1, "y": 9.25, "rotation": 0, "width": 22.4, "height": 22.4, "scaleX": 0.8979949951171875, "scaleY": 0.8979949951171875},
+      {"type": "Corpus_SpyCar", "x": 0, "y": 0, "rotation": 0, "width": 162.15, "height": 50.95, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "TurboFierPorsche", "x": -67.8, "y": -2.5, "rotation": 0, "width": 32.35, "height": 11.35, "scaleX": 3.78570556640625, "scaleY": 3.78570556640625},
+        {"type": "maincar_turbo_mc_142", "x": -60.7, "y": -13.75, "rotation": 0, "width": 47.6, "height": 22.55, "scaleX": 1, "scaleY": 1},
+        {"type": "ac_Burning", "x": -10.7, "y": -14.6, "rotation": 0, "width": 43.7, "height": 22.65, "scaleX": 0.5480804443359375, "scaleY": 0.5480804443359375},
+        {"type": "ac_Burning", "x": -58.35, "y": -22.45, "rotation": -0.25389113094215915, "width": 31.9, "height": 21.85, "scaleX": 0.3643249042127064, "scaleY": 0.3643249042127064},
+        {"type": "ac_Burning", "x": -15.4, "y": -34.9, "rotation": 2.841727106433487, "width": 32.2, "height": 23, "scaleX": 0.36432624626603705, "scaleY": 0.36432624626603705},
+        {"type": "ac_Burning", "x": 45.25, "y": -26.15, "rotation": 3.063444055614181, "width": 30.15, "height": 17.3, "scaleX": 0.364332119927948, "scaleY": 0.364332119927948}
+      ]},
+      {"type": "Body_st", "x": -44.4, "y": -8.7, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -3.15, "y": -18.3, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 44.85, "y": -7.65, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 70.85, "y": 6.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 59.35, "y": 13.35, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -30.4, "y": 6.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Back_dr", "x": 4.65, "y": -29, "rotation": 0, "width": 14.9, "height": 6.6, "scaleX": 1, "scaleY": 1},
+      {"type": "Mass_1200kg", "x": 22.5, "y": -29.3, "rotation": 0, "width": 12.9, "height": 10.2, "scaleX": 1, "scaleY": 1},
+      {"type": "User_pl", "x": 41.1, "y": -29.5, "rotation": 0, "width": 15.45, "height": 10.45, "scaleX": 1, "scaleY": 1},
+      {"type": "Max_080", "x": 58.95, "y": -26.5, "rotation": 0, "width": 11.15, "height": 9.45, "scaleX": 1, "scaleY": 1},
+      {"type": "Smoke_mk", "x": -62.2, "y": 8.6, "rotation": 0, "width": 12.4, "height": 11.4, "scaleX": 0.375, "scaleY": 0.375},
+      {"type": "BlackSmoke_mk", "x": 44.65, "y": -5.4, "rotation": 0.07814859797561219, "width": 33.7, "height": 11, "scaleX": 0.9999998901039302, "scaleY": 0.2763258057201186},
+      {"type": "Back_br", "x": 4.65, "y": -36.35, "rotation": 0, "width": 13.9, "height": 4.8, "scaleX": 1, "scaleY": 1},
+      {"type": "Acc_10", "x": -28.6, "y": -29.6, "rotation": 0, "width": 19.8, "height": 11.65, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "Car_SpyCar1", "x": 1700.35, "y": 401.85, "rotation": 0, "width": 179.4, "height": 59.15, "scaleX": 1, "scaleY": 1, "realWidth": 179.4, "realHeight": 59.15, "children": [
+      {"type": "Rifle", "x": -2.25, "y": -20.3, "rotation": 0.0026549052906999927, "width": 129.65, "height": 35.25, "scaleX": 0.9999882658487913, "scaleY": 0.9999882658487913, "gun": true, "children": [
+        {"type": "Mask_mk", "x": -18.15, "y": -9.05, "rotation": 0, "width": 5.95, "height": 7.05, "scaleX": 0.496002197265625, "scaleY": 0.496002197265625},
+        {"type": "lowerAngle_mk", "x": 0.05, "y": 0, "rotation": 0.44367731128502097, "width": 36, "height": 21.05, "scaleX": 1.0000019335402108, "scaleY": 1.0000019335402108},
+        {"type": "upperAngle_mk", "x": 0.05, "y": -0.05, "rotation": 3.019822542223119, "width": 37.65, "height": 10.1, "scaleX": 1.0000049855901445, "scaleY": 1.0000049855901445},
+        {"type": "BlackSmoke_mk", "x": 32.35, "y": -6.55, "rotation": 0, "width": 7.4, "height": 6.8, "scaleX": 0.2236785888671875, "scaleY": 0.2236785888671875},
+        {"type": "damage", "x": -5.85, "y": -16.8, "rotation": 0, "width": 7.1, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "12"},
+        {"type": "rate", "x": 1.25, "y": -16.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "1"},
+        {"type": "pouse", "x": 8.35, "y": -16.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "20"},
+        {"type": "shots", "x": 15.45, "y": -16.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "1"},
+        {"type": "Trace_mc", "x": 51.6, "y": -6.5, "rotation": 0, "width": 43, "height": 10, "scaleX": 1, "scaleY": 1}
+      ]},
+      {"type": "Wheel_SpyCar", "x": -32.95, "y": 8, "rotation": 0, "width": 25, "height": 25, "scaleX": 1, "scaleY": 1},
+      {"type": "Wheel_SpyCar", "x": 39.1, "y": 9.25, "rotation": 0, "width": 22.4, "height": 22.4, "scaleX": 0.8979949951171875, "scaleY": 0.8979949951171875},
+      {"type": "Corpus_SpyCar", "x": 0, "y": 0, "rotation": 0, "width": 162.15, "height": 50.95, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "TurboFierPorsche", "x": -67.8, "y": -2.5, "rotation": 0, "width": 32.35, "height": 11.35, "scaleX": 3.78570556640625, "scaleY": 3.78570556640625},
+        {"type": "maincar_turbo_mc_142", "x": -60.7, "y": -13.75, "rotation": 0, "width": 47.6, "height": 22.55, "scaleX": 1, "scaleY": 1},
+        {"type": "ac_Burning", "x": -10.7, "y": -14.6, "rotation": 0, "width": 43.7, "height": 22.65, "scaleX": 0.5480804443359375, "scaleY": 0.5480804443359375},
+        {"type": "ac_Burning", "x": -58.35, "y": -22.45, "rotation": -0.25389113094215915, "width": 31.9, "height": 21.85, "scaleX": 0.3643249042127064, "scaleY": 0.3643249042127064},
+        {"type": "ac_Burning", "x": -15.4, "y": -34.9, "rotation": 2.841727106433487, "width": 32.2, "height": 23, "scaleX": 0.36432624626603705, "scaleY": 0.36432624626603705},
+        {"type": "ac_Burning", "x": 45.25, "y": -26.15, "rotation": 3.063444055614181, "width": 30.15, "height": 17.3, "scaleX": 0.364332119927948, "scaleY": 0.364332119927948}
+      ]},
+      {"type": "Body_st", "x": -44.4, "y": -8.7, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -3.15, "y": -18.3, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 44.85, "y": -7.65, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 70.85, "y": 6.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 59.35, "y": 13.35, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -30.4, "y": 6.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Back_dr", "x": 4.65, "y": -29, "rotation": 0, "width": 14.9, "height": 6.6, "scaleX": 1, "scaleY": 1},
+      {"type": "Mass_1200kg", "x": 22.5, "y": -29.3, "rotation": 0, "width": 12.9, "height": 10.2, "scaleX": 1, "scaleY": 1},
+      {"type": "User_pl", "x": 41.1, "y": -29.5, "rotation": 0, "width": 15.45, "height": 10.45, "scaleX": 1, "scaleY": 1},
+      {"type": "Max_080", "x": 58.95, "y": -26.5, "rotation": 0, "width": 11.15, "height": 9.45, "scaleX": 1, "scaleY": 1},
+      {"type": "Smoke_mk", "x": -62.2, "y": 8.6, "rotation": 0, "width": 12.4, "height": 11.4, "scaleX": 0.375, "scaleY": 0.375},
+      {"type": "BlackSmoke_mk", "x": 44.65, "y": -5.4, "rotation": 0.07814859797561219, "width": 33.7, "height": 11, "scaleX": 0.9999998901039302, "scaleY": 0.2763258057201186},
+      {"type": "Back_br", "x": 4.65, "y": -36.35, "rotation": 0, "width": 13.9, "height": 4.8, "scaleX": 1, "scaleY": 1},
+      {"type": "Acc_10", "x": -28.6, "y": -29.6, "rotation": 0, "width": 19.8, "height": 11.65, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "Car_SpyCar1", "x": 1527.35, "y": 401.85, "rotation": 0, "width": 179.4, "height": 59.15, "scaleX": 1, "scaleY": 1, "realWidth": 179.4, "realHeight": 59.15, "children": [
+      {"type": "Rifle", "x": -2.25, "y": -20.3, "rotation": 0.0026549052906999927, "width": 129.65, "height": 35.25, "scaleX": 0.9999882658487913, "scaleY": 0.9999882658487913, "gun": true, "children": [
+        {"type": "Mask_mk", "x": -18.15, "y": -9.05, "rotation": 0, "width": 5.95, "height": 7.05, "scaleX": 0.496002197265625, "scaleY": 0.496002197265625},
+        {"type": "lowerAngle_mk", "x": 0.05, "y": 0, "rotation": 0.44367731128502097, "width": 36, "height": 21.05, "scaleX": 1.0000019335402108, "scaleY": 1.0000019335402108},
+        {"type": "upperAngle_mk", "x": 0.05, "y": -0.05, "rotation": 3.019822542223119, "width": 37.65, "height": 10.1, "scaleX": 1.0000049855901445, "scaleY": 1.0000049855901445},
+        {"type": "BlackSmoke_mk", "x": 32.35, "y": -6.55, "rotation": 0, "width": 7.4, "height": 6.8, "scaleX": 0.2236785888671875, "scaleY": 0.2236785888671875},
+        {"type": "damage", "x": -5.85, "y": -16.8, "rotation": 0, "width": 7.1, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "12"},
+        {"type": "rate", "x": 1.25, "y": -16.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "1"},
+        {"type": "pouse", "x": 8.35, "y": -16.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "20"},
+        {"type": "shots", "x": 15.45, "y": -16.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "1"},
+        {"type": "Trace_mc", "x": 51.6, "y": -6.5, "rotation": 0, "width": 43, "height": 10, "scaleX": 1, "scaleY": 1}
+      ]},
+      {"type": "Wheel_SpyCar", "x": -32.95, "y": 8, "rotation": 0, "width": 25, "height": 25, "scaleX": 1, "scaleY": 1},
+      {"type": "Wheel_SpyCar", "x": 39.1, "y": 9.25, "rotation": 0, "width": 22.4, "height": 22.4, "scaleX": 0.8979949951171875, "scaleY": 0.8979949951171875},
+      {"type": "Corpus_SpyCar", "x": 0, "y": 0, "rotation": 0, "width": 162.15, "height": 50.95, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "TurboFierPorsche", "x": -67.8, "y": -2.5, "rotation": 0, "width": 32.35, "height": 11.35, "scaleX": 3.78570556640625, "scaleY": 3.78570556640625},
+        {"type": "maincar_turbo_mc_142", "x": -60.7, "y": -13.75, "rotation": 0, "width": 47.6, "height": 22.55, "scaleX": 1, "scaleY": 1},
+        {"type": "ac_Burning", "x": -10.7, "y": -14.6, "rotation": 0, "width": 43.7, "height": 22.65, "scaleX": 0.5480804443359375, "scaleY": 0.5480804443359375},
+        {"type": "ac_Burning", "x": -58.35, "y": -22.45, "rotation": -0.25389113094215915, "width": 31.9, "height": 21.85, "scaleX": 0.3643249042127064, "scaleY": 0.3643249042127064},
+        {"type": "ac_Burning", "x": -15.4, "y": -34.9, "rotation": 2.841727106433487, "width": 32.2, "height": 23, "scaleX": 0.36432624626603705, "scaleY": 0.36432624626603705},
+        {"type": "ac_Burning", "x": 45.25, "y": -26.15, "rotation": 3.063444055614181, "width": 30.15, "height": 17.3, "scaleX": 0.364332119927948, "scaleY": 0.364332119927948}
+      ]},
+      {"type": "Body_st", "x": -44.4, "y": -8.7, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -3.15, "y": -18.3, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 44.85, "y": -7.65, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 70.85, "y": 6.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 59.35, "y": 13.35, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -30.4, "y": 6.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Back_dr", "x": 4.65, "y": -29, "rotation": 0, "width": 14.9, "height": 6.6, "scaleX": 1, "scaleY": 1},
+      {"type": "Mass_1200kg", "x": 22.5, "y": -29.3, "rotation": 0, "width": 12.9, "height": 10.2, "scaleX": 1, "scaleY": 1},
+      {"type": "User_pl", "x": 41.1, "y": -29.5, "rotation": 0, "width": 15.45, "height": 10.45, "scaleX": 1, "scaleY": 1},
+      {"type": "Max_080", "x": 58.95, "y": -26.5, "rotation": 0, "width": 11.15, "height": 9.45, "scaleX": 1, "scaleY": 1},
+      {"type": "Smoke_mk", "x": -62.2, "y": 8.6, "rotation": 0, "width": 12.4, "height": 11.4, "scaleX": 0.375, "scaleY": 0.375},
+      {"type": "BlackSmoke_mk", "x": 44.65, "y": -5.4, "rotation": 0.07814859797561219, "width": 33.7, "height": 11, "scaleX": 0.9999998901039302, "scaleY": 0.2763258057201186},
+      {"type": "Back_br", "x": 4.65, "y": -36.35, "rotation": 0, "width": 13.9, "height": 4.8, "scaleX": 1, "scaleY": 1},
+      {"type": "Acc_10", "x": -28.6, "y": -29.6, "rotation": 0, "width": 19.8, "height": 11.65, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "Car_SpyCar1", "x": 1354.35, "y": 401.85, "rotation": 0, "width": 179.4, "height": 59.15, "scaleX": 1, "scaleY": 1, "realWidth": 179.4, "realHeight": 59.15, "children": [
+      {"type": "Rifle", "x": -2.25, "y": -20.3, "rotation": 0.0026549052906999927, "width": 129.65, "height": 35.25, "scaleX": 0.9999882658487913, "scaleY": 0.9999882658487913, "gun": true, "children": [
+        {"type": "Mask_mk", "x": -18.15, "y": -9.05, "rotation": 0, "width": 5.95, "height": 7.05, "scaleX": 0.496002197265625, "scaleY": 0.496002197265625},
+        {"type": "lowerAngle_mk", "x": 0.05, "y": 0, "rotation": 0.44367731128502097, "width": 36, "height": 21.05, "scaleX": 1.0000019335402108, "scaleY": 1.0000019335402108},
+        {"type": "upperAngle_mk", "x": 0.05, "y": -0.05, "rotation": 3.019822542223119, "width": 37.65, "height": 10.1, "scaleX": 1.0000049855901445, "scaleY": 1.0000049855901445},
+        {"type": "BlackSmoke_mk", "x": 32.35, "y": -6.55, "rotation": 0, "width": 7.4, "height": 6.8, "scaleX": 0.2236785888671875, "scaleY": 0.2236785888671875},
+        {"type": "damage", "x": -5.85, "y": -16.8, "rotation": 0, "width": 7.1, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "12"},
+        {"type": "rate", "x": 1.25, "y": -16.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "1"},
+        {"type": "pouse", "x": 8.35, "y": -16.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "20"},
+        {"type": "shots", "x": 15.45, "y": -16.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "1"},
+        {"type": "Trace_mc", "x": 51.6, "y": -6.5, "rotation": 0, "width": 43, "height": 10, "scaleX": 1, "scaleY": 1}
+      ]},
+      {"type": "Wheel_SpyCar", "x": -32.95, "y": 8, "rotation": 0, "width": 25, "height": 25, "scaleX": 1, "scaleY": 1},
+      {"type": "Wheel_SpyCar", "x": 39.1, "y": 9.25, "rotation": 0, "width": 22.4, "height": 22.4, "scaleX": 0.8979949951171875, "scaleY": 0.8979949951171875},
+      {"type": "Corpus_SpyCar", "x": 0, "y": 0, "rotation": 0, "width": 162.15, "height": 50.95, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "TurboFierPorsche", "x": -67.8, "y": -2.5, "rotation": 0, "width": 32.35, "height": 11.35, "scaleX": 3.78570556640625, "scaleY": 3.78570556640625},
+        {"type": "maincar_turbo_mc_142", "x": -60.7, "y": -13.75, "rotation": 0, "width": 47.6, "height": 22.55, "scaleX": 1, "scaleY": 1},
+        {"type": "ac_Burning", "x": -10.7, "y": -14.6, "rotation": 0, "width": 43.7, "height": 22.65, "scaleX": 0.5480804443359375, "scaleY": 0.5480804443359375},
+        {"type": "ac_Burning", "x": -58.35, "y": -22.45, "rotation": -0.25389113094215915, "width": 31.9, "height": 21.85, "scaleX": 0.3643249042127064, "scaleY": 0.3643249042127064},
+        {"type": "ac_Burning", "x": -15.4, "y": -34.9, "rotation": 2.841727106433487, "width": 32.2, "height": 23, "scaleX": 0.36432624626603705, "scaleY": 0.36432624626603705},
+        {"type": "ac_Burning", "x": 45.25, "y": -26.15, "rotation": 3.063444055614181, "width": 30.15, "height": 17.3, "scaleX": 0.364332119927948, "scaleY": 0.364332119927948}
+      ]},
+      {"type": "Body_st", "x": -44.4, "y": -8.7, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -3.15, "y": -18.3, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 44.85, "y": -7.65, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 70.85, "y": 6.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 59.35, "y": 13.35, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -30.4, "y": 6.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Back_dr", "x": 4.65, "y": -29, "rotation": 0, "width": 14.9, "height": 6.6, "scaleX": 1, "scaleY": 1},
+      {"type": "Mass_1200kg", "x": 22.5, "y": -29.3, "rotation": 0, "width": 12.9, "height": 10.2, "scaleX": 1, "scaleY": 1},
+      {"type": "User_pl", "x": 41.1, "y": -29.5, "rotation": 0, "width": 15.45, "height": 10.45, "scaleX": 1, "scaleY": 1},
+      {"type": "Max_080", "x": 58.95, "y": -26.5, "rotation": 0, "width": 11.15, "height": 9.45, "scaleX": 1, "scaleY": 1},
+      {"type": "Smoke_mk", "x": -62.2, "y": 8.6, "rotation": 0, "width": 12.4, "height": 11.4, "scaleX": 0.375, "scaleY": 0.375},
+      {"type": "BlackSmoke_mk", "x": 44.65, "y": -5.4, "rotation": 0.07814859797561219, "width": 33.7, "height": 11, "scaleX": 0.9999998901039302, "scaleY": 0.2763258057201186},
+      {"type": "Back_br", "x": 4.65, "y": -36.35, "rotation": 0, "width": 13.9, "height": 4.8, "scaleX": 1, "scaleY": 1},
+      {"type": "Acc_10", "x": -28.6, "y": -29.6, "rotation": 0, "width": 19.8, "height": 11.65, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "Car_SpyCar1", "x": 1181.35, "y": 401.85, "rotation": 0, "width": 179.4, "height": 59.15, "scaleX": 1, "scaleY": 1, "realWidth": 179.4, "realHeight": 59.15, "children": [
+      {"type": "Rifle", "x": -2.25, "y": -20.3, "rotation": 0.0026549052906999927, "width": 129.65, "height": 35.25, "scaleX": 0.9999882658487913, "scaleY": 0.9999882658487913, "gun": true, "children": [
+        {"type": "Mask_mk", "x": -18.15, "y": -9.05, "rotation": 0, "width": 5.95, "height": 7.05, "scaleX": 0.496002197265625, "scaleY": 0.496002197265625},
+        {"type": "lowerAngle_mk", "x": 0.05, "y": 0, "rotation": 0.44367731128502097, "width": 36, "height": 21.05, "scaleX": 1.0000019335402108, "scaleY": 1.0000019335402108},
+        {"type": "upperAngle_mk", "x": 0.05, "y": -0.05, "rotation": 3.019822542223119, "width": 37.65, "height": 10.1, "scaleX": 1.0000049855901445, "scaleY": 1.0000049855901445},
+        {"type": "BlackSmoke_mk", "x": 32.35, "y": -6.55, "rotation": 0, "width": 7.4, "height": 6.8, "scaleX": 0.2236785888671875, "scaleY": 0.2236785888671875},
+        {"type": "damage", "x": -5.85, "y": -16.8, "rotation": 0, "width": 7.1, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "12"},
+        {"type": "rate", "x": 1.25, "y": -16.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "1"},
+        {"type": "pouse", "x": 8.35, "y": -16.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "20"},
+        {"type": "shots", "x": 15.45, "y": -16.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "1"},
+        {"type": "Trace_mc", "x": 51.6, "y": -6.5, "rotation": 0, "width": 43, "height": 10, "scaleX": 1, "scaleY": 1}
+      ]},
+      {"type": "Wheel_SpyCar", "x": -32.95, "y": 8, "rotation": 0, "width": 25, "height": 25, "scaleX": 1, "scaleY": 1},
+      {"type": "Wheel_SpyCar", "x": 39.1, "y": 9.25, "rotation": 0, "width": 22.4, "height": 22.4, "scaleX": 0.8979949951171875, "scaleY": 0.8979949951171875},
+      {"type": "Corpus_SpyCar", "x": 0, "y": 0, "rotation": 0, "width": 162.15, "height": 50.95, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "TurboFierPorsche", "x": -67.8, "y": -2.5, "rotation": 0, "width": 32.35, "height": 11.35, "scaleX": 3.78570556640625, "scaleY": 3.78570556640625},
+        {"type": "maincar_turbo_mc_142", "x": -60.7, "y": -13.75, "rotation": 0, "width": 47.6, "height": 22.55, "scaleX": 1, "scaleY": 1},
+        {"type": "ac_Burning", "x": -10.7, "y": -14.6, "rotation": 0, "width": 43.7, "height": 22.65, "scaleX": 0.5480804443359375, "scaleY": 0.5480804443359375},
+        {"type": "ac_Burning", "x": -58.35, "y": -22.45, "rotation": -0.25389113094215915, "width": 31.9, "height": 21.85, "scaleX": 0.3643249042127064, "scaleY": 0.3643249042127064},
+        {"type": "ac_Burning", "x": -15.4, "y": -34.9, "rotation": 2.841727106433487, "width": 32.2, "height": 23, "scaleX": 0.36432624626603705, "scaleY": 0.36432624626603705},
+        {"type": "ac_Burning", "x": 45.25, "y": -26.15, "rotation": 3.063444055614181, "width": 30.15, "height": 17.3, "scaleX": 0.364332119927948, "scaleY": 0.364332119927948}
+      ]},
+      {"type": "Body_st", "x": -44.4, "y": -8.7, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -3.15, "y": -18.3, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 44.85, "y": -7.65, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 70.85, "y": 6.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 59.35, "y": 13.35, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -30.4, "y": 6.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Back_dr", "x": 4.65, "y": -29, "rotation": 0, "width": 14.9, "height": 6.6, "scaleX": 1, "scaleY": 1},
+      {"type": "Mass_1200kg", "x": 22.5, "y": -29.3, "rotation": 0, "width": 12.9, "height": 10.2, "scaleX": 1, "scaleY": 1},
+      {"type": "User_pl", "x": 41.1, "y": -29.5, "rotation": 0, "width": 15.45, "height": 10.45, "scaleX": 1, "scaleY": 1},
+      {"type": "Max_080", "x": 58.95, "y": -26.5, "rotation": 0, "width": 11.15, "height": 9.45, "scaleX": 1, "scaleY": 1},
+      {"type": "Smoke_mk", "x": -62.2, "y": 8.6, "rotation": 0, "width": 12.4, "height": 11.4, "scaleX": 0.375, "scaleY": 0.375},
+      {"type": "BlackSmoke_mk", "x": 44.65, "y": -5.4, "rotation": 0.07814859797561219, "width": 33.7, "height": 11, "scaleX": 0.9999998901039302, "scaleY": 0.2763258057201186},
+      {"type": "Back_br", "x": 4.65, "y": -36.35, "rotation": 0, "width": 13.9, "height": 4.8, "scaleX": 1, "scaleY": 1},
+      {"type": "Acc_10", "x": -28.6, "y": -29.6, "rotation": 0, "width": 19.8, "height": 11.65, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "Car_SpyCar1", "x": 662.35, "y": 401.85, "rotation": 0, "width": 179.4, "height": 59.15, "scaleX": 1, "scaleY": 1, "realWidth": 179.4, "realHeight": 59.15, "children": [
+      {"type": "Rifle", "x": -2.25, "y": -20.3, "rotation": 0.0026549052906999927, "width": 129.65, "height": 35.25, "scaleX": 0.9999882658487913, "scaleY": 0.9999882658487913, "gun": true, "children": [
+        {"type": "Mask_mk", "x": -18.15, "y": -9.05, "rotation": 0, "width": 5.95, "height": 7.05, "scaleX": 0.496002197265625, "scaleY": 0.496002197265625},
+        {"type": "lowerAngle_mk", "x": 0.05, "y": 0, "rotation": 0.44367731128502097, "width": 36, "height": 21.05, "scaleX": 1.0000019335402108, "scaleY": 1.0000019335402108},
+        {"type": "upperAngle_mk", "x": 0.05, "y": -0.05, "rotation": 3.019822542223119, "width": 37.65, "height": 10.1, "scaleX": 1.0000049855901445, "scaleY": 1.0000049855901445},
+        {"type": "BlackSmoke_mk", "x": 32.35, "y": -6.55, "rotation": 0, "width": 7.4, "height": 6.8, "scaleX": 0.2236785888671875, "scaleY": 0.2236785888671875},
+        {"type": "damage", "x": -5.85, "y": -16.8, "rotation": 0, "width": 7.1, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "12"},
+        {"type": "rate", "x": 1.25, "y": -16.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "1"},
+        {"type": "pouse", "x": 8.35, "y": -16.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "20"},
+        {"type": "shots", "x": 15.45, "y": -16.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "1"},
+        {"type": "Trace_mc", "x": 51.6, "y": -6.5, "rotation": 0, "width": 43, "height": 10, "scaleX": 1, "scaleY": 1}
+      ]},
+      {"type": "Wheel_SpyCar", "x": -32.95, "y": 8, "rotation": 0, "width": 25, "height": 25, "scaleX": 1, "scaleY": 1},
+      {"type": "Wheel_SpyCar", "x": 39.1, "y": 9.25, "rotation": 0, "width": 22.4, "height": 22.4, "scaleX": 0.8979949951171875, "scaleY": 0.8979949951171875},
+      {"type": "Corpus_SpyCar", "x": 0, "y": 0, "rotation": 0, "width": 162.15, "height": 50.95, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "TurboFierPorsche", "x": -67.8, "y": -2.5, "rotation": 0, "width": 32.35, "height": 11.35, "scaleX": 3.78570556640625, "scaleY": 3.78570556640625},
+        {"type": "maincar_turbo_mc_142", "x": -60.7, "y": -13.75, "rotation": 0, "width": 47.6, "height": 22.55, "scaleX": 1, "scaleY": 1},
+        {"type": "ac_Burning", "x": -10.7, "y": -14.6, "rotation": 0, "width": 43.7, "height": 22.65, "scaleX": 0.5480804443359375, "scaleY": 0.5480804443359375},
+        {"type": "ac_Burning", "x": -58.35, "y": -22.45, "rotation": -0.25389113094215915, "width": 31.9, "height": 21.85, "scaleX": 0.3643249042127064, "scaleY": 0.3643249042127064},
+        {"type": "ac_Burning", "x": -15.4, "y": -34.9, "rotation": 2.841727106433487, "width": 32.2, "height": 23, "scaleX": 0.36432624626603705, "scaleY": 0.36432624626603705},
+        {"type": "ac_Burning", "x": 45.25, "y": -26.15, "rotation": 3.063444055614181, "width": 30.15, "height": 17.3, "scaleX": 0.364332119927948, "scaleY": 0.364332119927948}
+      ]},
+      {"type": "Body_st", "x": -44.4, "y": -8.7, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -3.15, "y": -18.3, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 44.85, "y": -7.65, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 70.85, "y": 6.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 59.35, "y": 13.35, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -30.4, "y": 6.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Back_dr", "x": 4.65, "y": -29, "rotation": 0, "width": 14.9, "height": 6.6, "scaleX": 1, "scaleY": 1},
+      {"type": "Mass_1200kg", "x": 22.5, "y": -29.3, "rotation": 0, "width": 12.9, "height": 10.2, "scaleX": 1, "scaleY": 1},
+      {"type": "User_pl", "x": 41.1, "y": -29.5, "rotation": 0, "width": 15.45, "height": 10.45, "scaleX": 1, "scaleY": 1},
+      {"type": "Max_080", "x": 58.95, "y": -26.5, "rotation": 0, "width": 11.15, "height": 9.45, "scaleX": 1, "scaleY": 1},
+      {"type": "Smoke_mk", "x": -62.2, "y": 8.6, "rotation": 0, "width": 12.4, "height": 11.4, "scaleX": 0.375, "scaleY": 0.375},
+      {"type": "BlackSmoke_mk", "x": 44.65, "y": -5.4, "rotation": 0.07814859797561219, "width": 33.7, "height": 11, "scaleX": 0.9999998901039302, "scaleY": 0.2763258057201186},
+      {"type": "Back_br", "x": 4.65, "y": -36.35, "rotation": 0, "width": 13.9, "height": 4.8, "scaleX": 1, "scaleY": 1},
+      {"type": "Acc_10", "x": -28.6, "y": -29.6, "rotation": 0, "width": 19.8, "height": 11.65, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "Car_SpyCar1", "x": 1008.35, "y": 401.85, "rotation": 0, "width": 179.4, "height": 59.15, "scaleX": 1, "scaleY": 1, "realWidth": 179.4, "realHeight": 59.15, "children": [
+      {"type": "Rifle", "x": -2.25, "y": -20.3, "rotation": 0.0026549052906999927, "width": 129.65, "height": 35.25, "scaleX": 0.9999882658487913, "scaleY": 0.9999882658487913, "gun": true, "children": [
+        {"type": "Mask_mk", "x": -18.15, "y": -9.05, "rotation": 0, "width": 5.95, "height": 7.05, "scaleX": 0.496002197265625, "scaleY": 0.496002197265625},
+        {"type": "lowerAngle_mk", "x": 0.05, "y": 0, "rotation": 0.44367731128502097, "width": 36, "height": 21.05, "scaleX": 1.0000019335402108, "scaleY": 1.0000019335402108},
+        {"type": "upperAngle_mk", "x": 0.05, "y": -0.05, "rotation": 3.019822542223119, "width": 37.65, "height": 10.1, "scaleX": 1.0000049855901445, "scaleY": 1.0000049855901445},
+        {"type": "BlackSmoke_mk", "x": 32.35, "y": -6.55, "rotation": 0, "width": 7.4, "height": 6.8, "scaleX": 0.2236785888671875, "scaleY": 0.2236785888671875},
+        {"type": "damage", "x": -5.85, "y": -16.8, "rotation": 0, "width": 7.1, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "12"},
+        {"type": "rate", "x": 1.25, "y": -16.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "1"},
+        {"type": "pouse", "x": 8.35, "y": -16.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "20"},
+        {"type": "shots", "x": 15.45, "y": -16.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "1"},
+        {"type": "Trace_mc", "x": 51.6, "y": -6.5, "rotation": 0, "width": 43, "height": 10, "scaleX": 1, "scaleY": 1}
+      ]},
+      {"type": "Wheel_SpyCar", "x": -32.95, "y": 8, "rotation": 0, "width": 25, "height": 25, "scaleX": 1, "scaleY": 1},
+      {"type": "Wheel_SpyCar", "x": 39.1, "y": 9.25, "rotation": 0, "width": 22.4, "height": 22.4, "scaleX": 0.8979949951171875, "scaleY": 0.8979949951171875},
+      {"type": "Corpus_SpyCar", "x": 0, "y": 0, "rotation": 0, "width": 162.15, "height": 50.95, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "TurboFierPorsche", "x": -67.8, "y": -2.5, "rotation": 0, "width": 32.35, "height": 11.35, "scaleX": 3.78570556640625, "scaleY": 3.78570556640625},
+        {"type": "maincar_turbo_mc_142", "x": -60.7, "y": -13.75, "rotation": 0, "width": 47.6, "height": 22.55, "scaleX": 1, "scaleY": 1},
+        {"type": "ac_Burning", "x": -10.7, "y": -14.6, "rotation": 0, "width": 43.7, "height": 22.65, "scaleX": 0.5480804443359375, "scaleY": 0.5480804443359375},
+        {"type": "ac_Burning", "x": -58.35, "y": -22.45, "rotation": -0.25389113094215915, "width": 31.9, "height": 21.85, "scaleX": 0.3643249042127064, "scaleY": 0.3643249042127064},
+        {"type": "ac_Burning", "x": -15.4, "y": -34.9, "rotation": 2.841727106433487, "width": 32.2, "height": 23, "scaleX": 0.36432624626603705, "scaleY": 0.36432624626603705},
+        {"type": "ac_Burning", "x": 45.25, "y": -26.15, "rotation": 3.063444055614181, "width": 30.15, "height": 17.3, "scaleX": 0.364332119927948, "scaleY": 0.364332119927948}
+      ]},
+      {"type": "Body_st", "x": -44.4, "y": -8.7, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -3.15, "y": -18.3, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 44.85, "y": -7.65, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 70.85, "y": 6.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 59.35, "y": 13.35, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -30.4, "y": 6.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Back_dr", "x": 4.65, "y": -29, "rotation": 0, "width": 14.9, "height": 6.6, "scaleX": 1, "scaleY": 1},
+      {"type": "Mass_1200kg", "x": 22.5, "y": -29.3, "rotation": 0, "width": 12.9, "height": 10.2, "scaleX": 1, "scaleY": 1},
+      {"type": "User_pl", "x": 41.1, "y": -29.5, "rotation": 0, "width": 15.45, "height": 10.45, "scaleX": 1, "scaleY": 1},
+      {"type": "Max_080", "x": 58.95, "y": -26.5, "rotation": 0, "width": 11.15, "height": 9.45, "scaleX": 1, "scaleY": 1},
+      {"type": "Smoke_mk", "x": -62.2, "y": 8.6, "rotation": 0, "width": 12.4, "height": 11.4, "scaleX": 0.375, "scaleY": 0.375},
+      {"type": "BlackSmoke_mk", "x": 44.65, "y": -5.4, "rotation": 0.07814859797561219, "width": 33.7, "height": 11, "scaleX": 0.9999998901039302, "scaleY": 0.2763258057201186},
+      {"type": "Back_br", "x": 4.65, "y": -36.35, "rotation": 0, "width": 13.9, "height": 4.8, "scaleX": 1, "scaleY": 1},
+      {"type": "Acc_10", "x": -28.6, "y": -29.6, "rotation": 0, "width": 19.8, "height": 11.65, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "Car_SpyCar1", "x": 835.35, "y": 401.85, "rotation": 0, "width": 179.4, "height": 59.15, "scaleX": 1, "scaleY": 1, "realWidth": 179.4, "realHeight": 59.15, "children": [
+      {"type": "Rifle", "x": -2.25, "y": -20.3, "rotation": 0.0026549052906999927, "width": 129.65, "height": 35.25, "scaleX": 0.9999882658487913, "scaleY": 0.9999882658487913, "gun": true, "children": [
+        {"type": "Mask_mk", "x": -18.15, "y": -9.05, "rotation": 0, "width": 5.95, "height": 7.05, "scaleX": 0.496002197265625, "scaleY": 0.496002197265625},
+        {"type": "lowerAngle_mk", "x": 0.05, "y": 0, "rotation": 0.44367731128502097, "width": 36, "height": 21.05, "scaleX": 1.0000019335402108, "scaleY": 1.0000019335402108},
+        {"type": "upperAngle_mk", "x": 0.05, "y": -0.05, "rotation": 3.019822542223119, "width": 37.65, "height": 10.1, "scaleX": 1.0000049855901445, "scaleY": 1.0000049855901445},
+        {"type": "BlackSmoke_mk", "x": 32.35, "y": -6.55, "rotation": 0, "width": 7.4, "height": 6.8, "scaleX": 0.2236785888671875, "scaleY": 0.2236785888671875},
+        {"type": "damage", "x": -5.85, "y": -16.8, "rotation": 0, "width": 7.1, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "12"},
+        {"type": "rate", "x": 1.25, "y": -16.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "1"},
+        {"type": "pouse", "x": 8.35, "y": -16.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "20"},
+        {"type": "shots", "x": 15.45, "y": -16.8, "rotation": 0, "width": 6.6, "height": 4.9, "scaleX": 0.3202667236328125, "scaleY": 0.3202667236328125, "value": "1"},
+        {"type": "Trace_mc", "x": 51.6, "y": -6.5, "rotation": 0, "width": 43, "height": 10, "scaleX": 1, "scaleY": 1}
+      ]},
+      {"type": "Wheel_SpyCar", "x": -32.95, "y": 8, "rotation": 0, "width": 25, "height": 25, "scaleX": 1, "scaleY": 1},
+      {"type": "Wheel_SpyCar", "x": 39.1, "y": 9.25, "rotation": 0, "width": 22.4, "height": 22.4, "scaleX": 0.8979949951171875, "scaleY": 0.8979949951171875},
+      {"type": "Corpus_SpyCar", "x": 0, "y": 0, "rotation": 0, "width": 162.15, "height": 50.95, "scaleX": 1, "scaleY": 1, "children": [
+        {"type": "TurboFierPorsche", "x": -67.8, "y": -2.5, "rotation": 0, "width": 32.35, "height": 11.35, "scaleX": 3.78570556640625, "scaleY": 3.78570556640625},
+        {"type": "maincar_turbo_mc_142", "x": -60.7, "y": -13.75, "rotation": 0, "width": 47.6, "height": 22.55, "scaleX": 1, "scaleY": 1},
+        {"type": "ac_Burning", "x": -10.7, "y": -14.6, "rotation": 0, "width": 43.7, "height": 22.65, "scaleX": 0.5480804443359375, "scaleY": 0.5480804443359375},
+        {"type": "ac_Burning", "x": -58.35, "y": -22.45, "rotation": -0.25389113094215915, "width": 31.9, "height": 21.85, "scaleX": 0.3643249042127064, "scaleY": 0.3643249042127064},
+        {"type": "ac_Burning", "x": -15.4, "y": -34.9, "rotation": 2.841727106433487, "width": 32.2, "height": 23, "scaleX": 0.36432624626603705, "scaleY": 0.36432624626603705},
+        {"type": "ac_Burning", "x": 45.25, "y": -26.15, "rotation": 3.063444055614181, "width": 30.15, "height": 17.3, "scaleX": 0.364332119927948, "scaleY": 0.364332119927948}
+      ]},
+      {"type": "Body_st", "x": -44.4, "y": -8.7, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -3.15, "y": -18.3, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 44.85, "y": -7.65, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 70.85, "y": 6.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 59.35, "y": 13.35, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": -30.4, "y": 6.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Back_dr", "x": 4.65, "y": -29, "rotation": 0, "width": 14.9, "height": 6.6, "scaleX": 1, "scaleY": 1},
+      {"type": "Mass_1200kg", "x": 22.5, "y": -29.3, "rotation": 0, "width": 12.9, "height": 10.2, "scaleX": 1, "scaleY": 1},
+      {"type": "User_pl", "x": 41.1, "y": -29.5, "rotation": 0, "width": 15.45, "height": 10.45, "scaleX": 1, "scaleY": 1},
+      {"type": "Max_080", "x": 58.95, "y": -26.5, "rotation": 0, "width": 11.15, "height": 9.45, "scaleX": 1, "scaleY": 1},
+      {"type": "Smoke_mk", "x": -62.2, "y": 8.6, "rotation": 0, "width": 12.4, "height": 11.4, "scaleX": 0.375, "scaleY": 0.375},
+      {"type": "BlackSmoke_mk", "x": 44.65, "y": -5.4, "rotation": 0.07814859797561219, "width": 33.7, "height": 11, "scaleX": 0.9999998901039302, "scaleY": 0.2763258057201186},
+      {"type": "Back_br", "x": 4.65, "y": -36.35, "rotation": 0, "width": 13.9, "height": 4.8, "scaleX": 1, "scaleY": 1},
+      {"type": "Acc_10", "x": -28.6, "y": -29.6, "rotation": 0, "width": 19.8, "height": 11.65, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "Joint_mk", "x": 10411.1, "y": 203.95, "rotation": 0, "width": 22, "height": 22, "scaleX": 1, "scaleY": 1, "realWidth": 22, "realHeight": 22},
+    {"type": "Joint_mk", "x": 9824.65, "y": 203.45, "rotation": 0, "width": 22, "height": 22, "scaleX": 1, "scaleY": 1, "realWidth": 22, "realHeight": 22},
+    {"type": "Joint_mk", "x": 10312.1, "y": 202.95, "rotation": 0, "width": 22, "height": 22, "scaleX": 1, "scaleY": 1, "realWidth": 22, "realHeight": 22},
+    {"type": "Joint_mk", "x": 10217.55, "y": 203.15, "rotation": 0, "width": 22, "height": 22, "scaleX": 1, "scaleY": 1, "realWidth": 22, "realHeight": 22},
+    {"type": "Joint_mk", "x": 10121.95, "y": 203.55, "rotation": 0, "width": 22, "height": 22, "scaleX": 1, "scaleY": 1, "realWidth": 22, "realHeight": 22},
+    {"type": "Joint_mk", "x": 10022.75, "y": 203.95, "rotation": 0, "width": 22, "height": 22, "scaleX": 1, "scaleY": 1, "realWidth": 22, "realHeight": 22},
+    {"type": "Joint_mk", "x": 9924.75, "y": 203.95, "rotation": 0, "width": 22, "height": 22, "scaleX": 1, "scaleY": 1, "realWidth": 22, "realHeight": 22},
+    {"type": "it_rod04", "x": 10362.4, "y": 204, "rotation": 0, "width": 113.3, "height": 12.8, "scaleX": 0.257659912109375, "scaleY": 0.2031707763671875, "realWidth": 113.3, "realHeight": 12.8, "children": [
+      {"type": "Rect_bd", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875},
+      {"type": "NotSplit_mk", "x": 22.65, "y": -0.35, "rotation": 0, "width": 23.75, "height": 17.6, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "it_rod04", "x": 10268.8, "y": 204, "rotation": 0, "width": 113.3, "height": 12.8, "scaleX": 0.257659912109375, "scaleY": 0.2031707763671875, "realWidth": 113.3, "realHeight": 12.8, "children": [
+      {"type": "Rect_bd", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875},
+      {"type": "NotSplit_mk", "x": 22.65, "y": -0.35, "rotation": 0, "width": 23.75, "height": 17.6, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "it_rod04", "x": 10171.2, "y": 204, "rotation": 0, "width": 113.3, "height": 12.8, "scaleX": 0.257659912109375, "scaleY": 0.2031707763671875, "realWidth": 113.3, "realHeight": 12.8, "children": [
+      {"type": "Rect_bd", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875},
+      {"type": "NotSplit_mk", "x": 22.65, "y": -0.35, "rotation": 0, "width": 23.75, "height": 17.6, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "it_rod04", "x": 10072.8, "y": 204, "rotation": 0, "width": 113.3, "height": 12.8, "scaleX": 0.257659912109375, "scaleY": 0.2031707763671875, "realWidth": 113.3, "realHeight": 12.8, "children": [
+      {"type": "Rect_bd", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875},
+      {"type": "NotSplit_mk", "x": 22.65, "y": -0.35, "rotation": 0, "width": 23.75, "height": 17.6, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "it_rod04", "x": 9975.2, "y": 204, "rotation": 0, "width": 113.3, "height": 12.8, "scaleX": 0.257659912109375, "scaleY": 0.2031707763671875, "realWidth": 113.3, "realHeight": 12.8, "children": [
+      {"type": "Rect_bd", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875},
+      {"type": "NotSplit_mk", "x": 22.65, "y": -0.35, "rotation": 0, "width": 23.75, "height": 17.6, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "it_rod04", "x": 9874.4, "y": 204, "rotation": 0, "width": 113.3, "height": 12.8, "scaleX": 0.257659912109375, "scaleY": 0.2031707763671875, "realWidth": 113.3, "realHeight": 12.8, "children": [
+      {"type": "Rect_bd", "x": 1.35, "y": -2.05, "rotation": 0, "width": 414.1, "height": 55, "scaleX": 41.410003662109375, "scaleY": 5.497039794921875},
+      {"type": "NotSplit_mk", "x": 22.65, "y": -0.35, "rotation": 0, "width": 23.75, "height": 17.6, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "it_Tramp3_static", "x": 9653.55, "y": 248.8, "rotation": -0.15609879045001349, "width": 155.1, "height": 82.35, "scaleX": 0.9999984337470336, "scaleY": 0.7889196684423945, "realWidth": 147.6, "realHeight": 60.6, "children": [
+      {"type": "Body_st", "x": -66.9, "y": 35.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 69.35, "y": -32.8, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 69.85, "y": 34.85, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "it_Tramp3_static", "x": 9525.55, "y": 322.4, "rotation": -0.15609879045001349, "width": 155.1, "height": 82.35, "scaleX": 0.9999984337470336, "scaleY": 0.7889196684423945, "realWidth": 147.6, "realHeight": 60.6, "children": [
+      {"type": "Body_st", "x": -66.9, "y": 35.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 69.35, "y": -32.8, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 69.85, "y": 34.85, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1}
+    ]},
+    {"type": "it_Tramp3_static", "x": 9392, "y": 387.4, "rotation": 0, "width": 147.6, "height": 60.6, "scaleX": 1, "scaleY": 0.7889251708984375, "realWidth": 147.6, "realHeight": 60.6, "children": [
+      {"type": "Body_st", "x": -66.9, "y": 35.4, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 69.35, "y": -32.8, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1},
+      {"type": "Body_st", "x": 69.85, "y": 34.85, "rotation": 0, "width": 7.2, "height": 7.15, "scaleX": 1, "scaleY": 1}
+    ]}
+  ]
+}
