@@ -1,6 +1,7 @@
 # Godot 4 : cache d'import et exports, régénérés par l'éditeur
 .godot/
 build/
+android/
 
 # Python
 __pycache__/

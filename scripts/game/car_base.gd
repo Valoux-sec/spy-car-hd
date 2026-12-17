@@ -60,6 +60,10 @@ const PITCH_HULL_SUPER := [
 # Vehicle sprites are HD textures at twice the pixel size of the original art, so the
 # sprites are drawn at half scale to keep the same size on screen.
 const VEHICLE_TEX_SCALE := 2.0
+# Wheels and gun modules are redrawn vector art at twice the pixel size of the other
+# vehicle sprites (see tools/redraw_vehicle_parts.py), so they are drawn at half scale
+# again to keep the exact same size on screen.
+const VEHICLE_PART_TEX_SCALE := 2.0
 
 var speed := 0.0
 var grounded := false
@@ -108,6 +112,7 @@ func setup_visuals(body_tex: Texture2D, gun_tex: Texture2D, wheel_tex: Texture2D
 	visual_root = Node2D.new()
 	add_child(visual_root)
 	var sprite_scale := scale_factor / (3.0 * VEHICLE_TEX_SCALE)
+	var part_scale := sprite_scale / VEHICLE_PART_TEX_SCALE
 	body_sprite = Sprite2D.new()
 	body_sprite.texture = body_tex
 	body_sprite.scale = Vector2.ONE * sprite_scale
@@ -116,13 +121,13 @@ func setup_visuals(body_tex: Texture2D, gun_tex: Texture2D, wheel_tex: Texture2D
 		var w := Sprite2D.new()
 		w.texture = wheel_tex
 		w.position = Vector2(off, WHEEL_MOUNT_Y) * scale_factor
-		w.scale = Vector2.ONE * sprite_scale
+		w.scale = Vector2.ONE * part_scale
 		visual_root.add_child(w)
 		wheel_sprites.append(w)
 	gun_sprite = Sprite2D.new()
 	gun_sprite.texture = gun_tex
 	gun_sprite.position = gun_base_pos * scale_factor
-	gun_sprite.scale = Vector2.ONE * sprite_scale
+	gun_sprite.scale = Vector2.ONE * part_scale
 	gun_sprite.rotation = -0.1
 	visual_root.add_child(gun_sprite)
 

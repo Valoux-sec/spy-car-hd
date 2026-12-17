@@ -47,17 +47,18 @@ func _layout() -> void:
 	var s := base_scale
 	var px := 3.0 * s
 	var sp := s / CarBase.VEHICLE_TEX_SCALE
+	var part_sp := sp / CarBase.VEHICLE_PART_TEX_SCALE
 	var c := size * 0.5
 	_base_y = c.y - 4.0 * px
 	body_sprite.position = Vector2(c.x, _base_y)
 	body_sprite.scale = Vector2(sp, sp)
 	gun_sprite.position = Vector2(c.x - 8.0 * px, _base_y - 30.0 * px)
-	gun_sprite.scale = Vector2(sp, sp)
+	gun_sprite.scale = Vector2(part_sp, part_sp)
 	gun_sprite.rotation = -0.12
 	wheels[0].position = Vector2(c.x - 46.0 * px, _base_y + 22.0 * px)
 	wheels[1].position = Vector2(c.x + 46.0 * px, _base_y + 22.0 * px)
 	for w in wheels:
-		w.scale = Vector2(sp, sp)
+		w.scale = Vector2(part_sp, part_sp)
 
 
 func _process(delta: float) -> void:

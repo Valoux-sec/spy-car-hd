@@ -161,6 +161,8 @@ def prepare_ground():
 
 
 def prepare_vehicles():
+    # Wheels and gun modules are only x3-upscaled here; tools/redraw_vehicle_parts.py
+    # redraws them in HD vector art afterwards (run it again if this function runs).
     img = os.path.join(GAME, "images")
     out = os.path.join(A, "sprites", "vehicles")
     m = {

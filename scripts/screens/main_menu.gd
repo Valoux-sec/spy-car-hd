@@ -87,16 +87,6 @@ func _ready() -> void:
 	settings.pressed.connect(func() -> void: _go("settings"))
 	menu.add_child(settings)
 
-	# Car showcase bottom-right
-	var showcase := CarPreview.new()
-	showcase.base_scale = 1.0
-	showcase.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	showcase.offset_left = -580
-	showcase.offset_top = -350
-	showcase.offset_right = -30
-	showcase.offset_bottom = -58
-	add_child(showcase)
-
 	# Footer
 	var footer := HBoxContainer.new()
 	footer.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)

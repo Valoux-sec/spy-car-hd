@@ -36,6 +36,13 @@ const GROUND_FORCE_RANGE := 2300.0
 const DECOR_TEX_SCALE := 2.0
 const PROP_TEX_SCALE := 4.0
 const PICKUP_TEX_SCALE := 6.0
+# HD decor textures can be very large once decoded (a bridge is up to ~40 MB), so they
+# load in the background near the camera and are freed once no sprite uses them any more.
+# The display distance is the same as before: 2000 px around the camera.
+const DECOR_DRAW_RANGE := 2000.0
+const DECOR_LOAD_RANGE := 2600.0
+const DECOR_KEEP_RANGE := 2800.0
+const DECOR_FORCE_RANGE := 2100.0
 
 var level_id := 1
 var level_data: Dictionary = {}
@@ -60,6 +67,8 @@ var _ground_widths: Array = []
 var _ground_ext: Dictionary = {}
 var _spawn_ground_pending := false
 var decor_sprites: Array[Node2D] = []
+var _decor_infos: Array[Dictionary] = []
+var _decor_textures: Dictionary = {}
 var pickups: Array[Dictionary] = []
 var props: Array[Dictionary] = []
 var enemies: Array = []
@@ -97,6 +106,7 @@ func _ready() -> void:
 	_build_objects()
 	_build_camera()
 	_update_ground_textures(camera.position.x)
+	_update_decor_textures(camera.position.x)
 	effects = EffectsLayer.new()
 	effects.game = self
 	add_child(effects)
@@ -297,6 +307,92 @@ func _update_ground_textures(cam_x: float) -> void:
 				info.state = 3
 
 
+func _update_decor_textures(cam_x: float) -> void:
+	# Decor sprites that share a texture (bridge1, bridge3...) also share one loaded copy.
+	# That copy is freed only when the last sprite using it leaves DECOR_KEEP_RANGE, so no
+	# visible sprite ever loses its texture and memory stays low on phones.
+	if _decor_infos.is_empty():
+		return
+	for info in _decor_infos:
+		if not bool(info.attached):
+			continue
+		var spr: Sprite2D = info.sprite
+		if absf(spr.position.x - cam_x) <= DECOR_KEEP_RANGE:
+			continue
+		var ts: Dictionary = _decor_textures[info.path]
+		spr.texture = null
+		info.attached = false
+		ts.refs = int(ts.refs) - 1
+		if int(ts.refs) <= 0:
+			ts.refs = 0
+			ts.tex = null
+			ts.state = 0
+	# Paths needed near the camera, with the distance of the closest waiting sprite.
+	var needed := {}
+	for info in _decor_infos:
+		if bool(info.attached):
+			continue
+		var d := absf(info.sprite.position.x - cam_x)
+		if d > DECOR_LOAD_RANGE:
+			continue
+		var path_a: String = info.path
+		var ts2: Dictionary = _decor_textures[path_a]
+		if int(ts2.state) == 0:
+			if ResourceLoader.load_threaded_request(path_a, "", false, ResourceLoader.CACHE_MODE_IGNORE) == OK:
+				ts2.state = 1
+			else:
+				ts2.state = 3
+		elif int(ts2.state) == 2:
+			# Another sprite already holds this texture: reuse the loaded copy.
+			info.sprite.texture = ts2.tex
+			info.attached = true
+			ts2.refs = int(ts2.refs) + 1
+			continue
+		if int(ts2.state) == 1 or int(ts2.state) == 3:
+			needed[path_a] = minf(float(needed.get(path_a, INF)), d)
+	for path_b in _decor_textures:
+		var ts3: Dictionary = _decor_textures[path_b]
+		if int(ts3.state) == 3 and not needed.has(path_b):
+			# Failed texture with no sprite around: allow another try later.
+			ts3.state = 0
+	# Poll every pending load, including the ones the camera has already passed: their
+	# decoded image is dropped as soon as it arrives instead of staying in memory.
+	for path_c in _decor_textures:
+		var ts4: Dictionary = _decor_textures[path_c]
+		if int(ts4.state) != 1:
+			continue
+		var wanted: bool = needed.has(path_c)
+		var near_visible := wanted and float(needed[path_c]) < DECOR_FORCE_RANGE
+		var st := ResourceLoader.load_threaded_get_status(path_c)
+		var tex: Texture2D = null
+		if st == ResourceLoader.THREAD_LOAD_LOADED:
+			tex = ResourceLoader.load_threaded_get(path_c)
+		elif st == ResourceLoader.THREAD_LOAD_FAILED or st == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+			ts4.state = 3
+			continue
+		elif near_visible:
+			# About to be visible: wait for the decode rather than leave a hole in the decor.
+			tex = ResourceLoader.load_threaded_get(path_c)
+		if tex == null:
+			if st == ResourceLoader.THREAD_LOAD_LOADED or near_visible:
+				ts4.state = 3
+			continue
+		if not wanted:
+			# Camera moved away before the load ended: release the image right away.
+			ts4.tex = null
+			ts4.refs = 0
+			ts4.state = 0
+			continue
+		ts4.tex = tex
+		ts4.state = 2
+		for info in _decor_infos:
+			if info.path == path_c and not bool(info.attached):
+				if absf(info.sprite.position.x - cam_x) <= DECOR_LOAD_RANGE:
+					info.sprite.texture = tex
+					info.attached = true
+					ts4.refs = int(ts4.refs) + 1
+
+
 func _build_decor() -> void:
 	for arr_key in ["decor", "decor2"]:
 		for d in level_data.get(arr_key, []):
@@ -324,13 +420,15 @@ func _add_decor_sprite(tex_name: String, x: float, y: float, rot: float, sx: flo
 	if not ResourceLoader.exists(path):
 		return
 	var s := Sprite2D.new()
-	s.texture = load(path)
 	s.position = Vector2(x, y)
 	s.rotation = rot
 	s.scale = Vector2(sx, sy) / DECOR_TEX_SCALE
 	s.z_index = z
 	world.add_child(s)
 	decor_sprites.append(s)
+	if not _decor_textures.has(path):
+		_decor_textures[path] = {"state": 0, "tex": null, "refs": 0}
+	_decor_infos.append({"sprite": s, "path": path, "attached": false})
 
 
 func _add_water(x: float, y: float, w: float, h: float) -> void:
@@ -611,6 +709,7 @@ func _process(delta: float) -> void:
 	_t += delta
 	_update_camera(delta)
 	_update_ground_textures(camera.position.x)
+	_update_decor_textures(camera.position.x)
 	_update_culling()
 	_update_pickup_visuals()
 	_update_fires()
@@ -645,7 +744,7 @@ func _update_culling() -> void:
 		# Matches GROUND_FORCE_RANGE: any visible tile has its texture loaded in the same frame.
 		t.visible = absf(t.position.x - cam_x) < GROUND_FORCE_RANGE
 	for d in decor_sprites:
-		d.visible = absf(d.position.x - cam_x) < 2000.0
+		d.visible = absf(d.position.x - cam_x) < DECOR_DRAW_RANGE
 	for p in pickups:
 		if not bool(p.collected):
 			var s: Sprite2D = p.sprite
