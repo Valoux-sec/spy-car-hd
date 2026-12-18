@@ -105,26 +105,49 @@ const PROP_TEX_SCALE := 4.0
 const PICKUP_TEX_SCALE := 6.0
 # HD decor textures can be very large once decoded (a bridge is up to ~40 MB), so they
 # load in the background near the camera and are freed once no sprite uses them any more.
-# The display distance is the same as before: 2000 px around the camera.
+# The display distance is the same as before: 2000 px around the camera. They are requested
+# 3400 px ahead and kept until 2800 px behind, so the background decode is normally done
+# well before the sprite is needed.
 const DECOR_DRAW_RANGE := 2000.0
-const DECOR_LOAD_RANGE := 2600.0
+const DECOR_LOAD_RANGE := 3400.0
 const DECOR_KEEP_RANGE := 2800.0
 const DECOR_FORCE_RANGE := 2100.0
+# Levels with a helicopter chase (see _update_heli).
+const HELI_LEVELS := [3, 6, 9, 12]
 # Dynamic crates, barrels and bonus boxes use the original gravity (11 m/s² = 264 px/s²) and
 # wake up 600 px before the car reaches them (original livenUp2), so stacks stay intact
 # until the player approaches, then fall and collide when their support is destroyed.
 const PROP_GRAVITY := 264.0
 const PROP_TERMINAL_SPEED := 900.0
 const PROP_ACTIVATE_AHEAD := 600.0
+const PROP_FUSE_AHEAD := 1000.0
 const PROP_SIM_RANGE := 1900.0
 const PROP_GROUND_FRICTION := 900.0
 # Player / enemy physical contact: one damaging hit per contact, then the cars separate.
 const CONTACT_COOLDOWN := 0.35
+# Original gun targeting (Weapon._update): game.targets holds the destructible or explosive
+# props, and the nearest one within 300 px ahead of the gun mount is aimed before enemy cars.
+const AIM_PROP_RANGE := 300.0
 # Streaming/culling refresh intervals and spatial bucket size for nearby pickups/props.
 const STREAM_INTERVAL := 0.1
 const CULL_INTERVAL := 0.08
 const CULL_MOVE_STEP := 48.0
 const BUCKET_SIZE := 256.0
+# Original obstacle behaviour (Box2D, 24 px per metre).
+# Static ramps: original Body_st triangles (local px, before scaleX/scaleY/rotation).
+const RAMP_VERTS := {
+	"it_Tramp1_static": [Vector2(-67.4, 35.4), Vector2(70.9, -33.9), Vector2(70.9, 34.4)],
+	"it_Tramp2_static": [Vector2(-67.9, 35.1), Vector2(70.7, -35.4), Vector2(70.8, 36.3)],
+	"it_Tramp3_static": [Vector2(-66.9, 35.4), Vector2(69.3, -32.8), Vector2(69.8, 34.9)],
+	"it_tramp_7_static": [Vector2(-46.6, 23.9), Vector2(46.4, -21.2), Vector2(45.9, 22.1)],
+	"it_tramp_2_static": [Vector2(-45.4, 23.9), Vector2(47.4, -20.6), Vector2(46.1, 22.9)],
+}
+# Original rings: two static 5 px circles at the top and bottom of the frame (no bonus).
+const RING_POSTS := [Vector2(0.0, -71.0), Vector2(0.0, 69.5)]
+const RING_POST_RADIUS := 5.0
+# Original Impulse(x, y, radius, power): radius in px, 24 px = 1 m, damage = (|Ix| + |Iy|) × power.
+const IMPULSE_RATIO := 24.0
+const IMPULSE_PUSH_MAX := 900.0
 
 var level_id := 1
 var level_data: Dictionary = {}
@@ -207,6 +230,7 @@ func _ready() -> void:
 	_update_culling()
 	_update_fires()
 	_last_cull_x = camera.position.x
+	_warm_runtime_assets()
 	effects = EffectsLayer.new()
 	effects.game = self
 	add_child(effects)
@@ -238,6 +262,29 @@ func _ready() -> void:
 			call_deferred("_debug_die")
 		if OS.get_cmdline_user_args().has("--pause"):
 			call_deferred("toggle_pause")
+
+
+func _warm_runtime_assets() -> void:
+	# Textures and sounds that used to be decoded on the main thread at first use (first wreck,
+	# first police car, helicopter, first shots and explosions). Asking the background loader
+	# for them at level start moves that decode out of the gameplay frames.
+	var paths := {}
+	for type_name in ENEMY_DEFS:
+		for part in SCRAP_DEFS.get(type_name, []):
+			paths["res://assets/sprites/scraps/%s.png" % str(part.tex)] = true
+	for type_name in ["Car_Bike1", "Car_Police"]:
+		var def: Dictionary = ENEMY_DEFS[type_name]
+		for key in ["sprite", "gun", "wheel"]:
+			paths["res://assets/sprites/vehicles/%s.png" % str(def[key])] = true
+		for stage_path in GameData.damage_stage_paths(str(def.sprite)):
+			paths[stage_path] = true
+	if level_id in HELI_LEVELS:
+		paths["res://assets/sprites/vehicles/heli.png"] = true
+		paths["res://assets/sprites/vehicles/heli_rotor.png"] = true
+	for path in paths:
+		if not ResourceLoader.has_cached(path) and ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+			ResourceLoader.load_threaded_request(path)
+	Audio.warm(["gun", "gun_heavy", "explosion", "big_explosion", "car_hit", "jump", "turbo", "rocket", "siren", "moto", "heli", "bonus", "finish", "failed", "medal", "trophy", "car_start"])
 
 
 func _debug_die() -> void:
@@ -411,15 +458,17 @@ func _update_ground_textures(cam_x: float) -> void:
 
 func _update_decor_textures(cam_x: float) -> void:
 	# Decor sprites that share a texture (bridge1, bridge3...) also share one loaded copy.
-	# That copy is freed only when the last sprite using it leaves DECOR_KEEP_RANGE, so no
-	# visible sprite ever loses its texture and memory stays low on phones.
+	# That copy is freed only when the last sprite using it is more than DECOR_KEEP_RANGE
+	# behind the camera or more than DECOR_LOAD_RANGE ahead, so no visible sprite ever loses
+	# its texture, the preload ahead is not thrown away, and memory stays low on phones.
 	if _decor_infos.is_empty():
 		return
 	for info in _decor_infos:
 		if not bool(info.attached):
 			continue
 		var spr: Sprite2D = info.sprite
-		if absf(spr.position.x - cam_x) <= DECOR_KEEP_RANGE:
+		var ahead := spr.position.x - cam_x
+		if ahead <= DECOR_LOAD_RANGE and ahead >= -DECOR_KEEP_RANGE:
 			continue
 		var ts: Dictionary = _decor_textures[info.path]
 		spr.texture = null
@@ -434,9 +483,10 @@ func _update_decor_textures(cam_x: float) -> void:
 	for info in _decor_infos:
 		if bool(info.attached):
 			continue
-		var d := absf(info.sprite.position.x - cam_x)
-		if d > DECOR_LOAD_RANGE:
+		var ahead: float = float(info.sprite.position.x) - cam_x
+		if ahead > DECOR_LOAD_RANGE or ahead < -DECOR_KEEP_RANGE:
 			continue
+		var d := absf(ahead)
 		var path_a: String = info.path
 		var ts2: Dictionary = _decor_textures[path_a]
 		if int(ts2.state) == 0:
@@ -489,7 +539,8 @@ func _update_decor_textures(cam_x: float) -> void:
 		ts4.state = 2
 		for info in _decor_infos:
 			if info.path == path_c and not bool(info.attached):
-				if absf(info.sprite.position.x - cam_x) <= DECOR_LOAD_RANGE:
+				var ahead: float = float(info.sprite.position.x) - cam_x
+				if ahead <= DECOR_LOAD_RANGE and ahead >= -DECOR_KEEP_RANGE:
 					info.sprite.texture = tex
 					info.attached = true
 					ts4.refs = int(ts4.refs) + 1
@@ -612,7 +663,7 @@ func _build_objects() -> void:
 			if not def.is_empty():
 				if x < -300.0 or x > finish_x + 400.0:
 					continue
-				_add_prop(t, def, Vector2(x, y), rot, w, h)
+				_add_prop(t, def, Vector2(x, y), rot, w, h, _num(o, "scaleX", 1.0), _num(o, "scaleY", 1.0))
 	# Racers for race levels
 	if is_race:
 		racer_objs.sort_custom(func(a, b): return float(a.x) < float(b.x))
@@ -643,40 +694,55 @@ func _build_camera() -> void:
 
 func _prop_def(t: String) -> Dictionary:
 	match t:
+		# Original barrels and other props with no Health_* child are indestructible.
 		"it_Barrel", "it_Barrel3":
-			return {"kind": "barrel", "tex": "barrel1", "radius": 30.0, "hp": 20.0, "reward": 15}
+			return {"kind": "barrel", "tex": "barrel1", "radius": 30.0, "dynamic": true}
 		"it_Barrel2":
-			return {"kind": "barrel", "tex": "barrel2", "radius": 30.0, "hp": 20.0, "reward": 15}
-		"it_BOX", "it_box_05":
-			return {"kind": "crate", "tex": "box1", "radius": 30.0, "hp": 25.0, "reward": 10}
-		"it_BOX2", "it_box_07":
-			return {"kind": "crate", "tex": "box2", "radius": 30.0, "hp": 30.0, "reward": 12}
-		"it_Brick", "it_Brick_02":
-			return {"kind": "crate", "tex": "brick", "radius": 28.0, "hp": 20.0, "reward": 8}
-		"it_Suitcase_01", "it_Suitcase_03", "it_case_07":
-			return {"kind": "crate", "tex": "suitcase", "radius": 28.0, "hp": 20.0, "reward": 10}
+			return {"kind": "barrel", "tex": "barrel2", "radius": 30.0, "dynamic": true}
+		# Original crate health: sum of the Health_* children of each object.
+		"it_BOX":
+			return {"kind": "crate", "tex": "box1", "radius": 30.0, "hp": 25.0, "reward": 10, "dynamic": true}
+		"it_box_05":
+			return {"kind": "crate", "tex": "box1", "radius": 30.0, "hp": 10.0, "reward": 10, "dynamic": true}
+		"it_box_07":
+			return {"kind": "crate", "tex": "box2", "radius": 30.0, "hp": 50.0, "reward": 12, "dynamic": true}
+		"it_BOX2":
+			return {"kind": "crate", "tex": "box2", "radius": 30.0, "dynamic": true}
+		"it_Brick":
+			return {"kind": "crate", "tex": "brick", "radius": 28.0, "hp": 15.0, "reward": 8, "dynamic": true}
+		"it_Brick_02":
+			return {"kind": "crate", "tex": "brick", "radius": 28.0, "hp": 20.0, "reward": 8, "dynamic": true}
+		"it_Suitcase_01":
+			return {"kind": "crate", "tex": "suitcase", "radius": 28.0, "hp": 17.0, "reward": 10, "dynamic": true}
+		"it_Suitcase_03", "it_case_07":
+			return {"kind": "crate", "tex": "suitcase", "radius": 28.0, "hp": 20.0, "reward": 10, "dynamic": true}
 		"it_desk01", "it_desk05":
-			return {"kind": "crate", "tex": "desk", "radius": 32.0, "hp": 30.0, "reward": 12}
-		"it_BonusBoxCrystal", "it_BonusBoxEngine", "it_BonusCogwheelBox":
-			return {"kind": "bonus", "tex": "bonusbox", "radius": 34.0, "hp": 40.0, "reward": 100}
+			return {"kind": "crate", "tex": "desk", "radius": 32.0, "dynamic": true}
+		"it_BonusBoxEngine":
+			return {"kind": "bonus", "tex": "bonusbox", "radius": 34.0, "hp": 25.0, "dynamic": true}
+		"it_BonusBoxCrystal", "it_BonusCogwheelBox":
+			return {"kind": "bonus", "tex": "bonusbox", "radius": 34.0, "hp": 1000.0, "dynamic": true}
 		"it_1lok_wheal", "it_1lok_wheal2", "it_lok1_wheal2", "it_lok1_wheel", "wheel03", "Wheel04":
-			return {"kind": "wheel", "tex": "bigwheel", "radius": 30.0}
+			return {"kind": "wheel", "tex": "bigwheel", "radius": 30.0, "dynamic": true}
 		"it_spickeball01":
-			return {"kind": "spike", "tex": "spikeball1", "radius": 26.0, "damage": 12.0}
+			return {"kind": "spike", "tex": "spikeball1", "radius": 11.0, "dynamic": true}
 		"it_spickeball02":
-			return {"kind": "spike", "tex": "spikeball2", "radius": 26.0, "damage": 12.0}
+			return {"kind": "spike", "tex": "spikeball2", "radius": 15.2, "dynamic": true}
+		# Original it_aviaBomb: BlackSmoke_mk, explodes on its first contact (Impulse 100, 5).
 		"it_aviaBomb":
-			return {"kind": "mine", "tex": "aviabomb", "radius": 30.0, "damage": 30.0, "blast": 110.0}
+			return {"kind": "bomb", "tex": "aviabomb", "radius": 18.0, "blast": 100.0, "power": 5.0, "dynamic": true}
+		# Original grenades: Timer_mk width 11 or 13 -> 1 s or 3 s after waking (Impulse 100, 20).
 		"it_granade01":
-			return {"kind": "mine", "tex": "grenade1", "radius": 22.0, "damage": 20.0, "blast": 90.0}
+			return {"kind": "grenade", "tex": "grenade1", "radius": 13.0, "blast": 100.0, "power": 20.0, "fuse": 1.0, "dynamic": true}
 		"it_granade02":
-			return {"kind": "mine", "tex": "grenade2", "radius": 22.0, "damage": 20.0, "blast": 90.0}
+			return {"kind": "grenade", "tex": "grenade2", "radius": 13.0, "blast": 100.0, "power": 20.0, "fuse": 3.0, "dynamic": true}
+		# Original rings: static frames with no bonus and no damage.
 		"it_Ring_Fire":
-			return {"kind": "ring_fire", "tex": "ring", "radius": 48.0, "damage": 15.0, "tint": Color(1.0, 0.45, 0.2)}
+			return {"kind": "ring", "tex": "ring", "tint": Color(1.0, 0.45, 0.2)}
 		"it_Ring_blue":
-			return {"kind": "ring_blue", "tex": "ring", "radius": 52.0, "tint": Color(0.35, 0.85, 1.0)}
+			return {"kind": "ring", "tex": "ring", "tint": Color(0.35, 0.85, 1.0)}
 		"it_Ring_red":
-			return {"kind": "ring_red", "tex": "ring", "radius": 52.0, "tint": Color(1.0, 0.35, 0.6)}
+			return {"kind": "ring", "tex": "ring", "tint": Color(1.0, 0.35, 0.6)}
 		"it_Ice":
 			return {"kind": "ice", "tex": "ice", "radius": 0.0}
 		"it_BALKABIG":
@@ -685,12 +751,16 @@ func _prop_def(t: String) -> Dictionary:
 			return {"kind": "static", "tex": "beam5", "path": "res://assets/sprites/decor/beam5.webp", "radius": 0.0}
 		"it_bridge_part":
 			return {"kind": "static", "tex": "bridge_part_1", "path": "res://assets/sprites/decor/bridge_part_1.webp", "radius": 0.0}
-		"it_Tramp1_static", "it_tramp_2_static", "it_trampBox_03":
-			return {"kind": "tramp", "tex": "tramp1", "radius": 62.0, "boost": 288.0}
-		"it_Tramp2_static", "it_Tramp3_static", "it_tramp_7_static", "it_trampBox_07":
-			return {"kind": "tramp", "tex": "tramp2", "radius": 62.0, "boost": 308.0}
-		"it_trampBoxBig_07", "it_trampBoxBig_07_static":
-			return {"kind": "tramp", "tex": "tramp2", "radius": 76.0, "boost": 365.0}
+		# Original trampolines are static Body_st triangles: ramps with no bounce.
+		"it_Tramp1_static", "it_tramp_2_static":
+			return {"kind": "ramp", "tex": "tramp1", "radius": 0.0}
+		"it_Tramp2_static", "it_Tramp3_static", "it_tramp_7_static":
+			return {"kind": "ramp", "tex": "tramp2", "radius": 0.0}
+		# Original it_trampBox_* are plain indestructible boxes (box_02 costume).
+		"it_trampBox_03", "it_trampBox_07", "it_trampBoxBig_07":
+			return {"kind": "crate", "tex": "box2", "radius": 30.0, "dynamic": true}
+		"it_trampBoxBig_07_static":
+			return {"kind": "static", "tex": "box2", "radius": 0.0}
 		"ac_Fire":
 			# Original fire: kindle() costs 0.5 per frame and refreshes a 0.3 s burn of 0.05 per ms
 			# (about 80 dps in contact, 15 more after leaving); applied here every 0.55 s.
@@ -720,8 +790,14 @@ func _add_pickup(type_name: String, pos: Vector2, w: float, h: float) -> void:
 	_pickup_buckets[b].append(p)
 
 
-func _add_prop(type_name: String, def: Dictionary, pos: Vector2, rot: float, w: float, h: float) -> void:
+func _add_prop(type_name: String, def: Dictionary, pos: Vector2, rot: float, w: float, h: float, sx: float = 1.0, sy: float = 1.0) -> void:
 	var kind: String = def.kind
+	# Original level loader: every it_aviaBomb is forced to 40 x 75 px, whatever its exported
+	# bounding box (the art is stretched to that size; the Box2D fixtures stay a 25 px circle
+	# plus a 10 x 44 px tail).
+	if type_name == "it_aviaBomb":
+		w = 40.0
+		h = 75.0
 	var s: Sprite2D = null
 	if def.has("tex"):
 		var tex_path: String = str(def.get("path", "res://assets/sprites/props/%s.webp" % def.tex))
@@ -742,30 +818,93 @@ func _add_prop(type_name: String, def: Dictionary, pos: Vector2, rot: float, w: 
 	var radius_val := float(def.get("radius", 30.0))
 	if kind == "ice":
 		radius_val = maxf(60.0, maxf(w, h) * 0.5)
-	# Crates, barrels, bonus boxes and loose wheels are dynamic bodies in the original (Box2D);
-	# spikes, mines, rings, trampolines and beams stay static.
-	var dynamic := kind == "barrel" or kind == "crate" or kind == "bonus" or kind == "wheel"
+	# Original PhysicsDecor bodies: barrels, crates, bonus boxes, loose wheels, spike balls,
+	# aviation bombs and grenades are dynamic (Box2D Rect_bd/Circle_bd), the other props
+	# (ramps, rings, beams, ice...) are static.
+	var dynamic := bool(def.get("dynamic", false))
+	# Exported width/height are already the world AABB of the sprite: use them directly
+	# instead of rotating them a second time.
 	var half := Vector2(radius_val, radius_val) * 0.85
 	if w > 0.0 and h > 0.0:
-		var hw := w * 0.5
-		var hh := h * 0.5
-		if absf(rot) > 0.001:
-			var c := absf(cos(rot))
-			var sn := absf(sin(rot))
-			half = Vector2(c * hw + sn * hh, sn * hw + c * hh)
-		else:
-			half = Vector2(hw, hh)
-		half.x = clampf(half.x, 6.0, 120.0)
-		half.y = clampf(half.y, 6.0, 120.0)
+		half = Vector2(clampf(w * 0.5, 6.0, 120.0), clampf(h * 0.5, 6.0, 120.0))
+	var mass := 0.05
+	if kind == "spike":
+		# Original Circle_bd: radius 11 / 15.2 px x |scaleX|, density 1.
+		var spike_r := radius_val * absf(sx)
+		half = Vector2(spike_r, spike_r)
+		mass = maxf(PI * spike_r * spike_r / (IMPULSE_RATIO * IMPULSE_RATIO), 0.05)
+	elif kind == "bomb":
+		# Original fixtures: Circle_bd r=12.5 at (0.35, -0.5) + Rect_bd 10 x 44 at (-0.4, -27.4).
+		half = Vector2(13.0, 31.0)
+		mass = maxf((half.x * 2.0 / IMPULSE_RATIO) * (half.y * 2.0 / IMPULSE_RATIO), 0.05)
+	elif kind == "wheel":
+		mass = maxf(PI * half.x * half.x / (IMPULSE_RATIO * IMPULSE_RATIO), 0.05)
+	else:
+		mass = maxf((half.x * 2.0 / IMPULSE_RATIO) * (half.y * 2.0 / IMPULSE_RATIO), 0.05)
 	var p := {
 		"type": type_name, "kind": kind, "pos": pos, "sprite": s, "alive": true,
 		"hp": float(def.get("hp", 0.0)), "radius": radius_val,
 		"reward": int(def.get("reward", 0)), "damage": float(def.get("damage", 0.0)),
 		"blast": float(def.get("blast", 0.0)), "boost": float(def.get("boost", 0.0)),
-		"cooldown": 0.0, "hit_cd": 0.0, "dynamic": dynamic, "active": false, "player_touch": false,
+		"power": float(def.get("power", 0.0)), "fuse": float(def.get("fuse", 0.0)), "fuse_left": -1.0,
+		"mass": mass, "contact_dmg": 0.55 / IMPULSE_RATIO * mass / (1.0 + mass), "width": w,
+		"cooldown": 0.0, "hit_cd": 0.0, "enemy_cd": 0.0, "dynamic": dynamic, "active": false, "player_touch": false,
 		"half": half, "vel": Vector2.ZERO,
 	}
+	if kind == "ramp":
+		_add_ramp_collision(p, type_name, pos, rot, sx, sy)
+	elif kind == "ring":
+		var posts: Array = []
+		for rp in RING_POSTS:
+			posts.append(pos + (rp as Vector2).rotated(rot))
+		p["posts"] = posts
+	elif type_name == "it_trampBoxBig_07_static":
+		_add_tramp_box_static(p, pos, rot)
 	props.append(p)
+
+
+func _add_ramp_collision(p: Dictionary, type_name: String, pos: Vector2, rot: float, sx: float, sy: float) -> void:
+	# Original static Body_st triangle: the car drives up the slope and leaves the top, with
+	# no bounce. scaleX < 0 mirrors the ramp (original: vertices x flipped, body angle + PI).
+	var local: Array = RAMP_VERTS.get(type_name, [])
+	if local.size() < 3:
+		return
+	var pts := PackedVector2Array()
+	for v in local:
+		var lv: Vector2 = v
+		if sx < 0.0:
+			lv = Vector2(lv.x * absf(sx), -lv.y * sy)
+		else:
+			lv = Vector2(lv.x * sx, lv.y * sy)
+		pts.append(pos + lv.rotated(rot))
+	var body := StaticBody2D.new()
+	body.collision_layer = 1
+	body.collision_mask = 0
+	var cs := CollisionShape2D.new()
+	var shape := ConvexPolygonShape2D.new()
+	shape.set_point_cloud(pts)
+	cs.shape = shape
+	body.add_child(cs)
+	world.add_child(body)
+	p["ramp_body"] = body
+	p["ramp_pts"] = pts
+
+
+func _add_tramp_box_static(p: Dictionary, pos: Vector2, rot: float) -> void:
+	# Original it_trampBoxBig_07_static: Rect_st 65.8 x 43 px (half 32.9 x 21.5) at (-0.9, 0.1).
+	# The dynamic trampBox stacks rest on this base and the cars collide with it.
+	var body := StaticBody2D.new()
+	body.collision_layer = 1
+	body.collision_mask = 0
+	var cs := CollisionShape2D.new()
+	var shape := RectangleShape2D.new()
+	shape.size = Vector2(65.8, 43.0)
+	cs.shape = shape
+	body.add_child(cs)
+	body.position = pos + Vector2(-0.9, 0.1).rotated(rot)
+	body.rotation = rot
+	world.add_child(body)
+	p["static_body"] = body
 
 
 func _add_fire(type_name: String, pos: Vector2, w: float, h: float) -> void:
@@ -863,8 +1002,8 @@ func _process(delta: float) -> void:
 		_cull_timer = 0.0
 		_last_cull_x = camera.position.x
 		_update_culling()
+		_update_fires()
 	_update_pickup_visuals()
-	_update_fires()
 	if hud != null and state == "playing":
 		var ratio := (player.global_position.x - start_x) / maxf(finish_x - start_x, 1.0)
 		hud.set_progress(ratio)
@@ -928,8 +1067,12 @@ func _update_culling() -> void:
 
 
 func _update_pickup_visuals() -> void:
+	var cam_x := camera.position.x
+	var half_w := get_viewport_rect().size.x * 0.5 / camera.zoom.x + 240.0
 	for p in _visible_pickups:
 		if bool(p.collected):
+			continue
+		if absf(float(p.pos.x) - cam_x) > half_w:
 			continue
 		var s: Sprite2D = p.sprite
 		s.position.y = float(p.base_y) + sin(_t * 3.2 + float(p.phase)) * 5.0
@@ -937,6 +1080,8 @@ func _update_pickup_visuals() -> void:
 
 
 func _update_fires() -> void:
+	# Called from the throttled cull pass, not every frame: only touch a particle node when
+	# its state really changes.
 	var cam_x := camera.position.x
 	for f in _fire_nodes:
 		var near := absf(float(f.pos.x) - cam_x) < 1100.0
@@ -945,8 +1090,9 @@ func _update_fires() -> void:
 		if f.node != null:
 			var n: CPUParticles2D = f.node
 			var on := near or nocull
-			n.visible = on
-			n.emitting = on
+			if n.visible != on:
+				n.visible = on
+				n.emitting = on
 
 
 func _make_fire_node(f: Dictionary) -> CPUParticles2D:
@@ -1072,6 +1218,18 @@ func _prop_ground_y(x: float, half_w: float, from_y: float, to_y: float) -> floa
 
 func _update_prop_physics(delta: float) -> void:
 	var px := player.global_position.x
+	# Original livenUp(): grenades become lively 1000 px before the car reaches them and
+	# their Timer_mk counts down from that moment (31 units = 1 s, 93 units = 3 s).
+	for p in props:
+		if not bool(p.alive) or float(p.fuse) <= 0.0:
+			continue
+		if float(p.fuse_left) < 0.0:
+			if px <= float(p.pos.x) - PROP_FUSE_AHEAD:
+				continue
+			p.fuse_left = float(p.fuse)
+		p.fuse_left = float(p.fuse_left) - delta
+		if float(p.fuse_left) <= 0.0:
+			_explode_mine(p)
 	var active: Array = []
 	for p in props:
 		if not bool(p.alive) or not bool(p.dynamic):
@@ -1087,7 +1245,10 @@ func _update_prop_physics(delta: float) -> void:
 	if active.is_empty():
 		return
 	for p in active:
+		if not bool(p.alive):
+			continue
 		p.hit_cd = maxf(0.0, float(p.hit_cd) - delta)
+		p.enemy_cd = maxf(0.0, float(p.enemy_cd) - delta)
 		var vel: Vector2 = p.vel
 		vel.y = minf(vel.y + PROP_GRAVITY * delta, PROP_TERMINAL_SPEED)
 		p.vel = vel
@@ -1103,8 +1264,14 @@ func _update_prop_physics(delta: float) -> void:
 				continue
 			for j in range(i + 1, active.size()):
 				var b: Dictionary = active[j]
-				if bool(b.alive):
-					_resolve_prop_pair(a, b)
+				if not bool(b.alive):
+					continue
+				# Cheap bounding-box reject before the full contact resolve.
+				if absf(float(a.pos.x) - float(b.pos.x)) > float(a.half.x) + float(b.half.x):
+					continue
+				if absf(float(a.pos.y) - float(b.pos.y)) > float(a.half.y) + float(b.half.y):
+					continue
+				_resolve_prop_pair(a, b)
 		for p in active:
 			if bool(p.alive):
 				_resolve_prop_ground(p, delta)
@@ -1137,6 +1304,10 @@ func _resolve_prop_ground(p: Dictionary, delta: float) -> bool:
 	if vel.y > 0.0:
 		vel.y = 0.0
 	p.vel = vel
+	if str(p.kind) == "bomb":
+		# Original it_aviaBomb explodes on its first contact (ground, car or prop).
+		_explode_mine(p)
+		return false
 	return true
 
 
@@ -1150,6 +1321,12 @@ func _resolve_prop_pair(a: Dictionary, b: Dictionary) -> void:
 	var ox := ha.x + hb.x - absf(dx)
 	var oy := ha.y + hb.y - absf(dy)
 	if ox <= 0.0 or oy <= 0.0:
+		return
+	if str(a.kind) == "bomb" or str(b.kind) == "bomb":
+		if str(a.kind) == "bomb":
+			_explode_mine(a)
+		if str(b.kind) == "bomb":
+			_explode_mine(b)
 		return
 	var va: Vector2 = a.vel
 	var vb: Vector2 = b.vel
@@ -1188,6 +1365,11 @@ func _resolve_prop_player(p: Dictionary) -> void:
 	var oy := ph.y + half.y - absf(d.y)
 	if ox <= 0.0 or oy <= 0.0:
 		return
+	if str(p.kind) == "bomb" and is_race:
+		# Race levels (id > 9): the contact crashes the prop, so a bomb explodes. In levels
+		# 1-9 the original only calls hit(0.5 * impulse) on the player.
+		_explode_mine(p)
+		return
 	var vel: Vector2 = p.vel
 	var impact := 0.0
 	if oy <= ox:
@@ -1217,7 +1399,16 @@ func _resolve_prop_player(p: Dictionary) -> void:
 	p.vel = vel
 	if impact > 110.0 and float(p.hit_cd) <= 0.0:
 		p.hit_cd = 0.4
-		_damage_prop(p, clampf(impact * 0.04, 3.0, 16.0))
+		if is_race:
+			# Race levels: the prop takes crash(impulse), no car damage.
+			if str(p.kind) == "bomb":
+				_explode_mine(p)
+			else:
+				var m_race := maxf(float(p.mass), 0.01)
+				_damage_prop(p, impact / IMPULSE_RATIO * (m_race / (1.0 + m_race)))
+		else:
+			# Original DisposableContact: the player car takes hit(0.5 * impulse).
+			player.take_damage(impact * float(p.contact_dmg), pos, false)
 
 
 func _update_props(delta: float) -> void:
@@ -1240,66 +1431,30 @@ func _update_props(delta: float) -> void:
 		var cd := float(p.cooldown)
 		if cd > 0.0:
 			p.cooldown = maxf(0.0, cd - delta)
-		var dist := Vector2(dx, dy).length()
 		match kind:
 			"ice":
 				if absf(dx) < float(p.radius) and absf(dy) < 70.0:
 					player.ice_timer = 0.2
-			"spike":
-				if dist < float(p.radius) + 34.0 and float(p.cooldown) <= 0.0:
-					player.take_damage(float(p.damage), pos)
-					p.cooldown = 0.55
-			"mine":
-				if dist < float(p.radius) + 44.0:
-					_explode_mine(p)
-			"tramp":
-				if dist < float(p.radius) + 30.0 and player.grounded and float(p.cooldown) <= 0.0:
-					player.bounce(float(p.boost))
-					p.cooldown = 0.5
-					Audio.play_sfx("jump", -2.0, 1.3)
-					effects.float_text(pos + Vector2(0, -40), "BOING !", UI.COL_CYAN)
-					_animate_tramp(p)
-			"fire":
-				if dist < float(p.radius) + 26.0 and float(p.cooldown) <= 0.0:
-					player.take_damage(float(p.damage), pos)
-					p.cooldown = 0.55
-			"ring_fire":
-				if dist < float(p.radius) + 30.0 and float(p.cooldown) <= 0.0:
-					player.take_damage(float(p.damage), pos)
-					p.cooldown = 1.2
-			"ring_blue":
-				if dist < float(p.radius) + 30.0 and float(p.cooldown) <= 0.0:
-					p.cooldown = 1.0
-					player.add_nitro(45.0)
-					player.boost_forward(75.0)
-					Audio.play_sfx("bonus", -4.0, 1.25)
-					effects.float_text(pos + Vector2(0, -50), "NITRO +", UI.COL_CYAN)
-			"ring_red":
-				if dist < float(p.radius) + 30.0 and float(p.cooldown) <= 0.0:
-					p.cooldown = 1.0
-					var got := player.add_cash(100.0)
-					Audio.play_sfx("bonus", -4.0, 1.1)
-					effects.float_text(pos + Vector2(0, -50), "+%d" % got, UI.COL_PINK)
-			"barrel", "crate", "bonus":
-				var touching := _player_touches_prop(p, pc)
-				if touching and not bool(p.player_touch) and pvel.length() > 45.0:
-					# Original DisposableContact runs once per new contact: the car body hitting a
-					# prop costs hit(0.5 * impulse), about 0.02 damage per px/s against a 12-28 kg
-					# barrel, crate or bonus box (1 kg body).
-					player.take_damage(pvel.length() * 0.02, pos, false)
-				p.player_touch = touching
-				if float(p.cooldown) <= 0.0 and touching:
-					var hit_spd := pvel.length()
-					if hit_spd > 45.0:
-						p.cooldown = 0.25
-						var dirx := signf(pvel.x) if absf(pvel.x) > 1.0 else float(player.facing)
-						_wake_prop(p, Vector2(dirx * hit_spd * 0.45, -55.0))
-						_damage_prop(p, clampf(hit_spd * 0.085, 10.0, 50.0))
-						if player.grounded:
-							player.speed *= 0.72
-						else:
-							player.air_velocity *= 0.85
-						pvel = _car_velocity(player)
+			"bonus":
+				# Original bonus box: breaks as soon as the player car is within 150 px.
+				if absf(dx) < 150.0:
+					_destroy_prop(p)
+					continue
+				_prop_player_touch(p, pos, pc, pvel)
+				pvel = _car_velocity(player)
+			"bomb":
+				# Original DisposableContact: in race levels (id > 9) the contact crashes the
+				# bomb (explosion, no car damage); in levels 1-9 the car only takes
+				# hit(0.5 * impulse) and the bomb is pushed aside.
+				if is_race:
+					if _player_touches_prop(p, pc):
+						_explode_mine(p)
+				else:
+					_prop_player_touch(p, pos, pc, pvel)
+					pvel = _car_velocity(player)
+			"barrel", "crate", "spike", "grenade":
+				_prop_player_touch(p, pos, pc, pvel)
+				pvel = _car_velocity(player)
 			"wheel":
 				# Loose tyres: the car pushes them, with no damage and no slowdown.
 				if float(p.cooldown) <= 0.0 and _player_touches_prop(p, pc):
@@ -1308,20 +1463,104 @@ func _update_props(delta: float) -> void:
 						p.cooldown = 0.25
 						var dirx_w := signf(pvel.x) if absf(pvel.x) > 1.0 else float(player.facing)
 						_wake_prop(p, Vector2(dirx_w * hit_spd_w * 0.45, -40.0))
+			"ring", "ramp":
+				# Original rings and ramps are static: no bonus, no damage and no bounce.
+				pass
+	_update_enemy_props()
 
 
-func _animate_tramp(p: Dictionary) -> void:
-	var s: Sprite2D = p.sprite
-	if s == null:
+func _prop_player_touch(p: Dictionary, pos: Vector2, pc: Vector2, pvel: Vector2) -> void:
+	var touching := _player_touches_prop(p, pc)
+	var hit_spd := pvel.length()
+	if touching and not bool(p.player_touch) and hit_spd > 45.0 and not is_race:
+		# Original DisposableContact (levels 1-9): the player car takes hit(0.5 * impulse).
+		# Car body 1 kg, restitution 0.1, 24 px per metre: 0.55/24 × m/(1+m) per px/s.
+		# The prop's own health is untouched, it is only pushed by the physical contact.
+		player.take_damage(hit_spd * float(p.contact_dmg), pos, false)
+	p.player_touch = touching
+	if float(p.cooldown) <= 0.0 and touching:
+		if hit_spd > 45.0:
+			p.cooldown = 0.25
+			var dirx := signf(pvel.x) if absf(pvel.x) > 1.0 else float(player.facing)
+			if is_race and str(p.kind) == "bomb":
+				_explode_mine(p)
+			else:
+				_wake_prop(p, Vector2(dirx * hit_spd * 0.45, -55.0))
+				if is_race:
+					# Race levels (id > 9): the prop takes crash(impulse), no car damage.
+					var m_prop := maxf(float(p.mass), 0.01)
+					_damage_prop(p, hit_spd / IMPULSE_RATIO * (m_prop / (1.0 + m_prop)))
+			if player.grounded:
+				player.speed *= 0.72
+			else:
+				player.air_velocity *= 0.85
+
+
+func _update_enemy_props() -> void:
+	# Original PostSolve: an enemy car hitting a prop takes crash(impulse) (×100 on a spike
+	# ball), the prop crashes by impulse (explosive props blow up on contact), and the car
+	# pushes it. Race levels (id > 9): props still crash, cars take no contact damage.
+	if enemies.is_empty():
 		return
-	var base: Vector2 = s.get_meta("base_scale", s.scale)
-	s.set_meta("base_scale", base)
-	var tw := create_tween()
-	tw.tween_property(s, "scale", Vector2(base.x * 1.08, base.y * 0.62), 0.06)
-	tw.tween_property(s, "scale", base, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	for e in enemies.duplicate():
+		if not (e is EnemyCar):
+			continue
+		if e.dead or not e.active:
+			continue
+		var ec: Vector2 = e.get_visual_center()
+		var eh := _car_half_extents(e)
+		var ev := _car_velocity(e)
+		for p in props:
+			if not bool(p.alive) or not bool(p.dynamic):
+				continue
+			if float(p.enemy_cd) > 0.0:
+				continue
+			var pos: Vector2 = p.pos
+			if absf(pos.x - ec.x) > 320.0:
+				continue
+			var ph: Vector2 = p.half
+			var dxp := pos.x - ec.x
+			var dyp := pos.y - ec.y
+			if absf(dxp) >= eh.x + ph.x or absf(dyp) >= eh.y + ph.y:
+				continue
+			var kind: String = p.kind
+			var n := Vector2(signf(dxp) if dxp != 0.0 else float(e.facing), 0.0)
+			var closing := (ev - (p.vel as Vector2)).dot(n)
+			if closing <= 40.0:
+				continue
+			p.enemy_cd = 0.25
+			p.player_touch = false
+			# Car body 1 kg, 24 px per metre: impulse = closing/24 × m/(1+m); the prop is
+			# pushed by impulse/m, i.e. closing/(1+m) px/s.
+			var m_prop := maxf(float(p.mass), 0.01)
+			var impulse := closing / IMPULSE_RATIO * (m_prop / (1.0 + m_prop))
+			var push_v := closing / (1.0 + m_prop)
+			# Original PostSolve: every enemy car crashing a prop takes crash(impulse)
+			# (×100 on a dangerous spike ball), and the prop crashes by impulse (a bomb
+			# explodes at once). Race levels (id > 9): no car damage, only the prop crashes.
+			if not e.is_racer and not is_race:
+				e.take_damage(impulse * (100.0 if kind == "spike" else 1.0), pos)
+			if kind == "bomb":
+				_explode_mine(p, false)
+				if e.dead or not is_instance_valid(e):
+					break
+				continue
+			if kind == "spike":
+				_wake_prop(p, Vector2(n.x * push_v, -push_v * 0.3))
+			elif kind == "grenade" or kind == "wheel":
+				_wake_prop(p, Vector2(n.x * push_v, -push_v * 0.15))
+			else:
+				_wake_prop(p, Vector2(n.x * push_v, -push_v * 0.2))
+			_damage_prop(p, impulse, false)
+			if e.dead or not is_instance_valid(e):
+				break
 
 
-func _explode_mine(p: Dictionary) -> void:
+func _explode_mine(p: Dictionary, give_reward: bool = true) -> void:
+	# Original PhysicsDecor._destroy() for explosive props: Impulse(x, y, 100, power, self)
+	# and an explosion effect. Aviation bombs use power 5; grenades use power 20.
+	# give_reward = false when an enemy car set the explosion off (no cash for the player,
+	# including props destroyed by the blast).
 	if not bool(p.alive):
 		return
 	p.alive = false
@@ -1329,16 +1568,77 @@ func _explode_mine(p: Dictionary) -> void:
 		var s: Sprite2D = p.sprite
 		s.visible = false
 	var pos: Vector2 = p.pos
-	var blast := float(p.blast)
-	effects.explode(pos, blast, true)
-	_cam_shake = maxf(_cam_shake, 10.0)
-	if player != null and not player.dead and player.global_position.distance_to(pos) < blast + 30.0:
-		player.take_damage(float(p.damage), pos)
-	damage_enemies_in_radius(pos, blast, 45.0)
-	damage_props_in_radius(pos, blast, 35.0, p)
+	var power := float(p.get("power", 5.0))
+	var radius := float(p.get("blast", 100.0))
+	effects.explode(pos, radius, true)
+	_cam_shake = maxf(_cam_shake, 12.0)
+	_apply_prop_impulse(pos, radius, power, p, give_reward)
 
 
-func _damage_prop(p: Dictionary, dmg: float) -> void:
+func _surface_distance(delta: Vector2, half: Vector2) -> float:
+	# Distance from a point to an axis-aligned box (0 when the point is inside).
+	var dx := maxf(absf(delta.x) - half.x, 0.0)
+	var dy := maxf(absf(delta.y) - half.y, 0.0)
+	return sqrt(dx * dx + dy * dy)
+
+
+func _impulse_damage(dir: Vector2, surf_dist: float, power: float) -> float:
+	# Original Impulse(): I = dir × power / dist(m), damage = (|Ix| + |Iy|) × power.
+	var d_m := maxf(surf_dist, 4.0) / IMPULSE_RATIO
+	return (absf(dir.x) + absf(dir.y)) * (power / d_m) * power
+
+
+func _apply_prop_impulse(pos: Vector2, radius: float, power: float, skip: Variant = null, give_reward: bool = true) -> void:
+	# Original Impulse(): pushes every dynamic body in the circle (never the player car) and
+	# damages bodies with health by (|Ix| + |Iy|) × power (this includes every car in the
+	# radius, racers too, as the original Impulse has no owner filter). Static props and
+	# rings ignore it. give_reward is false when the blast or the broken prop comes from an
+	# enemy car, so chained props give no cash to the player.
+	if power <= 0.0:
+		return
+	if player != null and not player.dead:
+		var pc := player.get_visual_center()
+		var dp := pc - pos
+		var surf_p := _surface_distance(dp, _car_half_extents(player))
+		if surf_p <= radius:
+			var dir_p := dp.normalized() if dp.length_squared() > 0.0001 else Vector2(0.0, -1.0)
+			player.take_damage(_impulse_damage(dir_p, surf_p, power), pos, false)
+	for e in enemies.duplicate():
+		if e is EnemyCar:
+			if e.dead or not e.active:
+				continue
+			var ec: Vector2 = e.get_visual_center()
+			var de := ec - pos
+			var surf_e := _surface_distance(de, _car_half_extents(e))
+			if surf_e <= radius:
+				var dir_e := de.normalized() if de.length_squared() > 0.0001 else Vector2(0.0, -1.0)
+				e.take_damage(_impulse_damage(dir_e, surf_e, power), pos)
+		elif e is Helicopter:
+			if e.dead or not e.active:
+				continue
+			var dh: Vector2 = e.global_position - pos
+			var surf_h := _surface_distance(dh, Vector2(e.hit_radius, e.hit_radius) * 0.6)
+			if surf_h <= radius:
+				var dir_h := dh.normalized() if dh.length_squared() > 0.0001 else Vector2(0.0, -1.0)
+				e.take_damage(_impulse_damage(dir_h, surf_h, power), pos)
+	for other in props:
+		if other == skip or not bool(other.alive) or not bool(other.dynamic):
+			continue
+		var po: Vector2 = other.pos
+		var delta_o := po - pos
+		var surf_o := _surface_distance(delta_o, other.half)
+		if surf_o > radius:
+			continue
+		var dir_o := delta_o.normalized() if delta_o.length_squared() > 0.0001 else Vector2(0.0, -1.0)
+		var mass := maxf(float(other.mass), 0.05)
+		var push := clampf(power * IMPULSE_RATIO * IMPULSE_RATIO / (maxf(surf_o, 4.0) * mass), 0.0, IMPULSE_PUSH_MAX)
+		_wake_prop(other, dir_o * push)
+		if float(other.hp) > 0.0:
+			_damage_prop(other, _impulse_damage(dir_o, surf_o, power), give_reward)
+
+
+func _damage_prop(p: Dictionary, dmg: float, give_reward: bool = true) -> void:
+	# give_reward = false when an enemy car broke the prop (directly or by chain): no cash.
 	if not bool(p.alive) or float(p.hp) <= 0.0:
 		return
 	_wake_prop(p)
@@ -1349,10 +1649,10 @@ func _damage_prop(p: Dictionary, dmg: float) -> void:
 		var tw := create_tween()
 		tw.tween_property(s, "modulate", Color.WHITE, 0.12)
 	if float(p.hp) <= 0.0:
-		_destroy_prop(p)
+		_destroy_prop(p, give_reward)
 
 
-func _destroy_prop(p: Dictionary) -> void:
+func _destroy_prop(p: Dictionary, give_reward: bool = true) -> void:
 	if not bool(p.alive):
 		return
 	p.alive = false
@@ -1360,58 +1660,86 @@ func _destroy_prop(p: Dictionary) -> void:
 		var s: Sprite2D = p.sprite
 		s.visible = false
 	var pos: Vector2 = p.pos
-	var kind: String = p.kind
 	var reward := int(p.reward)
-	if kind == "barrel":
-		effects.explode(pos, 80.0, false)
-		_cam_shake = maxf(_cam_shake, 5.0)
-		if player != null and not player.dead and player.global_position.distance_to(pos) < 120.0:
-			player.take_damage(18.0, pos)
-		damage_enemies_in_radius(pos, 120.0, 35.0)
-		damage_props_in_radius(pos, 100.0, 25.0, p)
-	else:
-		effects.explode(pos, 40.0, false)
-	if reward > 0 and player != null and not player.dead:
+	# Original: scraps + crush1 effect + Impulse(x, y, width / 2, mass / 10, self).
+	var imp_radius := float(p.get("width", 0.0)) * 0.5
+	if imp_radius <= 0.0:
+		imp_radius = float(p.half.x) * 1.6
+	_apply_prop_impulse(pos, imp_radius, maxf(float(p.mass), 0.2) / 10.0, p, give_reward)
+	effects.explode(pos, 40.0, false)
+	if give_reward and reward > 0 and player != null and not player.dead:
 		var got := player.add_cash(float(reward))
 		effects.float_text(pos + Vector2(0, -30), "+%d" % got, UI.COL_GOLD)
-	if kind == "bonus" and player != null and not player.dead:
-		player.add_nitro(50.0)
-		effects.float_text(pos + Vector2(0, -60), "NITRO +", UI.COL_CYAN)
 
 
 func damage_props_at(pos: Vector2, radius: float, dmg: float) -> bool:
-	var hit := false
+	# Player bullets (original): destructible props lose power; every other solid prop
+	# (barrels, BOX2, spike balls, mines, wheels, ramps...) stops the bullet with no effect.
 	for p in props:
 		if not bool(p.alive):
 			continue
 		var kind: String = p.kind
-		if kind != "barrel" and kind != "crate" and kind != "bonus":
+		if kind == "ice" or kind == "fire" or kind == "smoke":
 			continue
-		if pos.distance_to(p.pos) < radius + float(p.radius):
+		if kind == "ramp":
+			var ramp_pts: PackedVector2Array = p.get("ramp_pts", PackedVector2Array())
+			if _point_in_poly(pos, ramp_pts):
+				return true
+			continue
+		if not _prop_hit_by_point(p, pos, radius):
+			continue
+		if float(p.hp) > 0.0:
 			_damage_prop(p, dmg)
-			hit = true
-	return hit
+		return true
+	return false
+
+
+func _prop_hit_by_point(p: Dictionary, pos: Vector2, radius: float) -> bool:
+	var kind: String = p.kind
+	var d: Vector2 = pos - (p.pos as Vector2)
+	var half: Vector2 = p.half
+	if kind == "spike" or kind == "wheel":
+		return d.length() <= minf(half.x, half.y) + radius
+	if kind == "ring":
+		for q in p.get("posts", []):
+			if pos.distance_to(q as Vector2) <= RING_POST_RADIUS + radius:
+				return true
+		return false
+	return absf(d.x) <= half.x + radius and absf(d.y) <= half.y + radius
+
+
+func _point_in_poly(pt: Vector2, poly: PackedVector2Array) -> bool:
+	if poly.size() < 3:
+		return false
+	var inside := false
+	var j := poly.size() - 1
+	for i in range(poly.size()):
+		var a := poly[i]
+		var b := poly[j]
+		if ((a.y > pt.y) != (b.y > pt.y)) and pt.x < (b.x - a.x) * (pt.y - a.y) / (b.y - a.y) + a.x:
+			inside = not inside
+		j = i
+	return inside
 
 
 func damage_props_in_radius(pos: Vector2, radius: float, dmg: float, skip: Variant = null) -> void:
+	# Rockets and other blasts: the original Impulse pushes the dynamic props and damages
+	# destructible ones. Explosive props are only pushed (they blow up on the next contact),
+	# and indestructible props (hp 0) ignore the damage.
 	for p in props:
 		if p == skip or not bool(p.alive):
 			continue
-		var kind: String = p.kind
-		if kind != "barrel" and kind != "crate" and kind != "bonus" and kind != "mine":
+		if not bool(p.dynamic):
 			continue
 		var dist: float = pos.distance_to(p.pos)
 		if dist < radius + float(p.radius):
-			if kind == "mine":
-				_explode_mine(p)
-			else:
-				var dirv: Vector2 = (p.pos as Vector2) - pos
-				if dirv.length() < 1.0:
-					dirv = Vector2(0.0, -1.0)
-				var falloff := clampf(1.0 - dist / (radius + float(p.radius) + 1.0), 0.25, 1.0)
-				var push_dir := Vector2(dirv.normalized().x, -0.45).normalized()
-				_wake_prop(p, push_dir * 320.0 * falloff)
-				_damage_prop(p, dmg)
+			var dirv: Vector2 = (p.pos as Vector2) - pos
+			if dirv.length() < 1.0:
+				dirv = Vector2(0.0, -1.0)
+			var falloff := clampf(1.0 - dist / (radius + float(p.radius) + 1.0), 0.25, 1.0)
+			var push_dir := Vector2(dirv.normalized().x, -0.45).normalized()
+			_wake_prop(p, push_dir * 320.0 * falloff)
+			_damage_prop(p, dmg)
 
 
 # ------------------------------------------------------------------ enemies
@@ -1425,10 +1753,12 @@ func _car_half_extents(c: CarBase) -> Vector2:
 
 
 func _resolve_player_enemy_contact(e: EnemyCar) -> void:
-	# Original Box2D PostSolve contact: the cars collide physically, the enemy is damaged by
-	# half the impulse and the player by 0.7 of it (x3/x4 against Mustang MK1/MK1a), and an
-	# enemy with no health left is destroyed on the spot. The remake keeps kinematic cars,
-	# so the contact is resolved here from their boxes and closing speed.
+	# Original Box2D PostSolve contact (DisposableContact):
+	# - normal levels: only the player car takes damage, crash(0.7 * impulse), multiplied by
+	#   3 / 4 against a Mustang MK1 / MK1a; the enemy car takes no damage from the contact;
+	# - race levels (id > 9): car contacts are physical only, no car takes damage.
+	# The remake keeps kinematic cars, so the contact is resolved here from their boxes and
+	# closing speed.
 	var p := player
 	if p == null or p.dead or e.dead or not e.active:
 		return
@@ -1457,15 +1787,15 @@ func _resolve_player_enemy_contact(e: EnemyCar) -> void:
 	var closing := (vp - ve).dot(n)
 	if closing <= 20.0 or e.ram_cooldown > 0.0:
 		return
-	if e.is_racer:
-		# Race contacts are physical only, like the original (no crash damage between racers).
+	if is_race or e.is_racer:
+		# Race contacts are physical only, like the original (no crash damage between racers
+		# or from the player to any car; racers are unarmed and must not be wrecked).
 		if e.grounded:
 			e.speed += n.x * closing * 0.45
 		if p.grounded:
 			p.speed *= 0.88
 		return
 	e.ram_cooldown = CONTACT_COOLDOWN
-	var dmg_enemy := clampf(closing * 0.18, 12.0, 140.0)
 	var ram_scale := clampf(e.ram_damage / 10.0, 0.6, 2.0)
 	var heavy_mult := 1.0
 	if e.enemy_type == "Car_MustangMK1":
@@ -1474,6 +1804,7 @@ func _resolve_player_enemy_contact(e: EnemyCar) -> void:
 		heavy_mult = 4.0
 	# No effective cap: the original's crash(0.7 * impulse * 3 or 4) for Mustang MK1/MK1a reaches
 	# about 0.048-0.064 * closing speed, so 48-96 damage at 1000-1500 px/s.
+	# Only the player takes damage: the enemy's own hull is untouched by the contact.
 	var dmg_player := clampf(closing * 0.016 * ram_scale * heavy_mult, 2.0, 100.0)
 	if e.grounded:
 		e.speed = clampf(e.speed + n.x * closing * 0.65, -e.max_speed * 1.4, e.max_speed * 1.4)
@@ -1483,8 +1814,39 @@ func _resolve_player_enemy_contact(e: EnemyCar) -> void:
 		p.speed *= clampf(1.0 - closing / 1400.0, 0.55, 0.9)
 	else:
 		p.air_velocity *= 0.8
-	e.take_damage(dmg_enemy, p.global_position)
 	p.take_damage(dmg_player, e.global_position)
+
+
+func _is_gun_target_prop(p: Dictionary) -> bool:
+	# Original PhysicsDecor adds a prop to game.targets when it is destructible (positive
+	# Health_* sum) or explosive (BlackSmoke_mk: aviation bombs and grenades).
+	if not bool(p.alive):
+		return false
+	var kind: String = str(p.kind)
+	return float(p.hp) > 0.0 or kind == "bomb" or kind == "grenade"
+
+
+func _aim_prop_in_front() -> Variant:
+	# Original gun targeting: the nearest live targetable prop within 300 px of the gun mount
+	# and ahead of it (prop.x > gun.x) wins before any enemy car. Returns its centre or null.
+	if player == null or player.dead:
+		return null
+	var origin: Vector2 = player.get_visual_center()
+	if player.gun_sprite != null:
+		origin = player.gun_sprite.global_position
+	var best: Variant = null
+	var best_dist := AIM_PROP_RANGE
+	for p in props:
+		if not _is_gun_target_prop(p):
+			continue
+		var prop_pos: Vector2 = p.pos
+		if prop_pos.x <= origin.x:
+			continue
+		var d := prop_pos.distance_to(origin)
+		if d < best_dist:
+			best_dist = d
+			best = prop_pos
+	return best
 
 
 func _update_enemies() -> void:
@@ -1528,7 +1890,12 @@ func _update_enemies() -> void:
 					nearest_dist = d2
 					nearest_pos = e.global_position
 	if not player.dead:
-		player.aim_target = nearest_pos
+		# Original gun targeting: destructible or explosive props within 300 px ahead of the
+		# gun mount come first; the nearest enemy car or helicopter is the fallback.
+		# Rockets still aim at the nearest enemy only (shop tip).
+		player.rocket_target = nearest_pos
+		var prop_target: Variant = _aim_prop_in_front()
+		player.aim_target = prop_target if prop_target != null else nearest_pos
 
 
 func damage_enemies_at(pos: Vector2, radius: float, dmg: float, from_pos: Vector2) -> bool:
@@ -1636,7 +2003,7 @@ func _spawn_chase_enemy(type_name: String) -> void:
 
 
 func _update_heli() -> void:
-	if heli_spawned or not (level_id in [3, 6, 9, 12]):
+	if heli_spawned or not (level_id in HELI_LEVELS):
 		return
 	var progress := (player.global_position.x - start_x) / maxf(finish_x - start_x, 1.0)
 	if progress < 0.35:
@@ -1769,6 +2136,7 @@ func _win() -> void:
 	state = "won"
 	player.start_finish_coast()
 	player.aim_target = null
+	player.rocket_target = null
 	Audio.stop_engine()
 	Audio.play_sfx("finish", -2.0)
 	Audio.play_sfx("medal", -4.0)

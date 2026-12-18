@@ -318,20 +318,28 @@ func vehicle_texture(id: String, part: String) -> Texture2D:
 	return load("res://assets/sprites/vehicles/%s.png" % key)
 
 
+## Existing texture paths of the progressive damage stages for a vehicle base name.
+func damage_stage_paths(base: String) -> Array:
+	var full := "res://assets/sprites/vehicles/damage/%s_dmg2.png" % base
+	if not ResourceLoader.exists(full):
+		full = "res://assets/sprites/vehicles/damage/%s_dmg1.png" % base
+	var paths: Array = []
+	if not ResourceLoader.exists(full):
+		return paths
+	for i in range(1, 6):
+		var path := full if i == 4 else "res://assets/sprites/vehicles/damage/stages/%s_s%d.webp" % [base, i]
+		if ResourceLoader.exists(path):
+			paths.append(path)
+	return paths
+
+
 ## Progressive damage: 5 stages from light cracks to the wreck. Stage 4 is the original
 ## full-crack texture (_dmg2, or _dmg1 for bikes); the other stages come from
 ## tools/make_damage_stages.py.
 func damage_stage_textures(base: String) -> Array:
-	var full := "res://assets/sprites/vehicles/damage/%s_dmg2.png" % base
-	if not ResourceLoader.exists(full):
-		full = "res://assets/sprites/vehicles/damage/%s_dmg1.png" % base
 	var stages: Array = []
-	if not ResourceLoader.exists(full):
-		return stages
-	for i in range(1, 6):
-		var path := full if i == 4 else "res://assets/sprites/vehicles/damage/stages/%s_s%d.webp" % [base, i]
-		if ResourceLoader.exists(path):
-			stages.append(load(path))
+	for path in damage_stage_paths(base):
+		stages.append(load(path))
 	return stages
 
 

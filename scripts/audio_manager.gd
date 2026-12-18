@@ -64,6 +64,17 @@ func _stream(name: String) -> AudioStream:
 	return s
 
 
+## Starts decoding the given sounds in the background so the first play does not hitch the game.
+func warm(names: Array) -> void:
+	for n in names:
+		var sname := str(n)
+		if _streams.has(sname):
+			continue
+		var path: String = SOUNDS.get(sname, "")
+		if path != "" and not ResourceLoader.has_cached(path) and ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+			ResourceLoader.load_threaded_request(path)
+
+
 func play_music(name: String) -> void:
 	if _music_name == name and _music.playing:
 		return

@@ -11,7 +11,7 @@ signal garage_pressed
 
 const KEY_HINT := "D / → : gaz   •   A / ← : frein   •   Espace : saut / salto   •   Maj : turbo   •   E : roquette"
 const PAUSE_KEYS := "D / → gaz  •  A / ← frein  •  Espace saut / salto  •  Maj turbo  •  E roquette  •  R cabrer"
-const PAUSE_TOUCH := "Deux pédales : GAZ + FREIN ensemble = saut + turbo  •  En l'air, FREIN = salto, GAZ = nez vers le bas  •  Sur le toit, FREIN = se retourner  •  ROQUETTE : bouton au-dessus de FREIN"
+const PAUSE_TOUCH := "Deux pédales : GAZ + FREIN ensemble = saut + turbo  •  En l'air, FREIN = salto, GAZ = remettre à plat  •  Sur le toit, FREIN = se retourner  •  ROQUETTE : bouton au-dessus de FREIN"
 
 var touch := {"gas": false, "brake": false, "rocket_pressed": false}
 
@@ -199,8 +199,8 @@ func _ready() -> void:
 	# car and a single compact hint line replaces the touch boxes so the view stays clear.
 	if _touch_only:
 		# Touch controls, Hill Climb Racing style: two big pedals in the bottom corners and
-		# one small rocket button. Right thumb: GAZ (accelerates; in the air the nose tilts
-		# down). Left thumb: FREIN (brakes, then reverses; in the air it flips backward for
+		# one small rocket button. Right thumb: GAZ (accelerates; in the air it levels the
+		# car back to horizontal). Left thumb: FREIN (brakes, then reverses; in the air it flips backward for
 		# a salto; on the roof it rolls the car back onto its wheels) and ROQUETTE, just
 		# above FREIN, so the left thumb can fire while the right thumb holds GAZ. Both
 		# pedals together = jump + turbo (gas + nitro).
@@ -513,7 +513,7 @@ func set_cash(n: int) -> void:
 func set_progress(ratio: float) -> void:
 	var r := clampf(ratio, 0.0, 1.0)
 	var v := r * _progress_bar.max_value
-	if absf(v - _last_progress_value) >= 0.05:
+	if absf(v - _last_progress_value) >= 0.25:
 		_last_progress_value = v
 		_progress_bar.value = v
 	var pct := int(r * 100.0)

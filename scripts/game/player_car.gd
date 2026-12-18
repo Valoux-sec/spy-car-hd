@@ -44,6 +44,7 @@ var ice_timer := 0.0
 var dead := false
 var _was_nitro := false
 var aim_target: Variant = null
+var rocket_target: Variant = null
 var touch: Dictionary = {}
 var autopilot := false
 # Race missions (10-12): drive the racer chosen in the vehicle screen.
@@ -214,7 +215,7 @@ func _read_inputs(delta: float) -> void:
 		_autopilot_reverse_roll = maxf(0.0, _autopilot_reverse_roll - delta)
 		_autopilot_reverse = maxf(0.0, _autopilot_reverse - delta)
 		if not grounded:
-			# Level the car in the air: gas pitches the nose down, brake pitches it up.
+			# Level the car in the air: gas tilts the nose down, brake tilts it up, toward upright.
 			if rotation > 0.06:
 				brake = true
 			elif rotation < -0.06:
@@ -278,11 +279,19 @@ func _read_inputs(delta: float) -> void:
 	_brake_held = brake
 	_throttle = (1.0 if gas else 0.0) - (1.0 if brake else 0.0)
 	# Air rotation: the rotation key always tilts the nose up so the car can flip backward
-	# even while accelerating; otherwise gas tilts the nose down and brake tilts it up.
+	# even while accelerating (full salto). Otherwise gas tilts the nose down and brake tilts
+	# it up, but only to level the car back to horizontal: the tilt stops at upright, so
+	# holding gas through a jump no longer dives the nose into the ground and holding brake
+	# no longer loops the car backward.
 	if rotate_key:
 		_rotate = -1.0
 	else:
 		_rotate = (1.0 if gas else 0.0) - (1.0 if brake else 0.0)
+		if not grounded and absf(_rotate) > 0.05:
+			var tilt := wrapf(rotation, -PI, PI)
+			var step := AIR_ROT_SPEED * delta
+			if (_rotate > 0.0 and tilt >= -step) or (_rotate < 0.0 and tilt <= step):
+				_rotate = 0.0
 	_rotate_key = rotate_key
 	_jump_pressed = jump_key and not _prev_jump
 	_prev_jump = jump_key
@@ -307,6 +316,10 @@ func get_pitch() -> float:
 	if _rotate_key:
 		return -1.0
 	if pitching and _brake_held and not _gas:
+		if pitch > PI and pitch_vel > 0.0:
+			# Landing from a salto past the roof: keep the landing spin so the car finishes
+			# rolling forward onto its wheels instead of rolling back over its roof.
+			return 0.0
 		# While tilted or upside down, the brake key rotates the car forward (nose down)
 		# so the player can roll it back onto its wheels; nothing rights it automatically.
 		return 1.0
@@ -436,7 +449,10 @@ func _update_combat(delta: float) -> void:
 		var tpos: Vector2 = aim_target
 		aim_gun_at(tpos)
 		var gpos := get_muzzle_position()
-		var dir := (tpos - gpos).normalized()
+		# Fire along the gun axis (gun mount -> target): same direction as before for every
+		# target farther than the 30 px muzzle offset, and no reversed shot on a very close
+		# prop resting against the car.
+		var dir := get_gun_direction()
 		if gun_timer <= 0.0 and gpos.distance_to(tpos) < 700.0:
 			gun_timer = fire_interval
 			dir = dir.rotated(randf_range(-0.035, 0.035))
@@ -452,8 +468,8 @@ func _update_combat(delta: float) -> void:
 		rocket_cooldown = 0.9
 		var rpos := visual_root.to_global(Vector2(74, -16))
 		var rdir := Vector2(facing, -0.22).normalized().rotated(rotation)
-		if aim_target != null and aim_target is Vector2:
-			rdir = ((aim_target as Vector2) - rpos).normalized()
+		if rocket_target != null and rocket_target is Vector2:
+			rdir = ((rocket_target as Vector2) - rpos).normalized()
 		kick_gun(9.0)
 		rocket_fired.emit(rpos, rdir)
 		rockets_changed.emit(rockets)

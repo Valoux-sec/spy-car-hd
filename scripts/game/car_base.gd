@@ -885,9 +885,11 @@ func _update_air(delta: float, _throttle: float, want_jump: bool = false) -> voi
 			air_velocity += nose * minf(NITRO_AIR_ACCEL * nitro_boost_mult * delta, NITRO_AIR_MAX_SPEED - along)
 	var motion := air_velocity * delta
 	if air_velocity.y >= 0.0:
-		# Land on whichever part of the car reaches the ground first (wheels, roof, bumper,
-		# nose or tail) at its current rotation. Nothing snaps the car upright here: the
-		# support geometry decides if it lands on its wheels or stays upside down.
+		# Land on whichever part of the car body reaches the ground first (wheels, roof,
+		# bumper, nose or tail) at its current rotation. The body hull decides the touchdown
+		# (see _air_hull_touches), not the rectangular collision box. Nothing snaps the car
+		# upright here: the support geometry decides if it lands on its wheels or stays
+		# upside down.
 		var space := get_world_2d().direct_space_state
 		var land_q := PhysicsRayQueryParameters2D.create(position, position + Vector2(0, 260.0), 1)
 		land_q.exclude = [get_rid()]
@@ -896,23 +898,21 @@ func _update_air(delta: float, _throttle: float, want_jump: bool = false) -> voi
 			var n: Vector2 = land_hit.normal
 			if n.y > 0.0:
 				n = -n
-			if n.y < AIR_FLOOR_NORMAL_Y:
-				var hit_pos: Vector2 = land_hit.position
-				var gpitch := fposmod(_tangent_from_normal(n).angle() - rotation, TAU)
-				if (position - hit_pos).dot(n) <= _pitch_height_at(gpitch) + 0.1:
-					_land(n, hit_pos)
-					return
+			if n.y < AIR_FLOOR_NORMAL_Y and _air_hull_touches(n, land_hit.position):
+				_land(n, land_hit.position)
+				return
 	var start_pos := position
 	var col := move_and_collide(motion)
 	if col:
 		var n := col.get_normal()
 		if n.y < AIR_FLOOR_NORMAL_Y:
-			if air_velocity.dot(n) < -1.0:
+			if air_velocity.dot(n) < -1.0 and _air_hull_touches(n, col.get_position()):
 				# Rising or falling into an up-facing surface (ground or ramp): touch down.
 				_land(n, col.get_position())
 				return
-			# A corner of the tilted body brushed the ground while moving away from it:
-			# let the jump/flip continue.
+			# The rectangular collision box can brush the ground in the middle of a flip while
+			# the car body (pitch hull) is still above it, or a tilted corner can graze the
+			# ground while moving away from it: let the jump/flip continue.
 			position = start_pos + motion
 		else:
 			# Wall or ceiling.
@@ -923,7 +923,11 @@ func _update_air(delta: float, _throttle: float, want_jump: bool = false) -> voi
 				if col2:
 					var n2 := col2.get_normal()
 					if n2.y < AIR_FLOOR_NORMAL_Y and air_velocity.dot(n2) < -1.0:
-						_land(n2, col2.get_position())
+						if _air_hull_touches(n2, col2.get_position()):
+							_land(n2, col2.get_position())
+							return
+						# Continue along the wall slide (not the blocked original motion).
+						position = start_pos + col.get_travel() + rem
 						return
 					if n2.y >= AIR_FLOOR_NORMAL_Y:
 						air_velocity = air_velocity.slide(n2) * 0.9
@@ -952,6 +956,10 @@ func _land(n: Vector2, hit_pos: Vector2) -> void:
 	pitch_pivot = Vector2(contact_x, gy)
 	# Angular velocity becomes rolling velocity: rotation = tangent angle - pitch.
 	pitch_vel = -angular_vel
+	if pitch_vel < 0.0 and gpitch > PI and support >= pitch_hull.size():
+		# Landing nose-down on a wheel: the front wheel absorbs the gentle nose-down spin
+		# instead of digging the nose into the ground.
+		pitch_vel = 0.0
 	pitch_slide = 0.0
 	speed = air_velocity.dot(gt)
 	air_velocity = Vector2.ZERO
@@ -983,6 +991,17 @@ func _land(n: Vector2, hit_pos: Vector2) -> void:
 		body_crash.emit(impact_vn)
 	# Not recorded as a safe respawn point yet: the car may have landed on its bumper, side
 	# or roof. _finish_pitch() records it once the car is upright on its wheels again.
+
+
+func _air_hull_touches(n: Vector2, hit_pos: Vector2) -> bool:
+	# Touchdown is decided by the body hull (wheels and outline), not by the rectangular
+	# collision box: the hull touches the surface plane through the collision point when its
+	# reach along the surface normal is at least the distance from the car origin to that
+	# plane. Without this test, the box corners hit the ground in the middle of a salto
+	# while the body is still in the air, and the car is dropped down onto the ground early.
+	var gt := _tangent_from_normal(n)
+	var gpitch := fposmod(gt.angle() - rotation, TAU)
+	return (position - hit_pos).dot(n) <= _pitch_height_at(gpitch) + 0.1
 
 
 func _respawn_from_pit() -> void:
