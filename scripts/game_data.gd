@@ -53,7 +53,7 @@ const ROCKET_COSTS := [0, 1300, 3000]  # index = level - 1 (1..3 roquettes par m
 const RACE_PRIZES := [2500, 1500, 800, 400, 200, 100]
 # User arguments (after `--`) of the automated capture/benchmark/autopilot tools; a run with
 # one of them must never write the player's save file.
-const TEST_ARGS := ["no-save", "screen", "level", "autopilot", "nocull", "bench", "trace", "shot", "frames", "skip", "fakesafe", "die", "pause", "nearfinish"]
+const TEST_ARGS := ["no-save", "screen", "level", "autopilot", "nocull", "bench", "trace", "shot", "frames", "skip", "fakesafe", "touchui", "die", "pause", "nearfinish"]
 const TROPHIES := [
 	{"id": "kills10", "name": "Premier sang", "desc": "Détruire 10 ennemis"},
 	{"id": "kills50", "name": "Nettoyeur", "desc": "Détruire 50 ennemis"},

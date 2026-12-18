@@ -63,6 +63,7 @@ var _was_rotate_key := false
 var _rotate := 0.0
 var _prev_jump := false
 var _prev_rocket := false
+var _prev_touch_both := false
 var _autopilot_jump_cd := 0.0
 var _autopilot_pitch_last := 0.0
 var _autopilot_pitch_stall := 0.0
@@ -164,6 +165,7 @@ func _read_inputs(delta: float) -> void:
 		_jump_pressed = false
 		_rocket_pressed = false
 		_nitro_key = false
+		_prev_touch_both = false
 		return
 	var gas := Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT)
 	var brake := Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT)
@@ -172,24 +174,33 @@ func _read_inputs(delta: float) -> void:
 	var rocket_key := Input.is_key_pressed(KEY_E) or Input.is_key_pressed(KEY_CTRL) or Input.is_key_pressed(KEY_F)
 	var rotate_key := Input.is_key_pressed(KEY_R)
 	if not touch.is_empty():
-		gas = gas or bool(touch.get("gas", false))
-		brake = brake or bool(touch.get("brake", false))
-		if bool(touch.get("turbo", false)):
-			# TURBO is the far-left touch button: it accelerates and burns nitro at once,
-			# as if GAZ and NITRO were pressed together (nitro sets gas below).
+		var t_gas := bool(touch.get("gas", false))
+		var t_brake := bool(touch.get("brake", false))
+		if t_gas and t_brake:
+			# Hill Climb Racing style: both pedals together fire the turbo (gas + nitro) and
+			# a jump on the press; the brake does not apply while both are held.
+			gas = true
+			brake = false
 			nitro_key = true
-		if bool(touch.get("rotate", false)):
-			rotate_key = true
-		jump_key = jump_key or bool(touch.get("jump", false))
-		nitro_key = nitro_key or bool(touch.get("nitro", false))
+			if grounded and not _prev_touch_both:
+				jump_key = true
+			_prev_touch_both = true
+		else:
+			_prev_touch_both = false
+			gas = gas or t_gas
+			brake = brake or t_brake
+			# In the air the brake pedal flips the car backward (salto).
+			if t_brake and not grounded:
+				rotate_key = true
 		if bool(touch.get("rocket_pressed", false)):
+			# ROQUETTE button: one shot per press, like the E key.
 			rocket_key = true
 			touch["rocket_pressed"] = false
-	# Turbo = gas + nitro: X/Shift (or TURBO on touch) drives forward in turbo. Without gas
-	# and without brake the car stays put and brakes (wheels locked, as in the original).
+	# Turbo = gas + nitro: X/Shift (or GAZ + FREIN together on touch) drives forward in turbo.
+	# Without gas and without brake the car stays put and brakes (wheels locked, as in the original).
 	if nitro_key and not brake:
 		gas = true
-	# Holding jump in the air launches the backflip (Space/W/↑, R or touch SAUT).
+	# Holding jump in the air launches the backflip (Space/W/↑, R or touch FREIN in the air).
 	if jump_key and not grounded:
 		rotate_key = true
 	if autopilot:

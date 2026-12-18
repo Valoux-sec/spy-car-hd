@@ -11,9 +11,9 @@ signal garage_pressed
 
 const KEY_HINT := "D / → : gaz   •   A / ← : frein   •   Espace : saut / salto   •   Maj : turbo   •   E : roquette"
 const PAUSE_KEYS := "D / → gaz  •  A / ← frein  •  Espace saut / salto  •  Maj turbo  •  E roquette  •  R cabrer"
-const PAUSE_TOUCH := "TURBO = gaz + nitro  •  SAUT maintenu en l'air = salto  •  FREIN sur le toit = se retourner"
+const PAUSE_TOUCH := "Deux pédales : GAZ + FREIN ensemble = saut + turbo  •  En l'air, FREIN = salto, GAZ = nez vers le bas  •  Sur le toit, FREIN = se retourner  •  ROQUETTE : bouton au-dessus de FREIN"
 
-var touch := {"gas": false, "brake": false, "turbo": false, "jump": false, "rocket_pressed": false}
+var touch := {"gas": false, "brake": false, "rocket_pressed": false}
 
 var _hp_bar: ProgressBar
 var _hp_label: Label
@@ -57,6 +57,9 @@ func _ready() -> void:
 	layer = 10
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_touch_only = OS.has_feature("mobile") or DisplayServer.is_touchscreen_available()
+	# Debug/capture flag: force the touch HUD on desktop (store screenshots, probes).
+	if OS.is_debug_build() and OS.get_cmdline_user_args().has("--touchui"):
+		_touch_only = true
 	var root := Control.new()
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -195,28 +198,32 @@ func _ready() -> void:
 	# Controls: touch buttons only on touch screens. On desktop the keyboard drives the
 	# car and a single compact hint line replaces the touch boxes so the view stays clear.
 	if _touch_only:
-		# Touch: one thumb per side. The car only moves while GAZ or TURBO is held (no input
-		# = brakes). Left thumb: TURBO (GAZ + NITRO), GAZ and FREIN. Right thumb: SAUT (hold
-		# in the air = salto) and ROQUETTE; holding FREIN on the roof rolls back onto wheels.
-		var turbo_btn := _make_touch_btn("TURBO", Control.PRESET_BOTTOM_LEFT, 22, -170, 182, -22, Color("22d3ee"), 23, "GAZ + NITRO")
-		turbo_btn.button_down.connect(func() -> void: touch["turbo"] = true)
-		turbo_btn.button_up.connect(func() -> void: touch["turbo"] = false)
-		safe.add_child(turbo_btn)
-		var gas_btn := _make_touch_btn("GAZ", Control.PRESET_BOTTOM_LEFT, 22, -328, 182, -180, Color("4ade80"), 28)
-		gas_btn.button_down.connect(func() -> void: touch["gas"] = true)
-		gas_btn.button_up.connect(func() -> void: touch["gas"] = false)
-		safe.add_child(gas_btn)
-		var brake_btn := _make_touch_btn("FREIN", Control.PRESET_BOTTOM_LEFT, 22, -486, 182, -338, Color("ff5a76"), 26, "RECUL")
+		# Touch controls, Hill Climb Racing style: two big pedals in the bottom corners and
+		# one small rocket button. Right thumb: GAZ (accelerates; in the air the nose tilts
+		# down). Left thumb: FREIN (brakes, then reverses; in the air it flips backward for
+		# a salto; on the roof it rolls the car back onto its wheels) and ROQUETTE, just
+		# above FREIN, so the left thumb can fire while the right thumb holds GAZ. Both
+		# pedals together = jump + turbo (gas + nitro).
+		var brake_btn := _make_touch_btn("FREIN", Control.PRESET_BOTTOM_LEFT, 22, -212, 312, -22, Color("ff5a76"), 38, "RECUL  •  SALTO EN L'AIR")
 		brake_btn.button_down.connect(func() -> void: touch["brake"] = true)
 		brake_btn.button_up.connect(func() -> void: touch["brake"] = false)
 		safe.add_child(brake_btn)
-		var jump_btn := _make_touch_btn("SAUT", Control.PRESET_BOTTOM_RIGHT, -182, -170, -22, -22, Color("ffd23f"), 29, "MAINTENIR = SALTO")
-		jump_btn.button_down.connect(func() -> void: touch["jump"] = true)
-		jump_btn.button_up.connect(func() -> void: touch["jump"] = false)
-		safe.add_child(jump_btn)
-		var rocket_btn := _make_touch_btn("ROQUETTE", Control.PRESET_BOTTOM_RIGHT, -182, -328, -22, -180, Color("ff2e88"), 23)
+		var rocket_btn := _make_touch_btn("ROQUETTE", Control.PRESET_BOTTOM_LEFT, 22, -308, 212, -224, Color("ff2e88"), 23, "", 22)
 		rocket_btn.button_down.connect(func() -> void: touch["rocket_pressed"] = true)
 		safe.add_child(rocket_btn)
+		var gas_btn := _make_touch_btn("GAZ", Control.PRESET_BOTTOM_RIGHT, -312, -212, -22, -22, Color("4ade80"), 42)
+		gas_btn.button_down.connect(func() -> void: touch["gas"] = true)
+		gas_btn.button_up.connect(func() -> void: touch["gas"] = false)
+		safe.add_child(gas_btn)
+		var combo_lbl := UI.outlined_label("GAZ + FREIN = SAUT + TURBO", 17, Color(0.92, 0.96, 1.0, 0.95), Color(0.02, 0.03, 0.08, 0.75), 6, false)
+		combo_lbl.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+		combo_lbl.offset_left = -150
+		combo_lbl.offset_right = 150
+		combo_lbl.offset_top = -46
+		combo_lbl.offset_bottom = -14
+		combo_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		combo_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		safe.add_child(combo_lbl)
 	else:
 		var hint_panel := UI.panel(Color(0.04, 0.06, 0.15, 0.62), Color(0.13, 0.83, 0.93, 0.22), 18, 8)
 		hint_panel.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
@@ -272,7 +279,7 @@ func _make_bar(color: Color, bar_size: Vector2) -> ProgressBar:
 	return pb
 
 
-func _make_touch_btn(text: String, preset: int, left: float, top: float, right: float, bottom: float, accent: Color, font_size: int, touch_hint: String = "") -> Button:
+func _make_touch_btn(text: String, preset: int, left: float, top: float, right: float, bottom: float, accent: Color, font_size: int, touch_hint: String = "", radius: int = 32) -> Button:
 	var b := Button.new()
 	b.text = text
 	b.focus_mode = Control.FOCUS_NONE
@@ -286,11 +293,11 @@ func _make_touch_btn(text: String, preset: int, left: float, top: float, right: 
 	var hover_bg := Color(0.08 + accent.r * 0.08, 0.11 + accent.g * 0.08, 0.24 + accent.b * 0.08, 0.8)
 	var pressed_bg := Color(0.04 + accent.r * 0.32, 0.06 + accent.g * 0.32, 0.12 + accent.b * 0.32, 0.92)
 	# Thicker top border = colour accent without an extra draw call.
-	var sb_normal := UI._stylebox(Color(0.05, 0.08, 0.18, 0.62), Color(accent.r, accent.g, accent.b, 0.62), 26, 3, false)
+	var sb_normal := UI._stylebox(Color(0.05, 0.08, 0.18, 0.62), Color(accent.r, accent.g, accent.b, 0.62), radius, 3, false)
 	sb_normal.border_width_top = 6
-	var sb_hover := UI._stylebox(hover_bg, Color(accent.r, accent.g, accent.b, 1.0), 26, 3, false)
+	var sb_hover := UI._stylebox(hover_bg, Color(accent.r, accent.g, accent.b, 1.0), radius, 3, false)
 	sb_hover.border_width_top = 6
-	var sb_pressed := UI._stylebox(pressed_bg, Color(1, 1, 1, 0.92), 26, 3, false)
+	var sb_pressed := UI._stylebox(pressed_bg, Color(1, 1, 1, 0.92), radius, 3, false)
 	sb_pressed.border_width_top = 6
 	b.add_theme_stylebox_override("normal", sb_normal)
 	b.add_theme_stylebox_override("hover", sb_hover)
@@ -302,10 +309,10 @@ func _make_touch_btn(text: String, preset: int, left: float, top: float, right: 
 	b.offset_bottom = bottom
 	if touch_hint != "":
 		var hint_col := Color(lerpf(1.0, accent.r, 0.35), lerpf(1.0, accent.g, 0.35), lerpf(1.0, accent.b, 0.35), 0.85)
-		var th := UI.label(touch_hint, 14, hint_col, 700)
+		var th := UI.label(touch_hint, 16, hint_col, 700)
 		th.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-		th.offset_top = -34
-		th.offset_bottom = -12
+		th.offset_top = -40
+		th.offset_bottom = -14
 		th.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		th.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		b.add_child(th)

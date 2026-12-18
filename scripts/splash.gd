@@ -9,7 +9,7 @@ const VIDEO_ASPECT := 16.0 / 9.0
 ## Minimum time the loading screen stays up, counted from its first frame.
 const MIN_LOADING_TIME := 2.0
 ## Command-line flags used by the capture/benchmark tools; they skip the splash.
-const TOOLING_ARGS := ["screen", "level", "autopilot", "nocull", "bench", "trace", "shot", "frames", "skip", "fakesafe", "die", "pause", "nearfinish"]
+const TOOLING_ARGS := ["screen", "level", "autopilot", "nocull", "bench", "trace", "shot", "frames", "skip", "fakesafe", "touchui", "die", "pause", "nearfinish"]
 
 var _player: VideoStreamPlayer
 var _finished := false

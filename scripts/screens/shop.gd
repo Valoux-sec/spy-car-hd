@@ -166,7 +166,7 @@ func _build_rocket_panel() -> void:
 		)
 	_rocket_box.add_child(btn)
 	var tip := UI.panel(Color(0.1, 0.08, 0.04, 0.7), Color(1.0, 0.82, 0.25, 0.3), 14, 12)
-	var tip_lbl := UI.label("Astuce : la touche E tire une roquette vers l'ennemi le plus proche.", 17, Color(1.0, 0.9, 0.65), 500)
+	var tip_lbl := UI.label("Astuce : les roquettes visent l'ennemi le plus proche. Touche E au clavier ou le bouton ROQUETTE sur téléphone.", 17, Color(1.0, 0.9, 0.65), 500)
 	tip_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	tip.add_child(tip_lbl)
 	_rocket_box.add_child(tip)
