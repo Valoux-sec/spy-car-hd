@@ -39,15 +39,18 @@ const PAINTS := {
 # thresholds), never bought. Motos have no gun sprite, like the enemy bikes.
 const VEHICLE_ORDER := ["moto1", "moto2", "police", "mustang2", "lambo", "mustang1", "humvy"]
 const VEHICLES := {
-	"moto1": {"name": "Moto 1", "stars": 9, "body": "bike1", "gun": "", "wheel": "bike_wheel", "dmg1": "bike1_dmg1", "dmg2": ""},
-	"moto2": {"name": "Moto 2", "stars": 9, "body": "bike2", "gun": "", "wheel": "bike_wheel", "dmg1": "bike2_dmg1", "dmg2": ""},
-	"police": {"name": "Police", "stars": 14, "body": "police", "gun": "police_gun", "wheel": "police_wheel", "dmg1": "police_dmg1", "dmg2": "police_dmg2"},
-	"mustang2": {"name": "Mustang MK2", "stars": 16, "body": "mustang2", "gun": "mustang_gun", "wheel": "mustang_wheel", "dmg1": "mustang2_dmg1", "dmg2": "mustang2_dmg2"},
-	"lambo": {"name": "Lamborghini", "stars": 22, "body": "lambo", "gun": "lambo_gun", "wheel": "lambo_wheel", "dmg1": "lambo_dmg1", "dmg2": "lambo_dmg2"},
-	"mustang1": {"name": "Mustang MK1", "stars": 27, "body": "mustang1a", "gun": "mustang_gun", "wheel": "mustang_wheel", "dmg1": "mustang1a_dmg1", "dmg2": "mustang1a_dmg2"},
-	"humvy": {"name": "Humvy", "stars": 29, "body": "humvy2", "gun": "humvy_gun2", "wheel": "humvy_wheel", "dmg1": "humvy2_dmg1", "dmg2": "humvy2_dmg2"},
+	"moto1": {"name": "Moto 1", "stars": 9, "body": "bike1", "gun": "", "wheel": "bike_wheel"},
+	"moto2": {"name": "Moto 2", "stars": 9, "body": "bike2", "gun": "", "wheel": "bike_wheel"},
+	"police": {"name": "Police", "stars": 14, "body": "police", "gun": "police_gun", "wheel": "police_wheel"},
+	"mustang2": {"name": "Mustang MK2", "stars": 16, "body": "mustang2", "gun": "mustang_gun", "wheel": "mustang_wheel"},
+	"lambo": {"name": "Lamborghini", "stars": 22, "body": "lambo", "gun": "lambo_gun", "wheel": "lambo_wheel"},
+	"mustang1": {"name": "Mustang MK1", "stars": 27, "body": "mustang1a", "gun": "mustang_gun", "wheel": "mustang_wheel"},
+	"humvy": {"name": "Humvy", "stars": 29, "body": "humvy2", "gun": "humvy_gun2", "wheel": "humvy_wheel"},
 }
 const ROCKET_COSTS := [0, 1300, 3000]  # index = level - 1 (1..3 roquettes par mission)
+# Race missions (10-12) have no pickups: a coin prize is paid at the finish line by
+# placement (index = place - 1; the last value also covers lower places).
+const RACE_PRIZES := [2500, 1500, 800, 400, 200, 100]
 # User arguments (after `--`) of the automated capture/benchmark/autopilot tools; a run with
 # one of them must never write the player's save file.
 const TEST_ARGS := ["no-save", "screen", "level", "autopilot", "nocull", "bench", "trace", "shot", "frames", "skip", "fakesafe", "die", "pause", "nearfinish"]
@@ -306,15 +309,36 @@ func select_vehicle(id: String) -> bool:
 
 
 func vehicle_texture(id: String, part: String) -> Texture2D:
-	# part: "body", "gun", "wheel" (vehicle sprites) or "dmg1"/"dmg2" (damage overlays, "" = none)
+	# part: "body", "gun" or "wheel" ("" = none)
 	if not VEHICLES.has(id):
 		return null
 	var key := str(VEHICLES[id].get(part, ""))
 	if key == "":
 		return null
-	if part.begins_with("dmg"):
-		return load("res://assets/sprites/vehicles/damage/%s.png" % key)
 	return load("res://assets/sprites/vehicles/%s.png" % key)
+
+
+## Progressive damage: 5 stages from light cracks to the wreck. Stage 4 is the original
+## full-crack texture (_dmg2, or _dmg1 for bikes); the other stages come from
+## tools/make_damage_stages.py.
+func damage_stage_textures(base: String) -> Array:
+	var full := "res://assets/sprites/vehicles/damage/%s_dmg2.png" % base
+	if not ResourceLoader.exists(full):
+		full = "res://assets/sprites/vehicles/damage/%s_dmg1.png" % base
+	var stages: Array = []
+	if not ResourceLoader.exists(full):
+		return stages
+	for i in range(1, 6):
+		var path := full if i == 4 else "res://assets/sprites/vehicles/damage/stages/%s_s%d.webp" % [base, i]
+		if ResourceLoader.exists(path):
+			stages.append(load(path))
+	return stages
+
+
+func vehicle_damage_stages(vid: String) -> Array:
+	if not VEHICLES.has(vid):
+		return []
+	return damage_stage_textures(str(VEHICLES[vid].body))
 
 
 # ---------------------------------------------------------------- levels
@@ -346,6 +370,13 @@ func get_level_thresholds(n: int) -> Array:
 	var t3 := int(max_cash * 0.70) + 300
 	_threshold_cache[n] = [t2, t3]
 	return _threshold_cache[n]
+
+
+## Cash prize for finishing a race mission (10-12) at the given place (1 = winner).
+func get_race_prize(n: int, place: int) -> int:
+	if n < 10 or n > 12 or place < 1:
+		return 0
+	return int(RACE_PRIZES[mini(place - 1, RACE_PRIZES.size() - 1)])
 
 
 func is_level_unlocked(n: int) -> bool:

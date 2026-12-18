@@ -11,6 +11,8 @@ Reads the decompiled HTML5 game bundle (source dir) and writes:
 The hand-made map edits (start collisions, road extensions, filled holes) are
 re-applied by tools/map_fixes.py after the raw data is regenerated.
 Usage: python tools/prepare_assets.py <source_dir>
+After regenerating the damage overlays (_dmg1/_dmg2), re-run
+`python tools/make_damage_stages.py` to rebuild the progressive crack stages.
 """
 import json
 import os

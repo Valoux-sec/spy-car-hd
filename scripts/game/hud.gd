@@ -9,7 +9,11 @@ signal menu_pressed
 signal next_pressed
 signal garage_pressed
 
-var touch := {"gas": false, "brake": false, "turbo": false, "jump": false, "rotate": false, "rocket_pressed": false}
+const KEY_HINT := "D / → : gaz   •   A / ← : frein   •   Espace : saut / salto   •   Maj : turbo   •   E : roquette"
+const PAUSE_KEYS := "D / → gaz  •  A / ← frein  •  Espace saut / salto  •  Maj turbo  •  E roquette  •  R cabrer"
+const PAUSE_TOUCH := "TURBO = gaz + nitro  •  SAUT maintenu en l'air = salto  •  FREIN sur le toit = se retourner"
+
+var touch := {"gas": false, "brake": false, "turbo": false, "jump": false, "rocket_pressed": false}
 
 var _hp_bar: ProgressBar
 var _hp_label: Label
@@ -29,7 +33,9 @@ var _win_title: Label
 var _win_stars: HBoxContainer
 var _win_score: Label
 var _win_breakdown: Label
+var _win_hint: Label
 var _win_coins: Label
+var _win_unlock: Label
 var _win_trophies: Label
 var _win_next_btn: Button
 var _lose_coins: Label
@@ -186,32 +192,43 @@ func _ready() -> void:
 	)
 	tr.add_child(pause_btn)
 
-	# Touch controls: one thumb per side. The car only moves while GAZ or TURBO is held
-	# (no input = brakes). TURBO sits in the bottom-left corner and does GAZ + NITRO at
-	# once. Right thumb: jump (hold in air = salto), manual roll/roof recovery and rocket.
-	var turbo_btn := _make_touch_btn("TURBO", "Maj / X", Control.PRESET_BOTTOM_LEFT, 22, -170, 182, -22, Color("22d3ee"), 22, 23, "GAZ + NITRO")
-	turbo_btn.button_down.connect(func() -> void: touch["turbo"] = true)
-	turbo_btn.button_up.connect(func() -> void: touch["turbo"] = false)
-	safe.add_child(turbo_btn)
-	var gas_btn := _make_touch_btn("GAZ", "D / →", Control.PRESET_BOTTOM_LEFT, 22, -328, 182, -180, Color("4ade80"), 24, 28)
-	gas_btn.button_down.connect(func() -> void: touch["gas"] = true)
-	gas_btn.button_up.connect(func() -> void: touch["gas"] = false)
-	safe.add_child(gas_btn)
-	var brake_btn := _make_touch_btn("FREIN", "A / ←", Control.PRESET_BOTTOM_LEFT, 22, -486, 182, -338, Color("ff5a76"), 24, 26, "RECUL")
-	brake_btn.button_down.connect(func() -> void: touch["brake"] = true)
-	brake_btn.button_up.connect(func() -> void: touch["brake"] = false)
-	safe.add_child(brake_btn)
-	var jump_btn := _make_touch_btn("SAUT", "Espace = salto", Control.PRESET_BOTTOM_RIGHT, -182, -170, -22, -22, Color("ffd23f"), 0, 0, "MAINTENIR = SALTO")
-	jump_btn.button_down.connect(func() -> void: touch["jump"] = true)
-	jump_btn.button_up.connect(func() -> void: touch["jump"] = false)
-	safe.add_child(jump_btn)
-	var rotate_btn := _make_touch_btn("CABRER", "R", Control.PRESET_BOTTOM_RIGHT, -182, -328, -22, -180, Color("a78bfa"), 24, 24, "MAINTENIR = ROULER")
-	rotate_btn.button_down.connect(func() -> void: touch["rotate"] = true)
-	rotate_btn.button_up.connect(func() -> void: touch["rotate"] = false)
-	safe.add_child(rotate_btn)
-	var rocket_btn := _make_touch_btn("ROQUETTE", "E", Control.PRESET_BOTTOM_RIGHT, -182, -486, -22, -338, Color("ff2e88"), 23, 23)
-	rocket_btn.button_down.connect(func() -> void: touch["rocket_pressed"] = true)
-	safe.add_child(rocket_btn)
+	# Controls: touch buttons only on touch screens. On desktop the keyboard drives the
+	# car and a single compact hint line replaces the touch boxes so the view stays clear.
+	if _touch_only:
+		# Touch: one thumb per side. The car only moves while GAZ or TURBO is held (no input
+		# = brakes). Left thumb: TURBO (GAZ + NITRO), GAZ and FREIN. Right thumb: SAUT (hold
+		# in the air = salto) and ROQUETTE; holding FREIN on the roof rolls back onto wheels.
+		var turbo_btn := _make_touch_btn("TURBO", Control.PRESET_BOTTOM_LEFT, 22, -170, 182, -22, Color("22d3ee"), 23, "GAZ + NITRO")
+		turbo_btn.button_down.connect(func() -> void: touch["turbo"] = true)
+		turbo_btn.button_up.connect(func() -> void: touch["turbo"] = false)
+		safe.add_child(turbo_btn)
+		var gas_btn := _make_touch_btn("GAZ", Control.PRESET_BOTTOM_LEFT, 22, -328, 182, -180, Color("4ade80"), 28)
+		gas_btn.button_down.connect(func() -> void: touch["gas"] = true)
+		gas_btn.button_up.connect(func() -> void: touch["gas"] = false)
+		safe.add_child(gas_btn)
+		var brake_btn := _make_touch_btn("FREIN", Control.PRESET_BOTTOM_LEFT, 22, -486, 182, -338, Color("ff5a76"), 26, "RECUL")
+		brake_btn.button_down.connect(func() -> void: touch["brake"] = true)
+		brake_btn.button_up.connect(func() -> void: touch["brake"] = false)
+		safe.add_child(brake_btn)
+		var jump_btn := _make_touch_btn("SAUT", Control.PRESET_BOTTOM_RIGHT, -182, -170, -22, -22, Color("ffd23f"), 29, "MAINTENIR = SALTO")
+		jump_btn.button_down.connect(func() -> void: touch["jump"] = true)
+		jump_btn.button_up.connect(func() -> void: touch["jump"] = false)
+		safe.add_child(jump_btn)
+		var rocket_btn := _make_touch_btn("ROQUETTE", Control.PRESET_BOTTOM_RIGHT, -182, -328, -22, -180, Color("ff2e88"), 23)
+		rocket_btn.button_down.connect(func() -> void: touch["rocket_pressed"] = true)
+		safe.add_child(rocket_btn)
+	else:
+		var hint_panel := UI.panel(Color(0.04, 0.06, 0.15, 0.62), Color(0.13, 0.83, 0.93, 0.22), 18, 8)
+		hint_panel.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+		hint_panel.offset_left = -430
+		hint_panel.offset_right = 430
+		hint_panel.offset_top = -58
+		hint_panel.offset_bottom = -14
+		hint_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var hint_lbl := UI.label(KEY_HINT, 18, Color(0.86, 0.91, 1.0, 0.88), 600)
+		hint_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		hint_panel.add_child(hint_lbl)
+		safe.add_child(hint_panel)
 
 	# Damage flash
 	_flash = ColorRect.new()
@@ -255,15 +272,14 @@ func _make_bar(color: Color, bar_size: Vector2) -> ProgressBar:
 	return pb
 
 
-func _make_touch_btn(text: String, hint: String, preset: int, left: float, top: float, right: float, bottom: float, accent: Color, font_size: int = 0, mobile_font_size: int = 0, touch_hint: String = "") -> Button:
+func _make_touch_btn(text: String, preset: int, left: float, top: float, right: float, bottom: float, accent: Color, font_size: int, touch_hint: String = "") -> Button:
 	var b := Button.new()
 	b.text = text
 	b.focus_mode = Control.FOCUS_NONE
 	b.keep_pressed_outside = true
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	b.add_theme_font_override("font", UI.font(800, true))
-	var fs := (mobile_font_size if mobile_font_size > 0 else 29) if _touch_only else (font_size if font_size > 0 else 24)
-	b.add_theme_font_size_override("font_size", fs)
+	b.add_theme_font_size_override("font_size", font_size)
 	b.add_theme_color_override("font_color", Color(1, 1, 1, 0.96))
 	b.add_theme_color_override("font_hover_color", Color.WHITE)
 	b.add_theme_color_override("font_pressed_color", Color.WHITE)
@@ -284,24 +300,15 @@ func _make_touch_btn(text: String, hint: String, preset: int, left: float, top: 
 	b.offset_top = top
 	b.offset_right = right
 	b.offset_bottom = bottom
-	var hint_col := Color(lerpf(1.0, accent.r, 0.35), lerpf(1.0, accent.g, 0.35), lerpf(1.0, accent.b, 0.35), 0.85)
-	if _touch_only:
-		if touch_hint != "":
-			var th := UI.label(touch_hint, 14, hint_col, 700)
-			th.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-			th.offset_top = -34
-			th.offset_bottom = -12
-			th.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			th.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			b.add_child(th)
-	else:
-		var h := UI.label(hint, 15, hint_col, 600)
-		h.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-		h.offset_top = -30
-		h.offset_bottom = -10
-		h.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		h.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		b.add_child(h)
+	if touch_hint != "":
+		var hint_col := Color(lerpf(1.0, accent.r, 0.35), lerpf(1.0, accent.g, 0.35), lerpf(1.0, accent.b, 0.35), 0.85)
+		var th := UI.label(touch_hint, 14, hint_col, 700)
+		th.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+		th.offset_top = -34
+		th.offset_bottom = -12
+		th.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		th.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(th)
 	return b
 
 
@@ -316,7 +323,7 @@ func _build_pause_overlay(root: Control) -> void:
 	center.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_pause_overlay.add_child(center)
 	var panel := UI.panel(Color(0.05, 0.08, 0.18, 0.97), Color(0.13, 0.83, 0.93, 0.5), 24, 28)
-	panel.custom_minimum_size = Vector2(540, 0)
+	panel.custom_minimum_size = Vector2(640, 0)
 	center.add_child(panel)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 14)
@@ -325,6 +332,10 @@ func _build_pause_overlay(root: Control) -> void:
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(title)
 	v.add_child(UI.hsep())
+	var controls_lbl := UI.label(PAUSE_TOUCH if _touch_only else PAUSE_KEYS, 17, UI.COL_MUTED, 600)
+	controls_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	controls_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	v.add_child(controls_lbl)
 	var resume := UI.button("REPRENDRE", true, Vector2(0, 72), 33)
 	resume.pressed.connect(func() -> void: resume_pressed.emit())
 	v.add_child(resume)
@@ -368,9 +379,16 @@ func _build_win_overlay(root: Control) -> void:
 	_win_breakdown = UI.label("", 20, UI.COL_MUTED, 500)
 	_win_breakdown.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(_win_breakdown)
+	_win_hint = UI.label("", 21, Color(1.0, 0.86, 0.45), 700)
+	_win_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(_win_hint)
 	_win_coins = UI.label("+ 0 pièces", 33, UI.COL_GOLD, 800, true)
 	_win_coins.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(_win_coins)
+	_win_unlock = UI.label("", 24, UI.COL_GREEN, 800)
+	_win_unlock.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_win_unlock.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	v.add_child(_win_unlock)
 	_win_trophies = UI.label("", 20, UI.COL_CYAN, 700)
 	_win_trophies.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_win_trophies.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -533,6 +551,17 @@ func show_win(data: Dictionary) -> void:
 	_win_breakdown.text = str(data.get("breakdown", ""))
 	var coins := int(data.get("coins", 0))
 	_win_coins.text = "+ %s %s" % [UI.format_number(coins), _coins_text(coins)]
+	var hint := str(data.get("star_hint", ""))
+	_win_hint.text = hint
+	_win_hint.visible = hint != ""
+	var new_vehicles: Array = data.get("new_vehicles", [])
+	if new_vehicles.size() == 1:
+		_win_unlock.text = "Véhicule débloqué : %s !" % str(new_vehicles[0])
+	elif new_vehicles.size() > 1:
+		_win_unlock.text = "Véhicules débloqués : %s !" % ", ".join(PackedStringArray(new_vehicles))
+	else:
+		_win_unlock.text = ""
+	_win_unlock.visible = _win_unlock.text != ""
 	var trophies: Array = data.get("trophies", [])
 	if trophies.size() == 1:
 		_win_trophies.text = "Succès débloqué : " + ", ".join(trophies)

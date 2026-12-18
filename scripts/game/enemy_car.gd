@@ -28,7 +28,7 @@ var _jump_cd := 0.0
 var _throttle := 0.0
 
 
-func setup(type_name: String, def: Dictionary, body_tex: Texture2D, gun_tex: Texture2D, wheel_tex: Texture2D, scale_factor: float = 1.0, light_dmg_tex: Texture2D = null, heavy_dmg_tex: Texture2D = null) -> void:
+func setup(type_name: String, def: Dictionary, body_tex: Texture2D, gun_tex: Texture2D, wheel_tex: Texture2D, scale_factor: float = 1.0, damage_texs: Array = []) -> void:
 	enemy_type = type_name
 	collision_layer = 4
 	collision_mask = 1
@@ -43,7 +43,7 @@ func setup(type_name: String, def: Dictionary, body_tex: Texture2D, gun_tex: Tex
 	cs.position = Vector2(0, -2)
 	add_child(cs)
 	setup_visuals(body_tex, gun_tex, wheel_tex, scale_factor)
-	setup_damage_visuals(light_dmg_tex, heavy_dmg_tex)
+	setup_damage_stages(damage_texs)
 	hp = float(def.get("hp", 50.0))
 	max_hp = hp
 	reward = int(def.get("reward", 25))

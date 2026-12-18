@@ -188,8 +188,10 @@ var wheel_sprites: Array[Sprite2D] = []
 var gun_base_pos := Vector2(-8, -30)
 var body_scale := 1.0
 var gun_kick := 0.0
-var damage_light: Sprite2D
-var damage_heavy: Sprite2D
+# Progressive damage stages, least to most damaged: stage i shows below DAMAGE_THRESHOLDS[i].
+const DAMAGE_THRESHOLDS := [0.90, 0.76, 0.62, 0.48, 0.34]
+var _damage_sprites: Array[Sprite2D] = []
+var _damage_stage := -1
 
 
 func _wheel_layout(body_tex: Texture2D) -> Array:
@@ -280,13 +282,14 @@ func setup_visuals(body_tex: Texture2D, gun_tex: Texture2D, wheel_tex: Texture2D
 	visual_root.add_child(gun_sprite)
 
 
-func setup_damage_visuals(light_tex: Texture2D, heavy_tex: Texture2D = null) -> void:
+func setup_damage_stages(texs: Array) -> void:
 	if body_sprite == null:
 		return
-	if light_tex != null:
-		damage_light = _make_damage_sprite(light_tex)
-	if heavy_tex != null:
-		damage_heavy = _make_damage_sprite(heavy_tex)
+	for t in texs:
+		if t == null:
+			continue
+		var s := _make_damage_sprite(t as Texture2D)
+		_damage_sprites.append(s)
 
 
 func _make_damage_sprite(tex: Texture2D) -> Sprite2D:
@@ -299,12 +302,21 @@ func _make_damage_sprite(tex: Texture2D) -> Sprite2D:
 
 
 func set_damage_fraction(frac: float) -> void:
-	# Same thresholds as the original: the _003 cracks overlay (shown below 70% health) and
-	# the _002 darkened wreck overlay (shown below 30% health, drawn above the cracks).
-	if damage_light != null:
-		damage_light.visible = frac < 0.3
-	if damage_heavy != null:
-		damage_heavy.visible = frac < 0.7
+	# Progressive stages: a few cracks early (subtle), then more cracks, the full cracks,
+	# and finally the wreck. Only the current stage is drawn over the clean body.
+	var count := _damage_sprites.size()
+	if count == 0:
+		return
+	var stage := -1
+	for i in range(count):
+		var limit: float = float(DAMAGE_THRESHOLDS[mini(i, DAMAGE_THRESHOLDS.size() - 1)])
+		if frac < limit:
+			stage = i
+	if stage == _damage_stage:
+		return
+	_damage_stage = stage
+	for i in range(count):
+		_damage_sprites[i].visible = i == stage
 
 
 func place_on_ground(pos: Vector2, ray_up: float = 10.0, ray_down: float = 460.0) -> void:

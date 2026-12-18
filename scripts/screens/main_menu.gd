@@ -31,7 +31,7 @@ func _ready() -> void:
 	var sh := HBoxContainer.new()
 	sh.add_theme_constant_override("separation", 10)
 	sh.add_child(UI.icon("res://assets/ui/star.png", Vector2(40, 40)))
-	sh.add_child(UI.label("%d / 36" % GameData.total_stars(), 32, UI.COL_TEXT, 800))
+	sh.add_child(UI.label("%d / 36 étoiles" % GameData.total_stars(), 30, UI.COL_TEXT, 800))
 	star_badge.add_child(sh)
 	top.add_child(star_badge)
 

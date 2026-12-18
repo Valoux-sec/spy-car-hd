@@ -103,20 +103,12 @@ func _ready() -> void:
 			hull_half_w = maxf(hull_half_w, absf((p as Vector2).x))
 		rect.size.x = maxf(hull_half_w * 2.0, 90.0)
 		setup_visuals(GameData.vehicle_texture(vid, "body"), GameData.vehicle_texture(vid, "gun"), GameData.vehicle_texture(vid, "wheel"))
-		var dmg1 := GameData.vehicle_texture(vid, "dmg1")
-		var dmg2 := GameData.vehicle_texture(vid, "dmg2")
-		if dmg2 == null:
-			setup_damage_visuals(null, dmg1)
-		else:
-			setup_damage_visuals(dmg1, dmg2)
+		setup_damage_stages(GameData.vehicle_damage_stages(vid))
 	else:
 		if str(GameData.data.paint) == "super":
 			pitch_hull = PITCH_HULL_SUPER
 		setup_visuals(GameData.get_body_texture(), GameData.get_gun_texture(), UI.tex("res://assets/sprites/vehicles/spycar_wheel.png"))
-		var paint_name := "spycar_" + str(GameData.data.paint)
-		setup_damage_visuals(
-			UI.tex("res://assets/sprites/vehicles/damage/%s_dmg1.png" % paint_name),
-			UI.tex("res://assets/sprites/vehicles/damage/%s_dmg2.png" % paint_name))
+		setup_damage_stages(GameData.damage_stage_textures("spycar_" + str(GameData.data.paint)))
 	max_hp = GameData.get_max_health()
 	hp = max_hp
 	max_nitro = GameData.get_nitro_max()
@@ -197,7 +189,7 @@ func _read_inputs(delta: float) -> void:
 	# and without brake the car stays put and brakes (wheels locked, as in the original).
 	if nitro_key and not brake:
 		gas = true
-	# Holding jump in the air launches the backflip (Space/W/↑, R or touch SAUT/CABRER).
+	# Holding jump in the air launches the backflip (Space/W/↑, R or touch SAUT).
 	if jump_key and not grounded:
 		rotate_key = true
 	if autopilot:

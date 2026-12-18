@@ -85,9 +85,32 @@ func _ready() -> void:
 		_start_btn = UI.button("DÉMARRER !", true, Vector2(340, 70), 32)
 		_start_btn.pressed.connect(_start)
 		bottom.add_child(_start_btn)
+		# Race prize scale, shown before the start so the race income is known.
+		var prize_lbl := UI.label(_prize_text(), 20, UI.COL_GOLD, 700)
+		prize_lbl.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+		prize_lbl.offset_left = 30
+		prize_lbl.offset_right = -30
+		prize_lbl.offset_top = -128
+		prize_lbl.offset_bottom = -102
+		prize_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		prize_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(prize_lbl)
 
 	_refresh()
 	UI.apply_safe_area(self)
+
+
+func _prize_text() -> String:
+	var places := ["1er", "2e", "3e"]
+	var parts: Array[String] = []
+	for i in range(mini(places.size(), GameData.RACE_PRIZES.size())):
+		parts.append("%s %s pièces" % [places[i], UI.format_number(int(GameData.RACE_PRIZES[i]))])
+	var rest: Array[String] = []
+	for i in range(3, GameData.RACE_PRIZES.size()):
+		rest.append(UI.format_number(int(GameData.RACE_PRIZES[i])))
+	if rest.size() > 0:
+		parts.append("puis %s pièces" % ", ".join(PackedStringArray(rest)))
+	return "Prime à l'arrivée : " + "  •  ".join(PackedStringArray(parts))
 
 
 func _star_badge() -> PanelContainer:
@@ -98,7 +121,7 @@ func _star_badge() -> PanelContainer:
 	h.add_theme_constant_override("separation", 10)
 	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	h.add_child(UI.icon("res://assets/ui/star.png", Vector2(40, 40)))
-	h.add_child(UI.label("%d / 36" % GameData.total_stars(), 32, UI.COL_TEXT, 800))
+	h.add_child(UI.label("%d / 36 étoiles" % GameData.total_stars(), 30, UI.COL_TEXT, 800))
 	badge.add_child(h)
 	return badge
 
@@ -144,7 +167,7 @@ func _make_card(id: String) -> PanelContainer:
 	box.add_child(row)
 	var star := UI.icon("res://assets/ui/star.png", Vector2(24, 24))
 	row.add_child(star)
-	var cost_lbl := UI.label(str(int(v.stars)), 23, UI.COL_GOLD, 800)
+	var cost_lbl := UI.label("%d étoiles" % int(v.stars), 23, UI.COL_GOLD, 800)
 	row.add_child(cost_lbl)
 
 	var state_lbl := UI.label("", 19, UI.COL_MUTED, 600)
@@ -183,7 +206,7 @@ func _refresh() -> void:
 		cost_lbl.add_theme_color_override("font_color", UI.COL_GOLD if unlocked else UI.COL_MUTED)
 		if not unlocked:
 			var missing := maxi(1, int(v.stars) - total)
-			state_lbl.text = "Encore %d étoile%s" % [missing, "s" if missing > 1 else ""]
+			state_lbl.text = "Encore %d étoile%s (%d/%d)" % [missing, "s" if missing > 1 else "", mini(total, int(v.stars)), int(v.stars)]
 			state_lbl.add_theme_color_override("font_color", Color(0.62, 0.68, 0.8, 0.9))
 		elif id == _selected:
 			state_lbl.text = "SÉLECTIONNÉ"
@@ -197,10 +220,10 @@ func _refresh() -> void:
 		_info_lbl.text = "Véhicule : %s   •   mêmes améliorations et mêmes stats que le Spy Car" % str(GameData.VEHICLES[_selected].name)
 		_info_lbl.add_theme_color_override("font_color", UI.COL_TEXT)
 	elif level_id > 0:
-		_info_lbl.text = "Choisis un véhicule débloqué pour lancer la course."
+		_info_lbl.text = "Choisis un véhicule. Gagne des étoiles avec le score des missions."
 		_info_lbl.add_theme_color_override("font_color", UI.COL_MUTED)
 	else:
-		_info_lbl.text = "Les véhicules débloqués servent aux missions de course 10 à 12."
+		_info_lbl.text = "Gagne des étoiles avec le score des missions pour débloquer les véhicules."
 		_info_lbl.add_theme_color_override("font_color", UI.COL_MUTED)
 
 
@@ -235,7 +258,7 @@ func _pick(id: String) -> void:
 	if not GameData.is_vehicle_unlocked(id):
 		Audio.play_sfx("failed")
 		var missing := maxi(1, int(GameData.VEHICLES[id].stars) - GameData.total_stars())
-		_info_lbl.text = "Encore %d étoile%s pour débloquer %s." % [missing, "s" if missing > 1 else "", str(GameData.VEHICLES[id].name)]
+		_info_lbl.text = "Encore %d étoile%s pour %s (%d/%d étoiles)." % [missing, "s" if missing > 1 else "", str(GameData.VEHICLES[id].name), GameData.total_stars(), int(GameData.VEHICLES[id].stars)]
 		_info_lbl.add_theme_color_override("font_color", Color(1.0, 0.55, 0.65))
 		var card: PanelContainer = _cards[id]
 		card.pivot_offset = card.size * 0.5

@@ -10,7 +10,7 @@ Spy Car HD est un jeu d'action et de conduite arcade. Traverse des décors HD co
 Termine chaque mission avec le meilleur score pour décrocher les 3 étoiles.
 
 ★ CONDUITE ARCADE
-Accélère, freine, cabre-toi et saute par-dessus les pièges. Ramasse les pièces, les billets et les bonus pour faire grimper ton score.
+Accélère, freine, saute par-dessus les pièges et enchaîne les saltos. Ramasse les pièces, les billets et les bonus pour faire grimper ton score.
 
 ★ COMBAT ET NITRO
 Utilise ta mitrailleuse et tes roquettes pour venir à bout des motos, voitures de sport, voitures de police, blindés et hélicoptères. Active le nitro pour prendre l'avantage.

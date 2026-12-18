@@ -140,6 +140,7 @@ var player: PlayerCar = null
 var camera: Camera2D = null
 var hud: GameHUD = null
 var effects: EffectsLayer = null
+var scenery: SceneryFX = null
 var bg_layer: CanvasLayer = null
 var bg_rect: TextureRect = null
 var world: Node2D = null
@@ -209,6 +210,9 @@ func _ready() -> void:
 	effects = EffectsLayer.new()
 	effects.game = self
 	add_child(effects)
+	scenery = SceneryFX.new()
+	scenery.location_id = location_id
+	add_child(scenery)
 	hud = GameHUD.new()
 	add_child(hud)
 	hud.setup(level_id, GameData.get_location_name(level_id), player.max_hp, player.max_nitro, player.rockets, is_race)
@@ -769,13 +773,6 @@ func _add_fire(type_name: String, pos: Vector2, w: float, h: float) -> void:
 	_fire_nodes.append({"type": type_name, "kind": kind, "pos": pos, "w": w, "h": h, "node": null, "green": type_name == "ac_BurningGreen"})
 
 
-func _damage_tex(sprite_name: String, stage: int) -> Texture2D:
-	var path := "res://assets/sprites/vehicles/damage/%s_dmg%d.png" % [sprite_name, stage]
-	if not ResourceLoader.exists(path):
-		return null
-	return UI.tex(path)
-
-
 func _spawn_enemy(type_name: String, pos: Vector2, _obj_w: float) -> EnemyCar:
 	var def: Dictionary = ENEMY_DEFS[type_name]
 	var sprite_name := str(def.sprite)
@@ -786,17 +783,12 @@ func _spawn_enemy(type_name: String, pos: Vector2, _obj_w: float) -> EnemyCar:
 	# enemies have the same size as the player car. The level 'width' field is not a visual
 	# size: using it made enemies 15-50% bigger than the player.
 	var scale_factor := 1.0
-	var light_tex := _damage_tex(sprite_name, 1)
-	var heavy_tex := _damage_tex(sprite_name, 2)
-	if heavy_tex == null:
-		# Bikes only have the original damage2 texture (_002 cracks), shown below 70% health.
-		heavy_tex = light_tex
-		light_tex = null
+	var damage_texs := GameData.damage_stage_textures(sprite_name)
 	var e := EnemyCar.new()
 	e.game_ref = self
 	e.player_ref = player
 	world.add_child(e)
-	e.setup(type_name, def, body_tex, gun_tex, wheel_tex, scale_factor, light_tex, heavy_tex)
+	e.setup(type_name, def, body_tex, gun_tex, wheel_tex, scale_factor, damage_texs)
 	e.place_on_ground(pos)
 	e.destroyed.connect(_on_enemy_destroyed)
 	e.shot_fired.connect(_on_enemy_shot)
@@ -1788,9 +1780,16 @@ func _win() -> void:
 	if is_race:
 		var pos := racers_finished + 1
 		stars = 3 if pos == 1 else (2 if pos == 2 else 1)
+		# Race missions have no pickups: the finish prize by placement is the race income.
+		var prize := GameData.get_race_prize(level_id, pos)
+		cash_this_run += prize
 		score = cash_this_run + 100 * player.rockets + int(player.hp) + int(player.nitro) + 25 * kills
 		title = "COURSE TERMINÉE — %d%s" % [pos, "er" if pos == 1 else "e"]
-		breakdown = "Place : %d%s   •   Ennemis : %d   •   PV : %d   •   Nitro : %d" % [pos, "er" if pos == 1 else "e", kills, int(player.hp), int(player.nitro)]
+		breakdown = "Prime : %s pièces   •   Ennemis : %d   •   PV : %d   •   Nitro : %d" % [UI.format_number(prize), kills, int(player.hp), int(player.nitro)]
+		if hud != null:
+			hud.set_cash(cash_this_run)
+		if effects != null and prize > 0:
+			effects.float_text(player.global_position + Vector2(0, -130), "PRIME +%s PIÈCES" % UI.format_number(prize), UI.COL_GOLD)
 	else:
 		var hp_bonus := int(player.hp)
 		var nitro_bonus := int(player.nitro)
@@ -1803,7 +1802,23 @@ func _win() -> void:
 		if score >= int(thresholds[1]):
 			stars += 1
 		breakdown = "Argent : %s   •   PV : %d   •   Nitro : %d   •   Roquettes : %d   •   Ennemis : %d" % [UI.format_number(cash_this_run), hp_bonus, nitro_bonus, rocket_bonus, kill_bonus]
+	var star_hint := ""
+	if is_race:
+		if stars < 3:
+			star_hint = "Étoiles selon la place : 1er = 3  •  2e = 2  •  3e = 1"
+	elif stars == 1:
+		star_hint = "2 étoiles dès %s pts  •  3 étoiles dès %s pts" % [UI.format_number(int(thresholds[0])), UI.format_number(int(thresholds[1]))]
+	elif stars == 2:
+		star_hint = "3 étoiles dès %s pts" % UI.format_number(int(thresholds[1]))
+	var vehicles_before: Array = []
+	for vid in GameData.VEHICLE_ORDER:
+		if GameData.is_vehicle_unlocked(vid):
+			vehicles_before.append(vid)
 	var trophies: Array = GameData.complete_level(level_id, stars, score, cash_this_run, kills, player.rockets_fired, player.nitro_used_total)
+	var new_vehicles: Array = []
+	for vid in GameData.VEHICLE_ORDER:
+		if GameData.is_vehicle_unlocked(vid) and not vehicles_before.has(vid):
+			new_vehicles.append(str(GameData.VEHICLES[vid].name))
 	if trophies.size() > 0:
 		Audio.play_sfx("trophy", -4.0)
 	# The car coasts to a stop behind the line before the result panel appears: at least
@@ -1821,7 +1836,7 @@ func _win() -> void:
 	if not is_inside_tree() or state != "won":
 		return
 	if hud != null:
-		hud.show_win({"title": title, "stars": stars, "score": score, "breakdown": breakdown, "coins": cash_this_run, "trophies": trophies, "level": level_id})
+		hud.show_win({"title": title, "stars": stars, "score": score, "breakdown": breakdown, "star_hint": star_hint, "coins": cash_this_run, "trophies": trophies, "new_vehicles": new_vehicles, "level": level_id})
 
 
 # ------------------------------------------------------------------ flow
