@@ -12,6 +12,7 @@ const COL_MUTED := Color("93a4c8")
 
 static var _fonts: Dictionary = {}
 static var _tex_cache: Dictionary = {}
+static var _circle_tex_cache: Dictionary = {}
 static var _soft_tex: Texture2D = null
 static var safe_insets := Vector4.ZERO
 static var _safe_roots: Array[Control] = []
@@ -20,6 +21,7 @@ static var _safe_roots: Array[Control] = []
 static func clear_cache() -> void:
 	_fonts.clear()
 	_tex_cache.clear()
+	_circle_tex_cache.clear()
 	_soft_tex = null
 	_safe_roots.clear()
 
@@ -97,6 +99,54 @@ static func soft_circle_texture() -> Texture2D:
 			img.set_pixel(x, y, Color(1, 1, 1, a))
 	_soft_tex = ImageTexture.create_from_image(img)
 	return _soft_tex
+
+
+## Crisp antialiased disc used for slider grabbers and other round UI accents.
+static func circle_texture(fill: Color, border: Color, size: int = 28) -> Texture2D:
+	var key := "%s_%s_%d" % [fill.to_html(), border.to_html(), size]
+	if _circle_tex_cache.has(key):
+		return _circle_tex_cache[key]
+	var img := Image.create(size, size, false, Image.FORMAT_RGBA8)
+	var c := Vector2((size - 1) * 0.5, (size - 1) * 0.5)
+	var r := size * 0.5 - 1.0
+	for y in range(size):
+		for x in range(size):
+			var d := Vector2(x, y).distance_to(c)
+			var a := clampf(r - d + 0.5, 0.0, 1.0)
+			if a <= 0.0:
+				continue
+			var col := fill
+			if border.a > 0.0 and d > r - 3.0:
+				col = fill.lerp(border, clampf(d - (r - 3.0) + 0.5, 0.0, 1.0))
+			col.a = clampf(col.a * a, 0.0, 1.0)
+			img.set_pixel(x, y, col)
+	var tex := ImageTexture.create_from_image(img)
+	_circle_tex_cache[key] = tex
+	return tex
+
+
+## Neon track + cyan fill + round grabber, matching the rest of the UI.
+static func style_slider(s: HSlider) -> void:
+	var track := StyleBoxFlat.new()
+	track.bg_color = Color(0.03, 0.05, 0.12, 0.95)
+	track.border_color = Color(1, 1, 1, 0.16)
+	track.set_border_width_all(1)
+	track.set_corner_radius_all(5)
+	track.content_margin_top = 5
+	track.content_margin_bottom = 5
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = COL_CYAN
+	fill.set_corner_radius_all(5)
+	fill.content_margin_top = 5
+	fill.content_margin_bottom = 5
+	var fill_hi := fill.duplicate() as StyleBoxFlat
+	fill_hi.bg_color = Color("67e8f9")
+	s.add_theme_stylebox_override("slider", track)
+	s.add_theme_stylebox_override("grabber_area", fill)
+	s.add_theme_stylebox_override("grabber_area_highlight", fill_hi)
+	s.add_theme_icon_override("grabber", circle_texture(Color("22d3ee"), Color("eef2ff"), 26))
+	s.add_theme_icon_override("grabber_highlight", circle_texture(Color("67e8f9"), Color.WHITE, 28))
+	s.add_theme_icon_override("grabber_disabled", circle_texture(Color(0.4, 0.45, 0.55), Color(0.7, 0.75, 0.85), 26))
 
 
 static func font(weight: int = 700, italic: bool = false) -> Font:

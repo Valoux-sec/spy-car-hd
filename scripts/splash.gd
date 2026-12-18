@@ -1,23 +1,27 @@
 extends Control
-## Startup video splash. Plays the loading video full screen, then opens the main scene.
+## Startup loading splash. Plays the loading video full screen for at least 2 seconds from
+## its first frame, then opens the main scene automatically (no user action needed).
 ## The Godot boot splash stays disabled in project.godot; this scene replaces it.
 
 const MAIN_SCENE := "res://scenes/Main.tscn"
 const VIDEO_PATH := "res://assets/video/loading.ogv"
 const VIDEO_ASPECT := 16.0 / 9.0
+## Minimum time the loading screen stays up, counted from its first frame.
+const MIN_LOADING_TIME := 2.0
 ## Command-line flags used by the capture/benchmark tools; they skip the splash.
 const TOOLING_ARGS := ["screen", "level", "autopilot", "nocull", "bench", "trace", "shot", "frames", "skip", "fakesafe", "die", "pause", "nearfinish"]
 
 var _player: VideoStreamPlayer
-var _done := false
+var _finished := false
+var _elapsed := 0.0
 
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	clip_contents = true
-	# Automated captures, benchmarks and headless runs go straight to the main scene.
-	if DisplayServer.get_name() == "headless" or _has_tooling_args():
+	# Automated captures, benchmarks and gameplay tools go straight to the main scene.
+	if _has_tooling_args():
 		call_deferred("_go_main")
 		return
 	var bg := ColorRect.new()
@@ -35,16 +39,8 @@ func _ready() -> void:
 	add_child(_player)
 	_layout_video()
 	get_viewport().size_changed.connect(_layout_video)
-	if _player.stream == null:
-		call_deferred("_go_main")
-		return
-	_player.finished.connect(_go_main)
-	_player.play()
-	# Safety net: never stay stuck on the splash if the finished signal is missed.
-	var length := _player.get_stream_length()
-	if length > 0.0:
-		var timer := get_tree().create_timer(length + 2.0)
-		timer.timeout.connect(_go_main)
+	if _player.stream != null:
+		_player.play()
 
 
 func _has_tooling_args() -> bool:
@@ -69,27 +65,19 @@ func _layout_video() -> void:
 	_player.position = (vs - video_size) * 0.5
 
 
-func _input(event: InputEvent) -> void:
-	if _done:
+func _process(delta: float) -> void:
+	if _finished:
 		return
-	var skip := false
-	if event is InputEventScreenTouch and event.pressed:
-		skip = true
-	elif event is InputEventMouseButton and event.pressed:
-		skip = true
-	elif event is InputEventKey and event.pressed and not event.echo:
-		skip = true
-	elif event is InputEventJoypadButton and event.pressed:
-		skip = true
-	if skip:
-		get_viewport().set_input_as_handled()
+	_elapsed += delta
+	# Minimum display time over: open the next screen by ourselves, with or without input.
+	if _elapsed >= MIN_LOADING_TIME:
 		_go_main()
 
 
 func _go_main() -> void:
-	if _done:
+	if _finished:
 		return
-	_done = true
+	_finished = true
 	if _player != null:
 		_player.stop()
 	get_tree().change_scene_to_file(MAIN_SCENE)

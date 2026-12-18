@@ -26,6 +26,15 @@ func _ready() -> void:
 	var title := UI.outlined_label("MISSIONS", 56, Color.WHITE, Color(0.02, 0.02, 0.08, 0.95), 10)
 	title.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	top.add_child(title)
+	# Racer roster and unlock progress, visible before the race missions (10-12).
+	var unlocked := 0
+	for vid in GameData.VEHICLE_ORDER:
+		if GameData.is_vehicle_unlocked(vid):
+			unlocked += 1
+	var vehicles_btn := UI.button("VÉHICULES %d/%d" % [unlocked, GameData.VEHICLE_ORDER.size()], false, Vector2(236, 56), 25)
+	vehicles_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	vehicles_btn.pressed.connect(_open_vehicles)
+	top.add_child(vehicles_btn)
 	var sp := Control.new()
 	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(sp)
@@ -175,7 +184,17 @@ func _activate(n: int, unlocked: bool, card: Control) -> void:
 	Audio.play_sfx("button")
 	var main := get_tree().current_scene
 	if main and main.has_method("show_screen"):
-		main.show_screen("game", {"level": n})
+		# Race missions (10-12) start with the car selection screen.
+		if n >= 10:
+			main.show_screen("choose_car", {"level": n})
+		else:
+			main.show_screen("game", {"level": n})
+
+
+func _open_vehicles() -> void:
+	var main := get_tree().current_scene
+	if main and main.has_method("show_screen"):
+		main.show_screen("choose_car", {"level": 0})
 
 
 func _back() -> void:

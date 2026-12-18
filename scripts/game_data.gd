@@ -18,22 +18,39 @@ const PICKUP_VALUES := {
 }
 const UPGRADE_ORDER := ["engine", "grip", "armor", "gun", "nitro", "cash"]
 const UPGRADES := {
-	"engine": {"name": "Moteur", "desc": "+12% de puissance et de vitesse", "max": 5, "costs": [150, 300, 550, 900, 1400], "icon": "res://assets/ui/ico_energy.png"},
-	"grip": {"name": "Pneus", "desc": "+10% d'adhérence", "max": 5, "costs": [120, 240, 450, 750, 1100], "icon": "res://assets/ui/ico_life.png"},
-	"armor": {"name": "Blindage", "desc": "+20 points de vie max", "max": 5, "costs": [150, 300, 550, 900, 1400], "icon": "res://assets/ui/ico_life.png"},
-	"gun": {"name": "Mitrailleuse", "desc": "+ dégâts et cadence de tir", "max": 4, "costs": [250, 600, 1100, 1800], "icon": "res://assets/ui/gun1.png"},
-	"nitro": {"name": "Nitro", "desc": "+25 de réserve, +10% de poussée", "max": 4, "costs": [150, 300, 550, 900], "icon": "res://assets/ui/ico_energy.png"},
-	"cash": {"name": "Bonus cash", "desc": "+5% sur l'argent ramassé", "max": 5, "costs": [200, 400, 700, 1100, 1600], "icon": "res://assets/ui/coin.png"},
+	"engine": {"name": "Moteur", "desc": "+12% de puissance et de vitesse", "max": 5, "costs": [500, 1000, 1800, 3000, 4700], "icon": "res://assets/ui/up_engine.png"},
+	"grip": {"name": "Pneus", "desc": "+10% d'adhérence", "max": 5, "costs": [400, 800, 1500, 2500, 3700], "icon": "res://assets/ui/up_grip.png"},
+	"armor": {"name": "Blindage", "desc": "+20 points de vie max", "max": 5, "costs": [500, 1000, 1800, 3000, 4700], "icon": "res://assets/ui/up_armor.png"},
+	"gun": {"name": "Mitrailleuse", "desc": "+ dégâts et cadence de tir", "max": 4, "costs": [800, 2000, 3700, 6000], "icon": "res://assets/ui/up_gun.png"},
+	"nitro": {"name": "Nitro", "desc": "+25 de réserve, +10% de poussée", "max": 4, "costs": [500, 1000, 1800, 3000], "icon": "res://assets/ui/up_nitro.png"},
+	"cash": {"name": "Bonus cash", "desc": "+5% sur l'argent ramassé", "max": 5, "costs": [600, 1100, 1900, 3000, 4400], "icon": "res://assets/ui/up_cash.png"},
 }
 const PAINT_ORDER := ["red", "blue", "black", "pink", "super"]
 const PAINTS := {
 	"red": {"name": "Rouge agent", "cost": 0, "tex": "res://assets/sprites/vehicles/spycar_red.png"},
-	"blue": {"name": "Bleu océan", "cost": 300, "tex": "res://assets/sprites/vehicles/spycar_blue.png"},
-	"black": {"name": "Noir furtif", "cost": 500, "tex": "res://assets/sprites/vehicles/spycar_black.png"},
-	"pink": {"name": "Rose néon", "cost": 700, "tex": "res://assets/sprites/vehicles/spycar_pink.png"},
-	"super": {"name": "Supercar dorée", "cost": 1500, "tex": "res://assets/sprites/vehicles/spycar_super.png"},
+	"blue": {"name": "Bleu océan", "cost": 1000, "tex": "res://assets/sprites/vehicles/spycar_blue.png"},
+	"black": {"name": "Noir furtif", "cost": 1700, "tex": "res://assets/sprites/vehicles/spycar_black.png"},
+	"pink": {"name": "Rose néon", "cost": 2300, "tex": "res://assets/sprites/vehicles/spycar_pink.png"},
+	"super": {"name": "Supercar dorée", "cost": 5000, "tex": "res://assets/sprites/vehicles/spycar_super.png"},
 }
-const ROCKET_COSTS := [0, 400, 900]  # index = level - 1 (1..3 roquettes par mission)
+# Racer cars of the original "HOT RACING - CHOOSE YOUR CAR" screen, used in the race missions
+# (10-12, the only levels where the original uses them): same physics and upgrades as the Spy
+# Car, only the body, wheels and gun change. Unlocked with the total stars (original
+# thresholds), never bought. Motos have no gun sprite, like the enemy bikes.
+const VEHICLE_ORDER := ["moto1", "moto2", "police", "mustang2", "lambo", "mustang1", "humvy"]
+const VEHICLES := {
+	"moto1": {"name": "Moto 1", "stars": 9, "body": "bike1", "gun": "", "wheel": "bike_wheel", "dmg1": "bike1_dmg1", "dmg2": ""},
+	"moto2": {"name": "Moto 2", "stars": 9, "body": "bike2", "gun": "", "wheel": "bike_wheel", "dmg1": "bike2_dmg1", "dmg2": ""},
+	"police": {"name": "Police", "stars": 14, "body": "police", "gun": "police_gun", "wheel": "police_wheel", "dmg1": "police_dmg1", "dmg2": "police_dmg2"},
+	"mustang2": {"name": "Mustang MK2", "stars": 16, "body": "mustang2", "gun": "mustang_gun", "wheel": "mustang_wheel", "dmg1": "mustang2_dmg1", "dmg2": "mustang2_dmg2"},
+	"lambo": {"name": "Lamborghini", "stars": 22, "body": "lambo", "gun": "lambo_gun", "wheel": "lambo_wheel", "dmg1": "lambo_dmg1", "dmg2": "lambo_dmg2"},
+	"mustang1": {"name": "Mustang MK1", "stars": 27, "body": "mustang1a", "gun": "mustang_gun", "wheel": "mustang_wheel", "dmg1": "mustang1a_dmg1", "dmg2": "mustang1a_dmg2"},
+	"humvy": {"name": "Humvy", "stars": 29, "body": "humvy2", "gun": "humvy_gun2", "wheel": "humvy_wheel", "dmg1": "humvy2_dmg1", "dmg2": "humvy2_dmg2"},
+}
+const ROCKET_COSTS := [0, 1300, 3000]  # index = level - 1 (1..3 roquettes par mission)
+# User arguments (after `--`) of the automated capture/benchmark/autopilot tools; a run with
+# one of them must never write the player's save file.
+const TEST_ARGS := ["no-save", "screen", "level", "autopilot", "nocull", "bench", "trace", "shot", "frames", "skip", "fakesafe", "die", "pause", "nearfinish"]
 const TROPHIES := [
 	{"id": "kills10", "name": "Premier sang", "desc": "Détruire 10 ennemis"},
 	{"id": "kills50", "name": "Nettoyeur", "desc": "Détruire 50 ennemis"},
@@ -43,19 +60,36 @@ const TROPHIES := [
 	{"id": "painter", "name": "Artiste", "desc": "Acheter une autre peinture"},
 	{"id": "rockets25", "name": "Artilleur", "desc": "Tirer 25 roquettes"},
 	{"id": "gunmax", "name": "Armurier", "desc": "Mitrailleuse au niveau max"},
-	{"id": "nitro50", "name": "Turbo", "desc": "Utiliser 50 réservoirs de nitro"},
+	{"id": "nitro50", "name": "Turbo", "desc": "Utiliser 50 secondes de nitro"},
 	{"id": "maxed", "name": "Mécano", "desc": "Toutes les améliorations au max"},
 	{"id": "winner", "name": "Vainqueur", "desc": "Terminer les 4 locations"},
 	{"id": "elite", "name": "Pilote d'élite", "desc": "3 étoiles sur les 12 missions"},
 ]
 
 var data: Dictionary = {}
+# False until _ready() has checked the run mode: saving before that stays a safe no-op.
+var save_enabled := false
 var _level_cache: Dictionary = {}
 var _threshold_cache: Dictionary = {}
 
 
 func _ready() -> void:
+	save_enabled = not _is_test_run()
 	load_game()
+
+
+func _is_test_run() -> bool:
+	# Automated runs (headless probes, `--script` tools, capture/benchmark/autopilot arguments
+	# after `--`, or an explicit `--no-save`) must never write the player's save file.
+	if DisplayServer.get_name() == "headless":
+		return true
+	for arg in OS.get_cmdline_args():
+		if arg == "--script":
+			return true
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--") and arg.substr(2).split("=", true, 1)[0] in TEST_ARGS:
+			return true
+	return false
 
 
 func _default_data() -> Dictionary:
@@ -67,6 +101,7 @@ func _default_data() -> Dictionary:
 		"upgrades": {"engine": 0, "grip": 0, "armor": 0, "gun": 0, "nitro": 0, "cash": 0},
 		"paint": "red",
 		"paints_owned": ["red"],
+		"vehicle": "",
 		"rockets_level": 1,
 		"kills": 0,
 		"rockets_fired": 0,
@@ -105,12 +140,18 @@ func load_game() -> void:
 		data.paint = "red"
 	if not data.paints_owned.has(data.paint):
 		data.paints_owned.append(data.paint)
+	var vid := str(data.vehicle)
+	if not is_vehicle_unlocked(vid):
+		vid = ""
+	data.vehicle = vid
 	data.unlocked = clampi(int(data.unlocked), 1, LEVEL_COUNT)
 	data.rockets_level = clampi(int(data.rockets_level), 1, 3)
 	data.coins = maxi(0, int(data.coins))
 
 
 func save_game() -> void:
+	if not save_enabled:
+		return
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify(data, "\t"))
@@ -241,6 +282,39 @@ func get_body_texture() -> Texture2D:
 
 func get_gun_texture() -> Texture2D:
 	return load("res://assets/sprites/vehicles/spycar_gun%d.png" % get_gun_level())
+
+
+func is_vehicle_unlocked(id: String) -> bool:
+	return VEHICLES.has(id) and total_stars() >= int(VEHICLES[id].stars)
+
+
+## Racer chosen for the race missions, or "" when none is unlocked (Spy Car fallback).
+func get_race_vehicle() -> String:
+	if data.is_empty():
+		return ""
+	var id := str(data.get("vehicle", ""))
+	return id if is_vehicle_unlocked(id) else ""
+
+
+func select_vehicle(id: String) -> bool:
+	if not is_vehicle_unlocked(id):
+		return false
+	if str(data.get("vehicle", "")) != id:
+		data.vehicle = id
+		save_game()
+	return true
+
+
+func vehicle_texture(id: String, part: String) -> Texture2D:
+	# part: "body", "gun", "wheel" (vehicle sprites) or "dmg1"/"dmg2" (damage overlays, "" = none)
+	if not VEHICLES.has(id):
+		return null
+	var key := str(VEHICLES[id].get(part, ""))
+	if key == "":
+		return null
+	if part.begins_with("dmg"):
+		return load("res://assets/sprites/vehicles/damage/%s.png" % key)
+	return load("res://assets/sprites/vehicles/%s.png" % key)
 
 
 # ---------------------------------------------------------------- levels

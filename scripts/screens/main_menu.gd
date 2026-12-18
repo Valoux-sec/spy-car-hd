@@ -99,7 +99,8 @@ func _ready() -> void:
 	var sp := Control.new()
 	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	footer.add_child(sp)
-	footer.add_child(UI.label("Entrée : jouer", 19, Color(0.75, 0.82, 0.95, 0.78), 500))
+	if not OS.has_feature("mobile"):
+		footer.add_child(UI.label("Entrée : jouer", 19, Color(0.75, 0.82, 0.95, 0.78), 500))
 	UI.apply_safe_area(self)
 
 

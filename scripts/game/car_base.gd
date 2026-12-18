@@ -3,30 +3,48 @@ extends CharacterBody2D
 ## Arcade side-scroller car controller (kinematic, raycast ground following).
 
 signal fell_in_pit
+signal body_crash(impact_speed: float)
 
 # Values measured from the original HTML5 game (Box2D, 24 px per metre, 60 fps):
-# gravity 11 m/s² = 264 px/s², forward 230 px/s reached in ~0.4 s, brake/reverse 439 px/s²,
-# reverse top speed 2.03× forward, coast braking 337 px/s², jump ≈ 116 px/s upward,
-# air rotation ±1.25 rad/s. Nitro adds 293 px/s² along the nose in air (cap 720 px/s) and
-# only +11% top speed on the ground.
+# gravity 11 m/s² = 264 px/s², forward top speed 478 px/s reached in ~1.9 s (≈250 px/s²),
+# original reverse top speed 2× forward (≈956 px/s; the player now brakes to a stop then
+# reverses at 0.45× forward), reverse acceleration ≈ 225 px/s²,
+# coast braking ≈ 200 px/s², jump ≈ 116 px/s upward, air rotation ±1.25 rad/s.
+# Nitro adds 293 px/s² along the nose in air (cap 720 px/s) and +11% top speed on the ground;
+# the nitro upgrade (nitro_boost_mult) scales both.
+const BASE_MAX_SPEED := 478.0
+const BASE_ACCEL := 250.0
 const AIR_GRAVITY := 264.0
+# Original PostSolve: a car body (not a wheel) touching the ground costs hit(0.5 * impulse),
+# with impulse = (1 + 0.1) * 1 kg * normal speed (the original car body is forced to 1 kg by
+# SetMassData, restitution 0.1) and the original 24 px/m ratio: 0.5 * 1.1 / 24.
+const BODY_CRASH_DAMAGE := 0.023
+# Fallback wheel geometry for vehicles without a WHEEL_LAYOUTS entry.
 const WHEEL_RADIUS := 15.0
 const WHEEL_MOUNT_Y := 20.0
 const CHASSIS_HALF_HEIGHT := 35.0
 # Only used while slipping on ice: the original wheels lock as soon as no drive key is held.
 const SLOPE_GRAVITY := 420.0
-const REVERSE_ACCEL_FACTOR := 0.744
-const COAST_DECEL := 337.0
+const REVERSE_ACCEL_FACTOR := 0.9
+const COAST_DECEL := 200.0
 const AIR_ROT_SPEED := 1.25
 const NITRO_AIR_ACCEL := 293.0
 const NITRO_AIR_MAX_SPEED := 720.0
 const NITRO_GROUND_SPEED_MULT := 1.11
-# Ground wheelie (hold the rotation key): the nose lifts around the rear wheel, then the
-# body rolls backward over its bumper and roof and lands on its wheels. The rotation rate,
-# the balance point and the full backward roll (~5 s) match the original game.
+# Faces with a normal.y above this are walls, ramp end caps or ceilings (0 = vertical face,
+# -1 = flat ground): only faces below it count as drivable ground or as a landing floor.
+const FLOOR_NORMAL_Y := -0.45
+# Airborne collisions against faces with a normal.y below this are up-facing surfaces.
+const AIR_FLOOR_NORMAL_Y := -0.5
+# Ground roll (hold the rotation key): the nose lifts around the rear wheel, the body can
+# roll backward over its bumper and roof, or forward when the brake key is held while
+# already tilted. Gravity comes from the support geometry, so the car settles either on its
+# wheels (0/2π) or upside down on its roof (π) and never rights itself automatically: the
+# player has to rotate it off the roof. The rotation rate matches the original game.
 const PITCH_RATE := 1.25
-const PITCH_TIP_ANGLE := 1.31
-const PITCH_GRAVITY := 5.5
+const PITCH_GRAVITY := 0.16
+const PITCH_GRAVITY_MAX := 11.0
+const PITCH_DAMPING := 1.6
 const PITCH_SLIDE_DECEL := 260.0
 # Up to this pitch the car keeps driving forward while the rear bumper drags (as in the original).
 const PITCH_DRIVE_ANGLE := PI * 0.5
@@ -34,7 +52,8 @@ const PITCH_DRIVE_ANGLE := PI * 0.5
 # the ground while rolling and only walls or obstacles can contain them.
 const PITCH_PROBE_INSET := 4.0
 const PITCH_WHEEL_PROBE_POINTS := 12
-# Convex hull of the car body sprite (local px, y down): the shape that rolls on the ground.
+# Convex hull of the car body sprite (local px, y down, centred on the sprite): the shape
+# that rolls on the ground. The visual centre offset is applied when building pitch supports.
 const PITCH_HULL := [
 	Vector2(-81.4, 5.6), Vector2(-81.4, 7.1), Vector2(-81.2, 8.8), Vector2(-78.2, 14.6),
 	Vector2(-77.1, 16.2), Vector2(-76.8, 16.6), Vector2(-75.8, 17.4), Vector2(-68.8, 19.2),
@@ -57,6 +76,52 @@ const PITCH_HULL_SUPER := [
 	Vector2(-27.3, 24.5), Vector2(-64.2, 19.5), Vector2(-67.8, 18.5), Vector2(-69.3, 17.5),
 	Vector2(-89.5, -6.5),
 ]
+# Convex hulls of the racer car bodies the player drives in the race missions (same convention
+# as PITCH_HULL, computed from the sprite silhouettes): each racer rolls on its own outline.
+const PITCH_HULLS := {
+	"bike1": [
+		Vector2(-44.9, 7.6), Vector2(-40.6, -8.1), Vector2(7.6, -29.4), Vector2(11.4, -29.4),
+		Vector2(33.9, -13.1), Vector2(39.8, -3.2), Vector2(44.9, 9.8), Vector2(44.9, 12.4),
+		Vector2(35.9, 23.1), Vector2(21.1, 29.4), Vector2(-10.4, 29.4), Vector2(-42.2, 13.2),
+		Vector2(-44.9, 8.9),
+	],
+	"bike2": [
+		Vector2(-44.9, 8.4), Vector2(-40.6, -8.2), Vector2(6.6, -29.9), Vector2(11.6, -29.9),
+		Vector2(14.8, -28.2), Vector2(34.1, -12.6), Vector2(44.9, 9.8), Vector2(44.9, 11.6),
+		Vector2(35.8, 23.1), Vector2(21.6, 28.9), Vector2(18.1, 29.9), Vector2(-9.4, 29.9),
+		Vector2(-42.8, 12.8),
+	],
+	"police": [
+		Vector2(-77.4, 7.6), Vector2(-73.2, -2.2), Vector2(-69.9, -5.2), Vector2(-2.4, -27.4),
+		Vector2(4.4, -27.4), Vector2(72.1, -4.4), Vector2(74.6, -3.2), Vector2(77.4, -0.6),
+		Vector2(77.4, 14.2), Vector2(72.2, 23.9), Vector2(70.4, 25.8), Vector2(-21.1, 24.4),
+		Vector2(-53.2, 22.4), Vector2(-70.2, 20.2), Vector2(-72.2, 19.2), Vector2(-77.4, 11.2),
+	],
+	"mustang2": [
+		Vector2(-79.4, -10.1), Vector2(-77.2, -11.4), Vector2(-14.2, -25.4), Vector2(2.2, -25.4),
+		Vector2(75.9, -3.1), Vector2(79.4, 14.4), Vector2(79.4, 18.2), Vector2(76.4, 21.2),
+		Vector2(65.6, 24.2), Vector2(61.2, 24.8), Vector2(-25.9, 25.4), Vector2(-62.4, 21.4),
+		Vector2(-76.4, 15.1), Vector2(-78.1, 13.1), Vector2(-79.4, -1.1),
+	],
+	"lambo": [
+		Vector2(-80.9, 3.1), Vector2(-79.8, -28.4), Vector2(11.4, -18.2), Vector2(75.1, 1.8),
+		Vector2(80.9, 14.8), Vector2(80.9, 25.9), Vector2(78.9, 28.4), Vector2(54.4, 28.4),
+		Vector2(-30.8, 25.4), Vector2(-65.2, 19.4), Vector2(-80.9, 7.9),
+	],
+	"mustang1a": [
+		Vector2(-111.9, 9.8), Vector2(-92.4, -18.9), Vector2(-87.6, -21.6), Vector2(-71.4, -25.4),
+		Vector2(-15.6, -29.9), Vector2(0.4, -29.1), Vector2(46.8, -18.2), Vector2(58.8, -14.4),
+		Vector2(68.8, -8.4), Vector2(110.9, 25.1), Vector2(104.8, 27.2), Vector2(96.9, 28.6),
+		Vector2(-27.8, 30.4), Vector2(-64.8, 26.2), Vector2(-105.9, 14.4), Vector2(-110.6, 11.4),
+	],
+	"humvy2": [
+		Vector2(-89.4, 16.9), Vector2(-86.9, 1.2), Vector2(-85.9, -3.6), Vector2(-85.1, -4.8),
+		Vector2(-32.8, -36.9), Vector2(-26.2, -36.9), Vector2(75.1, -1.2), Vector2(89.4, 4.9),
+		Vector2(89.4, 20.8), Vector2(83.1, 28.6), Vector2(79.8, 31.9), Vector2(70.9, 34.6),
+		Vector2(64.4, 35.6), Vector2(31.4, 36.9), Vector2(-78.9, 36.9), Vector2(-85.4, 30.6),
+		Vector2(-89.4, 25.6),
+	],
+}
 # Vehicle sprites are HD textures at twice the pixel size of the original art, so the
 # sprites are drawn at half scale to keep the same size on screen.
 const VEHICLE_TEX_SCALE := 2.0
@@ -64,6 +129,23 @@ const VEHICLE_TEX_SCALE := 2.0
 # vehicle sprites (see tools/redraw_vehicle_parts.py), so they are drawn at half scale
 # again to keep the exact same size on screen.
 const VEHICLE_PART_TEX_SCALE := 2.0
+# Wheel placement comes from the original templates: raw wheel x/y/width, the
+# adjustments made by the original createWheels(), then multiplied by 1 / 0.79
+# because the original body sprites were drawn at scale 0.79 while the remake
+# draws the same art at full source-image pixel size (times scale_factor).
+# Each layout: [rear wheel (x, y, diameter), front wheel (x, y, diameter), ground_y].
+# ground_y is the wheel-bottom line below the body centre (before scale_factor).
+const WHEEL_LAYOUTS := {
+	"spycar": [Vector3(-43.61, 13.61, 31.65), Vector3(47.59, 15.19, 28.35), 29.43],
+	"spycar_super": [Vector3(-47.28, 11.90, 38.61), Vector3(46.01, 15.51, 30.70), 31.20],
+	"lambo": [Vector3(-48.23, 18.67, 34.43), Vector3(41.01, 19.30, 34.43), 36.52],
+	"bike": [Vector3(-31.33, 14.94, 32.15), Vector3(33.16, 17.91, 28.48), 32.15],
+	"mustang1": [Vector3(-37.59, 16.33, 34.18), Vector3(47.22, 16.84, 34.18), 33.92],
+	"mustang1a": [Vector3(-45.19, 18.86, 34.18), Vector3(39.62, 19.37, 34.18), 36.46],
+	"mustang2": [Vector3(-41.77, 17.28, 34.18), Vector3(42.28, 16.77, 34.18), 34.37],
+	"humvy": [Vector3(-61.20, 28.10, 42.53), Vector3(55.44, 28.23, 42.53), 49.49],
+	"police": [Vector3(-35.63, 15.38, 28.10), Vector3(43.35, 15.38, 28.10), 29.43],
+}
 
 var speed := 0.0
 var grounded := false
@@ -72,8 +154,8 @@ var ground_tangent := Vector2.RIGHT
 var air_velocity := Vector2.ZERO
 var angular_vel := 0.0
 var facing := 1
-var engine_accel := 590.0
-var max_speed := 230.0
+var engine_accel := BASE_ACCEL
+var max_speed := BASE_MAX_SPEED
 var jump_force := 116.0
 var reverse_mult := 1.0
 var nitro_boost := false
@@ -83,21 +165,21 @@ var air_spin := 0.0
 var pitching := false
 var pitch := 0.0
 var pitch_vel := 0.0
-# Forced roll direction after a wall block: 0 free, +1 finishes the flip, -1 unrolls onto the wheels.
-var pitch_roll := 0
-# Blocked frames since the last accepted pose once the key is released.
-var pitch_stalled := 0
 var pitch_support := 0
 var pitch_pivot := Vector2.ZERO
 var pitch_slide := 0.0
 var pitch_hull: Array = PITCH_HULL
-var pitch_ground_rid: RID
-var pitch_ground_shape := -1
 var _pitch_probes: Array = []
+# Local geometry used by the pitch supports: the body sprite centre offset, its scale,
+# and the actual wheel circles as Vector3(centre_x, centre_y, radius).
+var _pitch_body_offset := 0.0
+var _pitch_hull_scale := 1.0
+var _pitch_wheels: Array[Vector3] = []
 var slippery := false
+# Traction multiplier (player tires upgrade): softens the ice penalty; enemies keep 1.0.
+var grip_mult := 1.0
 var active := true
 var wheel_offsets: Array[float] = [-46.0, 46.0]
-var wheel_spin := 0.0
 var last_safe_pos := Vector2.ZERO
 var visual_root: Node2D
 var body_sprite: Sprite2D
@@ -105,6 +187,37 @@ var gun_sprite: Sprite2D
 var wheel_sprites: Array[Sprite2D] = []
 var gun_base_pos := Vector2(-8, -30)
 var body_scale := 1.0
+var gun_kick := 0.0
+var damage_light: Sprite2D
+var damage_heavy: Sprite2D
+
+
+func _wheel_layout(body_tex: Texture2D) -> Array:
+	if body_tex == null:
+		return []
+	return layout_for(body_tex.resource_path.get_file().get_basename())
+
+
+static func layout_for(body_key: String) -> Array:
+	if body_key == "spycar_super":
+		return WHEEL_LAYOUTS["spycar_super"]
+	if body_key.begins_with("spycar"):
+		return WHEEL_LAYOUTS["spycar"]
+	if body_key.begins_with("bike"):
+		return WHEEL_LAYOUTS["bike"]
+	if body_key.begins_with("humvy"):
+		return WHEEL_LAYOUTS["humvy"]
+	if WHEEL_LAYOUTS.has(body_key):
+		return WHEEL_LAYOUTS[body_key]
+	return []
+
+
+static func hull_for(body_key: String) -> Array:
+	if body_key == "spycar_super":
+		return PITCH_HULL_SUPER
+	if PITCH_HULLS.has(body_key):
+		return PITCH_HULLS[body_key]
+	return PITCH_HULL
 
 
 func setup_visuals(body_tex: Texture2D, gun_tex: Texture2D, wheel_tex: Texture2D, scale_factor: float = 1.0) -> void:
@@ -117,13 +230,48 @@ func setup_visuals(body_tex: Texture2D, gun_tex: Texture2D, wheel_tex: Texture2D
 	body_sprite.texture = body_tex
 	body_sprite.scale = Vector2.ONE * sprite_scale
 	visual_root.add_child(body_sprite)
-	for off in wheel_offsets:
-		var w := Sprite2D.new()
-		w.texture = wheel_tex
-		w.position = Vector2(off, WHEEL_MOUNT_Y) * scale_factor
-		w.scale = Vector2.ONE * part_scale
-		visual_root.add_child(w)
-		wheel_sprites.append(w)
+	var layout := _wheel_layout(body_tex)
+	_pitch_probes.clear()
+	_pitch_body_offset = 0.0
+	_pitch_hull_scale = 1.0
+	_pitch_wheels.clear()
+	if not layout.is_empty():
+		# Keep the original wheel bottoms on the physics ground plane (local y = CHASSIS_HALF_HEIGHT).
+		visual_root.position.y = CHASSIS_HALF_HEIGHT - float(layout[2]) * scale_factor
+		_pitch_body_offset = visual_root.position.y
+		_pitch_hull_scale = scale_factor
+		var tex_w := maxf(float(wheel_tex.get_width()), 1.0) if wheel_tex != null else 1.0
+		for i in range(2):
+			var mount: Vector3 = layout[i]
+			var w := Sprite2D.new()
+			w.texture = wheel_tex
+			w.position = Vector2(mount.x, mount.y) * scale_factor
+			w.scale = Vector2.ONE * (mount.z * scale_factor / tex_w)
+			visual_root.add_child(w)
+			wheel_sprites.append(w)
+			_pitch_wheels.append(Vector3(
+				mount.x * scale_factor,
+				_pitch_body_offset + mount.y * scale_factor,
+				mount.z * 0.5 * scale_factor))
+	else:
+		_pitch_hull_scale = scale_factor
+		for off in wheel_offsets:
+			var w := Sprite2D.new()
+			w.texture = wheel_tex
+			w.position = Vector2(off, WHEEL_MOUNT_Y) * scale_factor
+			w.scale = Vector2.ONE * part_scale
+			visual_root.add_child(w)
+			wheel_sprites.append(w)
+			_pitch_wheels.append(Vector3(off * scale_factor, WHEEL_MOUNT_Y * scale_factor, WHEEL_RADIUS * scale_factor))
+	# Widen the collision box to the rolling body hull so an airborne wall contact keeps the
+	# whole visual outline outside the wall.
+	var hull_half_w := 0.0
+	for p in pitch_hull:
+		hull_half_w = maxf(hull_half_w, absf((p as Vector2).x * _pitch_hull_scale))
+	for child in get_children():
+		if child is CollisionShape2D and (child as CollisionShape2D).shape is RectangleShape2D:
+			var shape_rect := (child as CollisionShape2D).shape as RectangleShape2D
+			shape_rect.size.x = maxf(shape_rect.size.x, hull_half_w * 2.0)
 	gun_sprite = Sprite2D.new()
 	gun_sprite.texture = gun_tex
 	gun_sprite.position = gun_base_pos * scale_factor
@@ -132,7 +280,34 @@ func setup_visuals(body_tex: Texture2D, gun_tex: Texture2D, wheel_tex: Texture2D
 	visual_root.add_child(gun_sprite)
 
 
-func place_on_ground(pos: Vector2, ray_up: float = 320.0, ray_down: float = 420.0) -> void:
+func setup_damage_visuals(light_tex: Texture2D, heavy_tex: Texture2D = null) -> void:
+	if body_sprite == null:
+		return
+	if light_tex != null:
+		damage_light = _make_damage_sprite(light_tex)
+	if heavy_tex != null:
+		damage_heavy = _make_damage_sprite(heavy_tex)
+
+
+func _make_damage_sprite(tex: Texture2D) -> Sprite2D:
+	# Child of the body sprite: inherits its scale, facing flip and hit-flash modulate.
+	var s := Sprite2D.new()
+	s.texture = tex
+	s.visible = false
+	body_sprite.add_child(s)
+	return s
+
+
+func set_damage_fraction(frac: float) -> void:
+	# Same thresholds as the original: the _003 cracks overlay (shown below 70% health) and
+	# the _002 darkened wreck overlay (shown below 30% health, drawn above the cracks).
+	if damage_light != null:
+		damage_light.visible = frac < 0.3
+	if damage_heavy != null:
+		damage_heavy.visible = frac < 0.7
+
+
+func place_on_ground(pos: Vector2, ray_up: float = 10.0, ray_down: float = 460.0) -> void:
 	var space := get_world_2d().direct_space_state
 	var q := PhysicsRayQueryParameters2D.create(pos + Vector2(0, -ray_up), pos + Vector2(0, ray_down), 1)
 	q.exclude = [get_rid()]
@@ -209,44 +384,126 @@ func _update_grounded(delta: float, throttle: float, want_jump: bool) -> void:
 		return
 	_apply_drive(delta, throttle)
 	if slippery:
-		speed += SLOPE_GRAVITY * ground_tangent.y * delta
+		speed += SLOPE_GRAVITY * ground_tangent.y * delta / grip_mult
 		speed *= 1.0 - 0.025 * delta
 	speed = maxf(speed, -max_speed * reverse_mult)
 	rotation = lerp_angle(rotation, ground_tangent.angle(), clampf((7.0 if slippery else 18.0) * delta, 0.0, 1.0))
-	var new_pos := position + ground_tangent * speed * delta
 	var space := get_world_2d().direct_space_state
+	if absf(speed) > 0.001:
+		# Probe ahead at chassis height: walls and steep faces (normal far from straight up)
+		# must stop the car. Otherwise the ground ray below accepts the wall normal as a
+		# slope to climb, or starts inside the wall and tunnels to the ground behind it.
+		var probe_len := 78.0 + absf(speed) * delta + 4.0
+		var wq := PhysicsRayQueryParameters2D.create(position, position + ground_tangent * signf(speed) * probe_len, 1)
+		wq.exclude = [get_rid()]
+		var wh := space.intersect_ray(wq)
+		if not wh.is_empty() and wh.normal.y > FLOOR_NORMAL_Y:
+			speed = 0.0
+	var new_pos := position + ground_tangent * speed * delta
 	var q := PhysicsRayQueryParameters2D.create(new_pos + Vector2(0, -26), new_pos + Vector2(0, 100), 1)
 	q.exclude = [get_rid()]
 	var hit := space.intersect_ray(q)
 	if hit.is_empty():
-		grounded = false
-		air_velocity = ground_tangent * speed
-		angular_vel = 0.0
-		move_and_collide(ground_tangent * speed * delta)
+		_leave_ground(delta)
 		return
 	var n: Vector2 = hit.normal
 	if n.y > 0.0:
 		n = -n
-	var t := _tangent_from_normal(n)
-	ground_normal = n
-	ground_tangent = t
+	if n.y > FLOOR_NORMAL_Y:
+		# Only a wall face or a ramp end cap was found: the ground ends here, so leave it
+		# along the current driving direction instead of treating that face as a slope.
+		_leave_ground(delta)
+		return
 	var target_pos: Vector2 = hit.position + Vector2(0, -CHASSIS_HALF_HEIGHT)
 	if target_pos.y < position.y - 55.0:
-		# Too steep to climb in one frame: stop against the ledge.
-		speed = 0.0
+		# Too steep to climb in one frame: stop against the ledge. Exception: under a low
+		# deck (a road passing close over the road the car is on) the ground ray starts
+		# above the deck and hits its top, which looks like an unclimbable step; gas and
+		# reverse both keep hitting that top and the car wedges there for good. When a
+		# deck is present above the car, follow the real ground underneath instead.
+		var dq := PhysicsRayQueryParameters2D.create(position + Vector2(0, -90), position + Vector2(0, -16), 1)
+		dq.exclude = [get_rid()]
+		if space.intersect_ray(dq).is_empty():
+			speed = 0.0
+			return
+		var lq := PhysicsRayQueryParameters2D.create(new_pos + Vector2(0, -6), new_pos + Vector2(0, 100), 1)
+		lq.exclude = [get_rid()]
+		hit = space.intersect_ray(lq)
+		if hit.is_empty():
+			speed = 0.0
+			return
+		n = hit.normal
+		if n.y > 0.0:
+			n = -n
+		if n.y > FLOOR_NORMAL_Y:
+			speed = 0.0
+			return
+		target_pos = hit.position + Vector2(0, -CHASSIS_HALF_HEIGHT)
+		if target_pos.y < position.y - 55.0:
+			speed = 0.0
+			return
+	if _ground_falls_away(space, speed):
+		_leave_ground(delta)
 		return
 	var motion := target_pos - position
 	if motion.length() > 120.0:
 		speed = 0.0
 		return
+	ground_normal = n
+	ground_tangent = _tangent_from_normal(n)
 	position += motion
 	last_safe_pos = position
 
 
+func _ground_falls_away(space: PhysicsDirectSpaceState2D, spd: float) -> bool:
+	# The car only stays on the ground while gravity keeps it in contact: when the ground
+	# falls away faster than a free fall (hill top, crest), the car leaves the ground
+	# instead of being glued to it. The ground is sampled a short time ahead against the
+	# free-fall path from the ground under the car. A ramp end (no ground ahead) is
+	# handled by the ground ray in _update_grounded.
+	var horizon := 1.0 / 30.0
+	var cq := PhysicsRayQueryParameters2D.create(position + Vector2(0, -26), position + Vector2(0, 100), 1)
+	cq.exclude = [get_rid()]
+	var chit := space.intersect_ray(cq)
+	var base_y: float = position.y
+	if not chit.is_empty():
+		base_y = chit.position.y - CHASSIS_HALF_HEIGHT
+	var ballistic_y := base_y + ground_tangent.y * spd * horizon + 0.5 * AIR_GRAVITY * horizon * horizon
+	var bx := position.x + ground_tangent.x * spd * horizon
+	var bq := PhysicsRayQueryParameters2D.create(Vector2(bx, ballistic_y - 26.0), Vector2(bx, ballistic_y + 100.0), 1)
+	bq.exclude = [get_rid()]
+	var bhit := space.intersect_ray(bq)
+	if bhit.is_empty():
+		return false
+	var bn: Vector2 = bhit.normal
+	if bn.y > 0.0:
+		bn = -bn
+	return bn.y <= FLOOR_NORMAL_Y and bhit.position.y - CHASSIS_HALF_HEIGHT > ballistic_y + 0.2
+
+
+# Traction on the current surface for acceleration: 1.0 on firm ground, 0.5 on ice. The tires
+# upgrade raises the ice factor (0.5 -> 0.75 at max); it never exceeds firm ground.
+func surface_grip() -> float:
+	return minf(1.0, 0.5 * grip_mult) if slippery else 1.0
+
+
+# Braking traction: every surface brakes grip_mult times harder, and on ice the upgraded
+# ice factor applies as well, so ice still stops slower than firm ground.
+func brake_grip() -> float:
+	return surface_grip() * grip_mult
+
+
+func _leave_ground(delta: float) -> void:
+	grounded = false
+	air_velocity = ground_tangent * speed
+	angular_vel = 0.0
+	move_and_collide(ground_tangent * speed * delta)
+
+
 func _apply_drive(delta: float, throttle: float) -> void:
-	var grip := 0.5 if slippery else 1.0
+	var grip := surface_grip()
 	if throttle > 0.0:
-		var top := max_speed * (NITRO_GROUND_SPEED_MULT if nitro_boost else 1.0)
+		var top := max_speed * (NITRO_GROUND_SPEED_MULT * nitro_boost_mult if nitro_boost else 1.0)
 		speed = move_toward(speed, top, engine_accel * grip * delta)
 	elif throttle < 0.0:
 		speed = move_toward(speed, -max_speed * reverse_mult, engine_accel * REVERSE_ACCEL_FACTOR * grip * delta)
@@ -259,40 +516,74 @@ func _start_pitch() -> void:
 	pitching = true
 	pitch = 0.0
 	pitch_vel = PITCH_RATE
-	pitch_roll = 0
-	pitch_stalled = 0
 	pitch_support = pitch_hull.size()
 	pitch_slide = 0.0
-	pitch_pivot = position + ground_tangent * wheel_offsets[0] - ground_normal * CHASSIS_HALF_HEIGHT
-	if _pitch_probes.is_empty():
-		# The hull does not change during play: build the probes once.
-		for p in pitch_hull:
-			var v: Vector2 = p
-			_pitch_probes.append(v - v.normalized() * PITCH_PROBE_INSET)
-		var wheel_r := WHEEL_RADIUS - PITCH_PROBE_INSET
-		for off in wheel_offsets:
-			for i in PITCH_WHEEL_PROBE_POINTS:
-				var dir := Vector2.from_angle(TAU * float(i) / float(PITCH_WHEEL_PROBE_POINTS))
-				_pitch_probes.append(Vector2(off, WHEEL_MOUNT_Y) + dir * wheel_r)
+	var rear := _pitch_wheel_support(0)
+	pitch_pivot = position + ground_tangent * rear.x - ground_normal * (rear.y + rear.z)
+	_ensure_pitch_probes()
 	_snap_pitch_pivot()
+
+
+func _ensure_pitch_probes() -> void:
+	if not _pitch_probes.is_empty():
+		return
+	# The hull and wheels do not change during play: build the probes once.
+	# They follow the body sprite centre and the real wheel layout, so the body and
+	# wheels stay on the ground while rolling.
+	var hull_centre := Vector2(0.0, _pitch_body_offset)
+	for p in pitch_hull:
+		var v: Vector2 = p
+		_pitch_probes.append(hull_centre + (v - v.normalized() * PITCH_PROBE_INSET) * _pitch_hull_scale)
+	var wheel_n := _pitch_wheels.size() if not _pitch_wheels.is_empty() else wheel_offsets.size()
+	for wi in range(wheel_n):
+		var wheel := _pitch_wheel_support(wi)
+		var wheel_r := maxf(wheel.z - PITCH_PROBE_INSET * _pitch_hull_scale, 0.0)
+		for i in PITCH_WHEEL_PROBE_POINTS:
+			var dir := Vector2.from_angle(TAU * float(i) / float(PITCH_WHEEL_PROBE_POINTS))
+			_pitch_probes.append(Vector2(wheel.x, wheel.y) + dir * wheel_r)
+
+
+func _pitch_hull_point(p: Vector2) -> Vector2:
+	return Vector2(0.0, _pitch_body_offset) + p * _pitch_hull_scale
+
+
+func _pitch_wheel_support(idx: int) -> Vector3:
+	if idx < _pitch_wheels.size():
+		return _pitch_wheels[idx]
+	# No visuals configured: keep the old generic wheel geometry as a safe fallback.
+	return Vector3(wheel_offsets[idx], WHEEL_MOUNT_Y, WHEEL_RADIUS)
 
 
 func _pitch_reach(idx: int, sinp: float, cosp: float) -> float:
 	var hull_n := pitch_hull.size()
 	if idx < hull_n:
-		var p: Vector2 = pitch_hull[idx]
+		var p := _pitch_hull_point(pitch_hull[idx])
 		return -p.x * sinp + p.y * cosp
-	var wx: float = wheel_offsets[0] if idx == hull_n else wheel_offsets[1]
-	return -wx * sinp + WHEEL_MOUNT_Y * cosp + WHEEL_RADIUS
+	var wheel := _pitch_wheel_support(idx - hull_n)
+	return -wheel.x * sinp + wheel.y * cosp + wheel.z
+
+
+func _pitch_best_support(angle: float) -> int:
+	var sinp := sin(angle)
+	var cosp := cos(angle)
+	var hull_n := pitch_hull.size()
+	var best := 0
+	var best_reach := _pitch_reach(0, sinp, cosp)
+	for i in range(1, hull_n + 2):
+		var r := _pitch_reach(i, sinp, cosp)
+		if r > best_reach + 0.000001:
+			best_reach = r
+			best = i
+	return best
 
 
 func _pitch_offx(idx: int, sinp: float, cosp: float) -> float:
 	var hull_n := pitch_hull.size()
 	if idx < hull_n:
-		var p: Vector2 = pitch_hull[idx]
+		var p := _pitch_hull_point(pitch_hull[idx])
 		return p.x * cosp + p.y * sinp
-	var wx: float = wheel_offsets[0] if idx == hull_n else wheel_offsets[1]
-	return wx * cosp + WHEEL_MOUNT_Y * sinp
+	var wheel := _pitch_wheel_support(idx - hull_n)
+	return wheel.x * cosp + wheel.y * sinp
 
 
 func _pitch_origin(support: int, angle: float) -> Vector2:
@@ -301,7 +592,7 @@ func _pitch_origin(support: int, angle: float) -> Vector2:
 	return pitch_pivot - ground_tangent * _pitch_offx(support, sinp, cosp) + ground_normal * _pitch_reach(support, sinp, cosp)
 
 
-func _snap_pitch_pivot(strict: bool = false) -> bool:
+func _snap_pitch_pivot() -> bool:
 	# Keep the contact point on the real ground (slopes, small steps).
 	var space := get_world_2d().direct_space_state
 	var q := PhysicsRayQueryParameters2D.create(pitch_pivot + Vector2(0, -26.0), pitch_pivot + Vector2(0, 60.0), 1)
@@ -313,13 +604,11 @@ func _snap_pitch_pivot(strict: bool = false) -> bool:
 	if n.y > 0.0:
 		n = -n
 	if n.dot(ground_normal) <= 0.25:
-		# A face too steep to roll on: ignored while rolling, no ground when strict.
-		return not strict
+		# A face too steep to roll on: keep the current pivot and driving surface.
+		return true
 	pitch_pivot = hit.position
 	ground_normal = n
 	ground_tangent = _tangent_from_normal(n)
-	pitch_ground_rid = hit.rid
-	pitch_ground_shape = int(hit.get("shape", -1))
 	return true
 
 
@@ -337,13 +626,9 @@ func _reset_pitch() -> void:
 	pitching = false
 	pitch = 0.0
 	pitch_vel = 0.0
-	pitch_roll = 0
-	pitch_stalled = 0
 	pitch_slide = 0.0
 	pitch_support = 0
 	pitch_pivot = Vector2.ZERO
-	pitch_ground_rid = RID()
-	pitch_ground_shape = -1
 
 
 func _finish_pitch() -> void:
@@ -352,50 +637,74 @@ func _finish_pitch() -> void:
 	last_safe_pos = position
 
 
-func _pitch_blocked(pos: Vector2, rot: float) -> bool:
-	# The probes (body outline and wheel circles, inset) stay off the ground while rolling,
-	# so only walls or obstacles can contain them.
+func _pitch_blocking_probe(pos: Vector2, rot: float) -> Variant:
+	# The probes (body outline and wheel circles, inset) stay off the ground while rolling.
+	# Terrain is split into many ground shapes (some overlap at seams), so a probe that only
+	# grazes the driving surface a few pixels deep must not count as an obstacle; only hits
+	# deeper in the terrain (steps, walls) block the roll.
 	var space := get_world_2d().direct_space_state
 	var q := PhysicsPointQueryParameters2D.new()
 	q.collision_mask = 1
 	q.collide_with_areas = false
 	q.exclude = [get_rid()]
 	for lp in _pitch_probes:
-		q.position = pos + (lp as Vector2).rotated(rot)
-		for hit in space.intersect_point(q, 6):
-			if hit.get("rid") == pitch_ground_rid and int(hit.get("shape", -1)) == pitch_ground_shape:
+		var wp := pos + (lp as Vector2).rotated(rot)
+		q.position = wp
+		var hits := space.intersect_point(q, 6)
+		if hits.is_empty():
+			continue
+		var rq := PhysicsRayQueryParameters2D.create(wp + Vector2(0, -40.0), wp + Vector2(0, 6.0), 1)
+		rq.exclude = [get_rid()]
+		var rh := space.intersect_ray(rq)
+		if not rh.is_empty():
+			var hn: Vector2 = rh.normal
+			if hn.y < FLOOR_NORMAL_Y and wp.y - float(rh.position.y) <= 24.0:
+				# Grazing the top of the ground: not an obstacle.
 				continue
-			return true
-	return false
+		return wp
+	return null
 
 
-func _try_stand_up() -> bool:
-	# Blocked in both roll directions: stand back on both wheels in place when that pose is clear.
-	var old_pivot := pitch_pivot
-	var old_support := pitch_support
-	var old_normal := ground_normal
-	var old_tangent := ground_tangent
-	var old_rid := pitch_ground_rid
-	var old_shape := pitch_ground_shape
-	var hull_n := pitch_hull.size()
-	# Rear wheel contact at pitch 0 (sin = 0, cos = 1), keeping the car centre in place.
-	pitch_pivot = position + ground_tangent * _pitch_offx(hull_n, 0.0, 1.0) - ground_normal * _pitch_reach(hull_n, 0.0, 1.0)
-	pitch_support = hull_n
-	if _snap_pitch_pivot(true):
-		var upright_pos := _pitch_origin(hull_n, 0.0)
-		var upright_rot := ground_tangent.angle()
-		if not _pitch_blocked(upright_pos, upright_rot):
-			position = upright_pos
-			rotation = upright_rot
-			_finish_pitch()
-			return true
-	pitch_pivot = old_pivot
-	pitch_support = old_support
-	ground_normal = old_normal
-	ground_tangent = old_tangent
-	pitch_ground_rid = old_rid
-	pitch_ground_shape = old_shape
-	return false
+func _pitch_blocked_shift(p: Vector2) -> Vector2:
+	# A blocked pose means one probe presses into a wall face. Return the horizontal slide
+	# (away from that face) that clears it, or zero when there is no such way out.
+	var space := get_world_2d().direct_space_state
+	var probe := CircleShape2D.new()
+	probe.radius = 1.0
+	var sq := PhysicsShapeQueryParameters2D.new()
+	sq.shape = probe
+	sq.collision_mask = 1
+	sq.exclude = [get_rid()]
+	sq.transform = Transform2D(0.0, p)
+	var info := space.get_rest_info(sq)
+	if info.is_empty():
+		return Vector2.ZERO
+	var en: Vector2 = info.normal
+	if absf(en.x) < 0.3:
+		return Vector2.ZERO
+	# Depth of the probe inside the face: cast from 30 px outside the wall back into it.
+	var start := p + en * 30.0
+	var rq := PhysicsRayQueryParameters2D.create(start, p - en * 12.0, 1)
+	rq.exclude = [get_rid()]
+	var rh := space.intersect_ray(rq)
+	if rh.is_empty():
+		return Vector2.ZERO
+	var depth := maxf(30.0 - start.distance_to(rh.position), 0.0)
+	# Move horizontally only so the pivot stays on the driving surface (max 12 px per step).
+	return Vector2(signf(en.x) * minf(depth + 2.0, 12.0), 0.0)
+
+
+func _pitch_height_at(angle: float) -> float:
+	var support := _pitch_best_support(angle)
+	return _pitch_reach(support, sin(angle), cos(angle))
+
+
+func _pitch_gravity_accel(angle: float) -> float:
+	# Gravity pulls the centre of mass down: the car rolls off its support hull towards the
+	# nearest rest pose (wheels at 0/2π, roof at π) and stops at the balance corners.
+	var eps := 0.01
+	var slope := (_pitch_height_at(angle + eps) - _pitch_height_at(angle - eps)) / (2.0 * eps)
+	return clampf(-PITCH_GRAVITY * slope, -PITCH_GRAVITY_MAX, PITCH_GRAVITY_MAX)
 
 
 func _update_pitching(delta: float, throttle: float, want_jump: bool) -> void:
@@ -407,72 +716,76 @@ func _update_pitching(delta: float, throttle: float, want_jump: bool) -> void:
 	var old_support := pitch_support
 	var old_normal := ground_normal
 	var old_tangent := ground_tangent
-	var driven := get_pitch() < -0.05
+	var rot_in := get_pitch()
+	var driven := absf(rot_in) > 0.05
 	if driven:
-		pitch_roll = 0
-		pitch_vel = PITCH_RATE
-	elif pitch_roll != 0:
-		# After a wall stop: +1 finishes the flip away from the wall, -1 unrolls back onto the wheels.
-		pitch_vel = pitch_roll * PITCH_RATE
-	elif pitch >= PITCH_TIP_ANGLE and pitch_vel > 0.0:
-		# Released past the balance point: gravity tips the car over and it rolls back onto its wheels.
-		pitch_roll = 1
-		pitch_vel = PITCH_RATE
+		# Backward (nose up) or forward (nose down) rotation at the original rate.
+		pitch_vel = PITCH_RATE if rot_in < 0.0 else -PITCH_RATE
 	else:
-		pitch_vel += PITCH_GRAVITY * sin(pitch - PITCH_TIP_ANGLE) * delta
+		pitch_vel += _pitch_gravity_accel(pitch) * delta
+		pitch_vel *= maxf(0.0, 1.0 - PITCH_DAMPING * delta)
 	var hull_n := pitch_hull.size()
 	var next_pitch := pitch + pitch_vel * delta
+	# The support geometry can settle the car a hair below 2*PI (upright) when it comes back
+	# onto its wheels very slowly: finish the pitch once it is at rest there, otherwise it
+	# would stay in the pitching state (brake rotates instead of reversing, the safe respawn
+	# point stops updating) indefinitely.
+	if not driven and absf(pitch_vel) < 0.05:
+		if next_pitch >= TAU - 0.001:
+			next_pitch = TAU
+		elif next_pitch <= 0.001:
+			next_pitch = 0.0
+		elif next_pitch < 0.15 and _pitch_best_support(next_pitch) >= hull_n:
+			# Racer wheel layouts whose front wheel sits a little lower than the rear one rest
+			# on both wheels at a small positive pitch instead of 0: finish the pitch there too,
+			# otherwise the car would stay in the pitching state on flat ground.
+			next_pitch = 0.0
 	if next_pitch >= TAU:
-		# Full backward roll done: back upright on both wheels.
-		_switch_pitch_support(hull_n + 1, TAU)
+		# Back upright on the wheels after a full backward roll.
+		var end_support := _pitch_best_support(TAU)
+		_switch_pitch_support(end_support, TAU)
 		if not _snap_pitch_pivot():
 			_leave_ground_from_pitch()
 			return
-		position = _pitch_origin(hull_n + 1, TAU)
+		position = _pitch_origin(end_support, TAU)
 		rotation = ground_tangent.angle()
 		_finish_pitch()
 		return
 	if next_pitch <= 0.0:
-		# The nose fell back down: back upright on both wheels.
-		_switch_pitch_support(hull_n, 0.0)
+		# Back upright on the wheels when the nose falls back down (or after a forward roll).
+		var end_support0 := _pitch_best_support(0.0)
+		_switch_pitch_support(end_support0, 0.0)
 		if not _snap_pitch_pivot():
 			_leave_ground_from_pitch()
 			return
-		position = _pitch_origin(hull_n, 0.0)
+		position = _pitch_origin(end_support0, 0.0)
 		rotation = ground_tangent.angle()
 		_finish_pitch()
 		return
 	pitch = next_pitch
-	var sinp := sin(pitch)
-	var cosp := cos(pitch)
-	var best := 0
-	var best_reach := _pitch_reach(0, sinp, cosp)
-	for i in range(1, hull_n + 2):
-		var r := _pitch_reach(i, sinp, cosp)
-		if r > best_reach + 0.000001:
-			best_reach = r
-			best = i
-	var tail_drive := driven and pitch < PITCH_DRIVE_ANGLE
+	var best := _pitch_best_support(pitch)
+	var tail_drive := driven and rot_in < 0.0 and pitch < PITCH_DRIVE_ANGLE
 	var back_on_wheel := false
 	if best != pitch_support:
-		var was_rear_wheel := pitch_support == hull_n
+		var was_on_wheel := pitch_support >= hull_n
 		_switch_pitch_support(best, pitch)
-		back_on_wheel = best == hull_n
-		if was_rear_wheel and best != hull_n and not tail_drive:
-			# The rear wheel leaves the ground: keep the forward momentum as a short slide.
+		var on_wheel_now := best >= hull_n
+		back_on_wheel = on_wheel_now and not was_on_wheel
+		if was_on_wheel and not on_wheel_now and not tail_drive:
+			# The wheels leave the ground: keep the forward momentum as a short slide.
 			pitch_slide = speed
 			speed = 0.0
-	if pitch_support == hull_n or tail_drive:
+	if best >= hull_n or tail_drive:
 		# Engine, brakes and coasting work as usual. Up to PITCH_DRIVE_ANGLE the tail drags on
 		# the ground while the car keeps driving forward, as in the original.
 		if back_on_wheel:
-			# Back on the rear wheel after rolling on the body: keep the slide momentum.
+			# Back on a wheel after rolling on the body: keep the slide momentum.
 			speed = pitch_slide
 		_apply_drive(delta, throttle)
 		pitch_pivot += ground_tangent * speed * delta
 		pitch_slide = 0.0
 	else:
-		# Rolling on the body: the car keeps sliding, then stops.
+		# Rolling or resting on the body: the car keeps sliding, then stops.
 		if speed != 0.0:
 			pitch_slide = maxf(pitch_slide, speed)
 			speed = 0.0
@@ -483,55 +796,60 @@ func _update_pitching(delta: float, throttle: float, want_jump: bool) -> void:
 		return
 	var next_pos := _pitch_origin(pitch_support, pitch)
 	var next_rot := ground_tangent.angle() - pitch
-	if _pitch_blocked(next_pos, next_rot):
-		# A wall or an obstacle is in the way: the wheelie stalls against it.
-		pitch = old_pitch
-		pitch_pivot = old_pivot
-		pitch_support = old_support
-		ground_normal = old_normal
-		ground_tangent = old_tangent
-		speed = 0.0
-		pitch_slide = 0.0
-		pitch_vel = 0.0
-		if driven:
-			# While the key is held the wheelie stalls; once released, try unrolling onto the wheels.
-			pitch_stalled = 0
-			pitch_roll = -1
-		elif pitch_stalled == 0:
-			# First blocked frame: try the other direction (unroll, or finish the flip away from the wall).
-			pitch_stalled = 1
-			pitch_roll = 1 if pitch_roll == 0 else -pitch_roll
-		else:
-			# The other direction is blocked too: stand back up when there is room, else keep alternating.
-			if _try_stand_up():
-				return
-			pitch_stalled += 1
-			pitch_roll = -pitch_roll if pitch_roll != 0 else 1
-		return
+	var blocker: Variant = _pitch_blocking_probe(next_pos, next_rot)
+	if blocker != null:
+		# The body outline presses into a wall or step: slide the pivot out of the obstacle
+		# (away from its face) so the roll can continue. If there is no way out, the roll
+		# stalls against it; nothing rights the car automatically.
+		var freed := false
+		for _attempt in 3:
+			var slide := _pitch_blocked_shift(blocker)
+			if slide == Vector2.ZERO:
+				break
+			pitch_pivot += slide
+			if not _snap_pitch_pivot():
+				break
+			next_pos = _pitch_origin(pitch_support, pitch)
+			next_rot = ground_tangent.angle() - pitch
+			blocker = _pitch_blocking_probe(next_pos, next_rot)
+			if blocker == null:
+				freed = true
+				break
+		if not freed:
+			pitch = old_pitch
+			pitch_pivot = old_pivot
+			pitch_support = old_support
+			ground_normal = old_normal
+			ground_tangent = old_tangent
+			speed = 0.0
+			pitch_slide = 0.0
+			pitch_vel = 0.0
+			return
 	position = next_pos
 	rotation = next_rot
-	pitch_stalled = 0
 
 
-func _do_jump_from_pitch() -> void:
-	# Jump from a wheelie: keep the current tilt and leave the ground upward.
-	var vel := ground_tangent * (speed + pitch_slide)
-	_reset_pitch()
-	grounded = false
-	air_velocity = vel + Vector2(0.0, -jump_force)
-	angular_vel = 0.0
-	air_spin = 0.0
-
-
-func _leave_ground_from_pitch() -> void:
-	# The ground vanished under the car (pit or ledge): keep spinning in the air.
-	var vel := ground_tangent * (speed + pitch_slide)
+func _launch_from_pitch(vel: Vector2) -> void:
+	# Leave the ground from a wheelie or from the roof: keep the current tilt and spin.
 	var spin := -pitch_vel
 	_reset_pitch()
 	grounded = false
 	air_velocity = vel
 	angular_vel = spin
 	air_spin = 0.0
+
+
+func _do_jump_from_pitch() -> void:
+	_launch_from_pitch(ground_tangent * (speed + pitch_slide) + Vector2(0.0, -jump_force))
+
+
+func _leave_ground_from_pitch() -> void:
+	# The ground vanished under the car (pit or ledge): keep spinning in the air.
+	_launch_from_pitch(ground_tangent * (speed + pitch_slide))
+
+
+func get_air_rotation_speed() -> float:
+	return AIR_ROT_SPEED
 
 
 func _update_air(delta: float, _throttle: float, want_jump: bool = false) -> void:
@@ -541,60 +859,118 @@ func _update_air(delta: float, _throttle: float, want_jump: bool = false) -> voi
 	if air_control:
 		var rot := get_rotate()
 		if absf(rot) > 0.05:
-			angular_vel = rot * AIR_ROT_SPEED
+			angular_vel = rot * get_air_rotation_speed()
+		else:
+			# No rotation key held: stop the gentle balance tilt instead of spinning on.
+			angular_vel = move_toward(angular_vel, 0.0, 40.0 * delta)
 	rotation += angular_vel * delta
 	air_spin += angular_vel * delta
 	if nitro_boost:
-		var nose := Vector2(1.0, 0.0).rotated(rotation) * float(facing)
-		if air_velocity.x < NITRO_AIR_MAX_SPEED:
-			air_velocity += nose * NITRO_AIR_ACCEL * nitro_boost_mult * delta
-			if nose.x > 0.0 and air_velocity.x > NITRO_AIR_MAX_SPEED:
-				air_velocity.x = NITRO_AIR_MAX_SPEED
+		# Thrust along the nose, capped at NITRO_AIR_MAX_SPEED along that direction.
+		var nose := Vector2.RIGHT.rotated(rotation) * float(facing)
+		var along := air_velocity.dot(nose)
+		if along < NITRO_AIR_MAX_SPEED:
+			air_velocity += nose * minf(NITRO_AIR_ACCEL * nitro_boost_mult * delta, NITRO_AIR_MAX_SPEED - along)
 	var motion := air_velocity * delta
-	var col := move_and_collide(motion)
-	if col:
-		var n := col.get_normal()
-		if n.y < -0.5 and air_velocity.y >= 0.0:
-			_land(n, col.get_position())
-			return
-		air_velocity = air_velocity.slide(n) * 0.9
-		var rem := col.get_remainder().slide(n)
-		if rem.length() > 0.001:
-			var col2 := move_and_collide(rem)
-			if col2 and col2.get_normal().y < -0.5 and air_velocity.y >= 0.0:
-				_land(col2.get_normal(), col2.get_position())
-				return
-	# Land on the wheels as soon as the car reaches ground-follow height (the collider
-	# sits higher than the wheels, so waiting for a collider hit would dip the car).
 	if air_velocity.y >= 0.0:
+		# Land on whichever part of the car reaches the ground first (wheels, roof, bumper,
+		# nose or tail) at its current rotation. Nothing snaps the car upright here: the
+		# support geometry decides if it lands on its wheels or stays upside down.
 		var space := get_world_2d().direct_space_state
-		var land_q := PhysicsRayQueryParameters2D.create(position, position + Vector2(0, CHASSIS_HALF_HEIGHT + 2.0), 1)
+		var land_q := PhysicsRayQueryParameters2D.create(position, position + Vector2(0, 260.0), 1)
 		land_q.exclude = [get_rid()]
 		var land_hit := space.intersect_ray(land_q)
 		if not land_hit.is_empty():
-			_land(land_hit.normal, land_hit.position)
-			return
+			var n: Vector2 = land_hit.normal
+			if n.y > 0.0:
+				n = -n
+			if n.y < AIR_FLOOR_NORMAL_Y:
+				var hit_pos: Vector2 = land_hit.position
+				var gpitch := fposmod(_tangent_from_normal(n).angle() - rotation, TAU)
+				if (position - hit_pos).dot(n) <= _pitch_height_at(gpitch) + 0.1:
+					_land(n, hit_pos)
+					return
+	var start_pos := position
+	var col := move_and_collide(motion)
+	if col:
+		var n := col.get_normal()
+		if n.y < AIR_FLOOR_NORMAL_Y:
+			if air_velocity.dot(n) < -1.0:
+				# Rising or falling into an up-facing surface (ground or ramp): touch down.
+				_land(n, col.get_position())
+				return
+			# A corner of the tilted body brushed the ground while moving away from it:
+			# let the jump/flip continue.
+			position = start_pos + motion
+		else:
+			# Wall or ceiling.
+			air_velocity = air_velocity.slide(n) * 0.9
+			var rem := col.get_remainder().slide(n)
+			if rem.length() > 0.001:
+				var col2 := move_and_collide(rem)
+				if col2:
+					var n2 := col2.get_normal()
+					if n2.y < AIR_FLOOR_NORMAL_Y and air_velocity.dot(n2) < -1.0:
+						_land(n2, col2.get_position())
+						return
+					if n2.y >= AIR_FLOOR_NORMAL_Y:
+						air_velocity = air_velocity.slide(n2) * 0.9
 	if position.y > 1900.0:
 		_respawn_from_pit()
 
 
 func _land(n: Vector2, hit_pos: Vector2) -> void:
-	_reset_pitch()
 	if n.y > 0.0:
 		n = -n
+	var impact_vn := -air_velocity.dot(n)
+	var gt := _tangent_from_normal(n)
+	var gpitch := fposmod(gt.angle() - rotation, TAU)
+	var support := _pitch_best_support(gpitch)
+	var sinp := sin(gpitch)
+	var cosp := cos(gpitch)
+	var offx := _pitch_offx(support, sinp, cosp)
+	var reach := _pitch_reach(support, sinp, cosp)
+	_ensure_pitch_probes()
 	grounded = true
 	ground_normal = n
-	ground_tangent = _tangent_from_normal(n)
-	speed = air_velocity.dot(ground_tangent)
+	ground_tangent = gt
+	# Contact point on the ground under the support (wheel, roof, bumper, nose or tail).
+	var contact_x := position.x + gt.x * offx
+	var gy := hit_pos.y - n.x * (contact_x - hit_pos.x) / n.y
+	pitch_pivot = Vector2(contact_x, gy)
+	# Angular velocity becomes rolling velocity: rotation = tangent angle - pitch.
+	pitch_vel = -angular_vel
+	pitch_slide = 0.0
+	speed = air_velocity.dot(gt)
 	air_velocity = Vector2.ZERO
 	angular_vel = 0.0
 	air_spin = 0.0
-	rotation = ground_tangent.angle()
-	# Use the ground point under the car centre: on angled landings the collider
-	# contact point can be far ahead or behind the centre.
-	var gy := hit_pos.y - n.x * (position.x - hit_pos.x) / n.y
-	position = Vector2(position.x, gy - CHASSIS_HALF_HEIGHT)
-	last_safe_pos = position
+	rotation = gt.angle()
+	if gpitch < 0.2 or gpitch > TAU - 0.2:
+		# Landing on the edge of a platform: the lowest support can hang over the gap while
+		# the ground under the car centre is solid. Land flat on the wheels under the centre
+		# instead of bouncing between the air and the pitch state.
+		var space := get_world_2d().direct_space_state
+		var pq := PhysicsRayQueryParameters2D.create(pitch_pivot + Vector2(0, -26.0), pitch_pivot + Vector2(0, 60.0), 1)
+		pq.exclude = [get_rid()]
+		if space.intersect_ray(pq).is_empty():
+			_reset_pitch()
+			var fq := PhysicsRayQueryParameters2D.create(position + Vector2(0, -60.0), position + Vector2(0, 100.0), 1)
+			fq.exclude = [get_rid()]
+			var fhit := space.intersect_ray(fq)
+			if not fhit.is_empty() and fhit.normal.y < -0.5:
+				position = Vector2(position.x, fhit.position.y - CHASSIS_HALF_HEIGHT)
+			return
+	pitch = gpitch
+	pitch_support = support
+	pitching = true
+	position = _pitch_origin(support, gpitch)
+	rotation = gt.angle() - gpitch
+	if support < pitch_hull.size() and impact_vn > 60.0:
+		# The body (bumper, side or roof), not a wheel, took the landing.
+		body_crash.emit(impact_vn)
+	# Not recorded as a safe respawn point yet: the car may have landed on its bumper, side
+	# or roof. _finish_pitch() records it once the car is upright on its wheels again.
 
 
 func _respawn_from_pit() -> void:
@@ -610,17 +986,22 @@ func _respawn_from_pit() -> void:
 
 
 func _do_jump() -> void:
-	if grounded:
-		grounded = false
-		air_velocity = ground_tangent * speed + Vector2(0, -jump_force)
-		angular_vel = 0.0
-		air_spin = 0.0
-	else:
-		# The original jump impulse can be applied again in mid-air once the cooldown is over.
-		air_velocity.y -= jump_force
+	if pitching:
+		# Jump from a wheelie or from the roof (e.g. enemy cars): keep the current tilt/spin.
+		_do_jump_from_pitch()
+		return
+	grounded = false
+	air_velocity = ground_tangent * speed + Vector2(0, -jump_force)
+	angular_vel = 0.0
+	air_spin = 0.0
 
 
 func bounce(force: float) -> void:
+	if pitching:
+		# Bounce from a wheelie or from the roof: keep the current orientation and spin.
+		var vel := ground_tangent * (speed + pitch_slide)
+		_launch_from_pitch(Vector2(vel.x * 1.05, -force))
+		return
 	_reset_pitch()
 	rotation = ground_tangent.angle()
 	grounded = false
@@ -631,11 +1012,49 @@ func bounce(force: float) -> void:
 
 func _update_visuals(delta: float) -> void:
 	var vx := speed if grounded else air_velocity.x
-	wheel_spin += vx * delta / WHEEL_RADIUS
-	for w in wheel_sprites:
-		w.rotation = wheel_spin
+	for i in range(wheel_sprites.size()):
+		var w: Sprite2D = wheel_sprites[i]
+		# Every wheel rolls at its own radius (v / r, like the original wheel bodies) and the
+		# spin follows the mirror of a car facing left, so the wheels always roll forward.
+		var radius := maxf(_pitch_wheel_support(i).z, 1.0)
+		w.rotation = wrapf(w.rotation + vx * delta / radius * float(facing), -PI, PI)
+	gun_kick = move_toward(gun_kick, 0.0, 90.0 * delta)
 	if visual_root:
 		visual_root.scale.x = float(facing)
+	_apply_gun_pose()
+
+
+func _apply_gun_pose() -> void:
+	if gun_sprite != null:
+		gun_sprite.position = gun_base_pos * body_scale - Vector2(gun_kick, 0.0).rotated(gun_sprite.rotation)
+	if visual_root:
+		visual_root.position.x = -gun_kick * 0.12 * float(facing)
+
+
+func kick_gun(amount: float) -> void:
+	gun_kick = maxf(gun_kick, amount)
+	_apply_gun_pose()
+
+
+func get_gun_direction() -> Vector2:
+	if gun_sprite == null:
+		return Vector2(facing, 0.0).rotated(global_rotation)
+	var d := gun_sprite.global_transform.x
+	if d.length_squared() < 0.0001:
+		return Vector2(facing, 0.0).rotated(global_rotation)
+	return d.normalized()
+
+
+func get_visual_center() -> Vector2:
+	if visual_root == null:
+		return global_position
+	return to_global(Vector2(0.0, visual_root.position.y))
+
+
+func get_muzzle_position() -> Vector2:
+	if gun_sprite == null:
+		return global_position + Vector2(0, -30)
+	return gun_sprite.global_position + get_gun_direction() * 30.0 * body_scale
 
 
 func aim_gun_at(target: Vector2) -> void:
@@ -647,3 +1066,4 @@ func aim_gun_at(target: Vector2) -> void:
 	var ang := local_dir.angle()
 	gun_sprite.rotation = ang
 	gun_sprite.flip_v = local_dir.x < 0.0
+	_apply_gun_pose()

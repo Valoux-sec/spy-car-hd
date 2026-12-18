@@ -115,6 +115,15 @@ def extract_frame(atlas_name, frame_name, dst, factor=2):
     im.save(dst, optimize=True)
 
 
+def _slim_decor(d):
+    # Water blocks are sized by width/height (the other decor sprites use their 2x texture).
+    out = {k: d.get(k) for k in ("type", "x", "y", "rotation", "scaleX", "scaleY")}
+    if d.get("type") == "water":
+        out["width"] = d.get("width")
+        out["height"] = d.get("height")
+    return out
+
+
 def prepare_levels():
     out_dir = os.path.join(A, "data", "levels")
     ensure(out_dir)
@@ -132,8 +141,8 @@ def prepare_levels():
             "finish_x": finish,
             "tiles": {"count": count, "start_x": sx, "start_y": sy, "scale": 0.8},
             "ground": raw.get("ground", []),
-            "decor": [{k: d.get(k) for k in ("type", "x", "y", "rotation", "scaleX", "scaleY")} for d in raw.get("decor", [])],
-            "decor2": [{k: d.get(k) for k in ("type", "x", "y", "rotation", "scaleX", "scaleY")} for d in raw.get("decor2", [])],
+            "decor": [_slim_decor(d) for d in raw.get("decor", [])],
+            "decor2": [_slim_decor(d) for d in raw.get("decor2", [])],
             "objects": [{k: o.get(k) for k in ("type", "x", "y", "rotation", "width", "height", "scaleX", "scaleY")} for o in raw.get("objects", [])],
         }
         map_fixes.apply_level_fixes(n, slim)
@@ -201,8 +210,66 @@ def prepare_vehicles():
     }
     for name, rel in m.items():
         upscale(os.path.join(img, rel), os.path.join(out, name + ".png"), 3)
+    # Original damage overlays: _002 (darkened wreck, shown below 30% health) and _003 (visible cracks, shown below 70% health).
+    dmg = {
+        "spycar_red": ("cars/spy_car/spycar/red_car/red_car_002.png", "cars/spy_car/spycar/red_car/red_car_003.png"),
+        "spycar_blue": ("cars/spy_car/spycar/blue_car/blue_car_002.png", "cars/spy_car/spycar/blue_car/blue_car_003.png"),
+        "spycar_black": ("cars/spy_car/spycar/black_car/black_car_002.png", "cars/spy_car/spycar/black_car/black_car_003.png"),
+        "spycar_pink": ("cars/spy_car/spycar/pink_car/pink_car_002.png", "cars/spy_car/spycar/pink_car/pink_car_003.png"),
+        "spycar_super": ("cars/spy_car/spycar/supercar/supercar_002.png", "cars/spy_car/spycar/supercar/supercar_003.png"),
+        "lambo": ("cars/lamborgini/lambor/lambor_002.png", "cars/lamborgini/lambor/lambor_003.png"),
+        "bike1": ("cars/bike/orange/bike_orange_002.png", None),
+        "bike2": ("cars/bike/violet/bike_violet_002.png", None),
+        "police": ("cars/police/police/police_002.png", "cars/police/police/police_003.png"),
+        "mustang1": ("cars/mustang_1/mustang_01/mustang_01_002.png", "cars/mustang_1/mustang_01/mustang_01_003.png"),
+        "mustang1a": ("cars/mustang_1/mustang_01a/mustang_01a_002.png", "cars/mustang_1/mustang_01a/mustang_01a_003.png"),
+        "mustang2": ("cars/mustang_2/mustang_2/mustang_2_002.png", "cars/mustang_2/mustang_2/mustang_2_003.png"),
+        "humvy1": ("cars/humvy/humvy_01/humvy_01_02.png", "cars/humvy/humvy_01/humvy_01_03.png"),
+        "humvy2": ("cars/humvy/humvy_02/humvy_02_02.png", "cars/humvy/humvy_02/humvy_02_03.png"),
+    }
+    dmg_out = os.path.join(out, "damage")
+    ensure(dmg_out)
+    for name, (light_rel, heavy_rel) in dmg.items():
+        upscale(os.path.join(img, light_rel), os.path.join(dmg_out, name + "_dmg1.png"), 3)
+        if heavy_rel is not None:
+            upscale(os.path.join(img, heavy_rel), os.path.join(dmg_out, name + "_dmg2.png"), 3)
     extract_frame("heliocopter", "heliochopter_001", os.path.join(out, "heli.png"), 3)
     extract_frame("heliocopter", "chops_01_001", os.path.join(out, "heli_rotor.png"), 3)
+
+
+def prepare_scraps():
+    # Car parts (sc_* template children) that fly out when an enemy car breaks.
+    out = os.path.join(A, "sprites", "scraps")
+    ensure(out)
+    m = {
+        "bike_part_01": "cars/bike/bike_part_01.png",
+        "bike_part_02": "cars/bike/bike_part_02.png",
+        "bike_part_05": "cars/bike/bike_part_05.png",
+        "bike_head_01": "cars/bike/head_01.png",
+        "bike_head_02": "cars/bike/head_02.png",
+        "bike_wheel": "cars/bike/wheel.png",
+        "lambo_weapon": "cars/lamborgini/weapon.png",
+        "lambo_wheel": "cars/lamborgini/wheel.png",
+        "police_part_01": "cars/police/police_part_01.png",
+        "police_part_02": "cars/police/police_part_02.png",
+        "police_part_03": "cars/police/police_part_03.png",
+        "police_wheel": "cars/police/wheel_police.png",
+        "mustang1_part_01": "cars/mustang_1/mustang_part_01.png",
+        "mustang1_part_02": "cars/mustang_1/mustang_part_02.png",
+        "mustang1_part_03": "cars/mustang_1/mustang_part_03.png",
+        "mustang1_wheel": "cars/mustang_1/wheel.png",
+        "mustang2_part_01": "cars/mustang_2/mustang_part_01.png",
+        "mustang2_part_02": "cars/mustang_2/mustang_part_02.png",
+        "mustang2_part_03": "cars/mustang_2/mustang_part_03.png",
+        "mustang2_wheel": "cars/mustang_2/wheel.png",
+        "humvy_part_001": "cars/humvy/ham_part_001.png",
+        "humvy_part_002": "cars/humvy/ham_part_002.png",
+        "humvy_part_003": "cars/humvy/ham_part_003.png",
+        "humvy_part_004": "cars/humvy/ham_part_004.png",
+        "humvy_wheel": "cars/humvy/wheel.png",
+    }
+    for name, rel in m.items():
+        upscale(os.path.join(GAME, "images", rel), os.path.join(out, name + ".png"), 3)
 
 
 def prepare_pickups():
@@ -360,6 +427,7 @@ if __name__ == "__main__":
     prepare_levels()
     prepare_ground()
     prepare_vehicles()
+    prepare_scraps()
     prepare_pickups()
     prepare_props()
     prepare_decor()

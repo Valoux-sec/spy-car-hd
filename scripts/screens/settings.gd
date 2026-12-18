@@ -60,6 +60,7 @@ func _ready() -> void:
 	ms.custom_minimum_size = Vector2(360, 40)
 	ms.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ms.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	UI.style_slider(ms)
 	music_row.add_child(ms)
 	_music_pct = UI.label("%d%%" % int(round(float(GameData.data.music) * 100.0)), 26, UI.COL_CYAN, 700)
 	_music_pct.custom_minimum_size = Vector2(72, 0)
@@ -88,6 +89,7 @@ func _ready() -> void:
 	ss.custom_minimum_size = Vector2(360, 40)
 	ss.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ss.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	UI.style_slider(ss)
 	sfx_row.add_child(ss)
 	_sfx_pct = UI.label("%d%%" % int(round(float(GameData.data.sfx) * 100.0)), 26, UI.COL_CYAN, 700)
 	_sfx_pct.custom_minimum_size = Vector2(72, 0)

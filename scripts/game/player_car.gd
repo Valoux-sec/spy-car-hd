@@ -11,11 +11,20 @@ signal shot_fired(pos: Vector2, dir: Vector2)
 signal rocket_fired(pos: Vector2, dir: Vector2)
 signal hit_taken(amount: float)
 
-const BASE_ACCEL := 590.0
-const BASE_MAX_SPEED := 230.0
-const REVERSE_MULT := 2.03
+const REVERSE_MULT := 0.45
+# Braking stops the car hard first, then a short hold starts a slow reverse.
+const BRAKE_DECEL := 850.0
+const REVERSE_HOLD_DELAY := 0.2
 const JUMP_COOLDOWN := 0.85
 const NITRO_DRAIN := 30.0
+# The rotation key gives a full backflip in a normal jump (gas/brake keep the gentle balance tilt).
+const FLIP_AIR_ROT_SPEED := 7.5
+# Finish line: the car coasts to a stop behind the line instead of freezing on the spot.
+# The deceleration comes from the speed at the line and the distance left to the stop point,
+# so the stop stays short (before the end of the road) and progressive.
+const FINISH_COAST_DIST := 430.0
+const FINISH_COAST_MIN_DECEL := 170.0
+const FINISH_COAST_MAX_DECEL := 700.0
 
 var hp := 100.0
 var max_hp := 100.0
@@ -26,7 +35,7 @@ var gun_damage := 9.0
 var fire_interval := 0.2
 var gun_timer := 0.0
 var rocket_cooldown := 0.0
-var invuln_timer := 0.0
+var blink_timer := 0.0
 var jump_cooldown := 0.0
 var nitro_active := false
 var nitro_used_total := 0.0
@@ -37,23 +46,35 @@ var _was_nitro := false
 var aim_target: Variant = null
 var touch: Dictionary = {}
 var autopilot := false
+# Race missions (10-12): drive the racer chosen in the vehicle screen.
+var race_vehicle := false
+# Set at the finish line: the car keeps rolling and slows down behind the line.
+var finish_coast := false
+var _finish_left := 0.0
 
 var _gas := false
+var _brake_held := false
 var _throttle := 0.0
 var _jump_pressed := false
 var _rocket_pressed := false
 var _nitro_key := false
 var _rotate_key := false
+var _was_rotate_key := false
 var _rotate := 0.0
 var _prev_jump := false
 var _prev_rocket := false
-var _auto_jump := false
-var _autopilot_stuck := 0.0
 var _autopilot_jump_cd := 0.0
+var _autopilot_pitch_last := 0.0
+var _autopilot_pitch_stall := 0.0
+var _autopilot_stall_jumps := 0
+var _autopilot_reverse_roll := 0.0
+var _autopilot_reverse := 0.0
+var _autopilot_stuck_cycles := 0
 var _auto_check := 0.0
 var _auto_last_x := 0.0
 var _auto_stuck_count := 0
 var _last_nitro_int := -1
+var _reverse_hold := 0.0
 var _flame: CPUParticles2D
 var _engine_mult := 1.0
 var _nitro_mult := 1.0
@@ -71,9 +92,31 @@ func _ready() -> void:
 	cs.shape = rect
 	cs.position = Vector2(0, -2)
 	add_child(cs)
-	setup_visuals(GameData.get_body_texture(), GameData.get_gun_texture(), UI.tex("res://assets/sprites/vehicles/spycar_wheel.png"))
-	if str(GameData.data.paint) == "super":
-		pitch_hull = PITCH_HULL_SUPER
+	# Race missions: the chosen racer only changes the look (body, wheels, gun, outline),
+	# the physics, health and upgrades stay those of the Spy Car.
+	var vid := GameData.get_race_vehicle() if race_vehicle else ""
+	if vid != "":
+		var body_key := str(GameData.VEHICLES[vid].body)
+		pitch_hull = CarBase.hull_for(body_key)
+		var hull_half_w := 0.0
+		for p in pitch_hull:
+			hull_half_w = maxf(hull_half_w, absf((p as Vector2).x))
+		rect.size.x = maxf(hull_half_w * 2.0, 90.0)
+		setup_visuals(GameData.vehicle_texture(vid, "body"), GameData.vehicle_texture(vid, "gun"), GameData.vehicle_texture(vid, "wheel"))
+		var dmg1 := GameData.vehicle_texture(vid, "dmg1")
+		var dmg2 := GameData.vehicle_texture(vid, "dmg2")
+		if dmg2 == null:
+			setup_damage_visuals(null, dmg1)
+		else:
+			setup_damage_visuals(dmg1, dmg2)
+	else:
+		if str(GameData.data.paint) == "super":
+			pitch_hull = PITCH_HULL_SUPER
+		setup_visuals(GameData.get_body_texture(), GameData.get_gun_texture(), UI.tex("res://assets/sprites/vehicles/spycar_wheel.png"))
+		var paint_name := "spycar_" + str(GameData.data.paint)
+		setup_damage_visuals(
+			UI.tex("res://assets/sprites/vehicles/damage/%s_dmg1.png" % paint_name),
+			UI.tex("res://assets/sprites/vehicles/damage/%s_dmg2.png" % paint_name))
 	max_hp = GameData.get_max_health()
 	hp = max_hp
 	max_nitro = GameData.get_nitro_max()
@@ -83,15 +126,20 @@ func _ready() -> void:
 	fire_interval = GameData.get_gun_interval()
 	_engine_mult = GameData.get_engine_mult()
 	_nitro_mult = GameData.get_nitro_mult()
+	grip_mult = GameData.get_grip_mult()
 	engine_accel = BASE_ACCEL * _engine_mult
 	max_speed = BASE_MAX_SPEED * _engine_mult
 	_build_flame()
 	fell_in_pit.connect(_on_fell_in_pit)
+	body_crash.connect(_on_body_crash)
 
 
 func _build_flame() -> void:
 	_flame = CPUParticles2D.new()
-	_flame.position = Vector2(-84, 8)
+	var exhaust_x := -84.0
+	for p in pitch_hull:
+		exhaust_x = minf(exhaust_x, (p as Vector2).x - 2.0)
+	_flame.position = Vector2(exhaust_x, 8.0 + visual_root.position.y)
 	_flame.amount = 22
 	_flame.lifetime = 0.32
 	_flame.local_coords = false
@@ -113,6 +161,18 @@ func _build_flame() -> void:
 
 
 func _read_inputs(delta: float) -> void:
+	if finish_coast:
+		# After the finish line the driver has no control any more: no gas, brake, jump,
+		# rotation, nitro, rocket or autopilot, only the coast to a stop.
+		_gas = false
+		_brake_held = false
+		_throttle = 0.0
+		_rotate = 0.0
+		_rotate_key = false
+		_jump_pressed = false
+		_rocket_pressed = false
+		_nitro_key = false
+		return
 	var gas := Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT)
 	var brake := Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT)
 	var jump_key := Input.is_key_pressed(KEY_SPACE) or Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP)
@@ -122,17 +182,76 @@ func _read_inputs(delta: float) -> void:
 	if not touch.is_empty():
 		gas = gas or bool(touch.get("gas", false))
 		brake = brake or bool(touch.get("brake", false))
+		if bool(touch.get("turbo", false)):
+			# TURBO is the far-left touch button: it accelerates and burns nitro at once,
+			# as if GAZ and NITRO were pressed together (nitro sets gas below).
+			nitro_key = true
+		if bool(touch.get("rotate", false)):
+			rotate_key = true
 		jump_key = jump_key or bool(touch.get("jump", false))
 		nitro_key = nitro_key or bool(touch.get("nitro", false))
-		rotate_key = rotate_key or bool(touch.get("rotate", false))
 		if bool(touch.get("rocket_pressed", false)):
 			rocket_key = true
 			touch["rocket_pressed"] = false
-	if autopilot:
+	# Turbo = gas + nitro: X/Shift (or TURBO on touch) drives forward in turbo. Without gas
+	# and without brake the car stays put and brakes (wheels locked, as in the original).
+	if nitro_key and not brake:
 		gas = true
-		brake = false
+	# Holding jump in the air launches the backflip (Space/W/↑, R or touch SAUT/CABRER).
+	if jump_key and not grounded:
+		rotate_key = true
+	if autopilot:
+		# Autopilot drives on the ground only. In the air it levels the car with the gentle
+		# rotation keys; on its roof or tilted it rolls itself back onto its wheels with the
+		# rotation/brake keys (the game never rights the player car automatically).
 		rotate_key = false
 		nitro_key = nitro > 25.0
+		gas = false
+		brake = false
+		_autopilot_reverse_roll = maxf(0.0, _autopilot_reverse_roll - delta)
+		_autopilot_reverse = maxf(0.0, _autopilot_reverse - delta)
+		if not grounded:
+			# Level the car in the air: gas pitches the nose down, brake pitches it up.
+			if rotation > 0.06:
+				brake = true
+			elif rotation < -0.06:
+				gas = true
+		elif pitching:
+			if pitch > 1.5:
+				# On the roof: the rotation key rolls backward; after repeated stalls the
+				# timer makes brake roll the car forward back onto its wheels.
+				if _autopilot_reverse_roll > 0.0:
+					brake = true
+				else:
+					rotate_key = true
+		elif _autopilot_reverse > 0.0:
+			# Wedged against a ledge or under a low wall: back up before trying again.
+			brake = true
+		else:
+			gas = true
+		if pitching:
+			# A roll that stalls against a step gets a small jump; if it stalls again, the
+			# next pass rolls forward (brake) back onto the wheels.
+			if _autopilot_reverse_roll > 0.0:
+				_autopilot_pitch_stall = 0.0
+				_autopilot_stall_jumps = 0
+			elif absf(pitch - _autopilot_pitch_last) < 0.004:
+				_autopilot_pitch_stall += delta
+			else:
+				_autopilot_pitch_stall = 0.0
+			_autopilot_pitch_last = pitch
+			if _autopilot_pitch_stall > 0.45:
+				_autopilot_pitch_stall = 0.0
+				if _autopilot_stall_jumps >= 1:
+					_autopilot_reverse_roll = 1.6
+					_autopilot_stall_jumps = 0
+				else:
+					_autopilot_stall_jumps += 1
+					jump_key = true
+		else:
+			_autopilot_pitch_stall = 0.0
+			_autopilot_pitch_last = 0.0
+			_autopilot_stall_jumps = 0
 		_autopilot_jump_cd -= delta
 		_auto_check -= delta
 		if _auto_check <= 0.0:
@@ -140,19 +259,27 @@ func _read_inputs(delta: float) -> void:
 			if absf(global_position.x - _auto_last_x) < 14.0:
 				_auto_stuck_count += 1
 				if _auto_stuck_count >= 2 and _autopilot_jump_cd <= 0.0:
-					_auto_jump = true
+					_autopilot_stuck_cycles += 1
+					if _autopilot_stuck_cycles >= 3:
+						_autopilot_reverse = 1.1
+						_autopilot_stuck_cycles = 0
+					elif not pitching:
+						jump_key = true
 					_autopilot_jump_cd = 0.9
 					_auto_stuck_count = 0
 			else:
 				_auto_stuck_count = 0
+				_autopilot_stuck_cycles = 0
 			_auto_last_x = global_position.x
-		if _auto_jump:
-			jump_key = true
-			_auto_jump = false
 	_gas = gas
+	_brake_held = brake
 	_throttle = (1.0 if gas else 0.0) - (1.0 if brake else 0.0)
-	# Air rotation: gas tilts the nose down, brake or the rotation key tilts it up.
-	_rotate = (1.0 if gas else 0.0) - (1.0 if (brake or rotate_key) else 0.0)
+	# Air rotation: the rotation key always tilts the nose up so the car can flip backward
+	# even while accelerating; otherwise gas tilts the nose down and brake tilts it up.
+	if rotate_key:
+		_rotate = -1.0
+	else:
+		_rotate = (1.0 if gas else 0.0) - (1.0 if brake else 0.0)
 	_rotate_key = rotate_key
 	_jump_pressed = jump_key and not _prev_jump
 	_prev_jump = jump_key
@@ -169,16 +296,80 @@ func get_rotate() -> float:
 	return _rotate
 
 
+func get_air_rotation_speed() -> float:
+	return FLIP_AIR_ROT_SPEED if _rotate_key else super.get_air_rotation_speed()
+
+
 func get_pitch() -> float:
-	return -1.0 if _rotate_key else 0.0
+	if _rotate_key:
+		return -1.0
+	if pitching and _brake_held and not _gas:
+		# While tilted or upside down, the brake key rotates the car forward (nose down)
+		# so the player can roll it back onto its wheels; nothing rights it automatically.
+		return 1.0
+	return 0.0
 
 
 func consume_jump() -> bool:
 	if _jump_pressed and jump_cooldown <= 0.0:
 		jump_cooldown = JUMP_COOLDOWN
+		_reverse_hold = 0.0
 		Audio.play_sfx("jump", -5.0, randf_range(0.95, 1.1))
 		return true
 	return false
+
+
+func _finish_decel(v: float) -> float:
+	# Constant deceleration for the current speed and the distance left to the stop point
+	# (v² / 2d): the car slows down smoothly and stops at the planned point.
+	return clampf(v * v / (2.0 * maxf(_finish_left, 30.0)), FINISH_COAST_MIN_DECEL, FINISH_COAST_MAX_DECEL)
+
+
+func _apply_drive(delta: float, throttle: float) -> void:
+	if finish_coast:
+		speed = move_toward(speed, 0.0, _finish_decel(absf(speed)) * delta)
+		return
+	var grip := brake_grip()
+	if throttle > 0.0:
+		_reverse_hold = 0.0
+		super._apply_drive(delta, throttle)
+		return
+	if throttle == 0.0:
+		# No gas and no brake: the wheels lock and brake the car to a stop (original behavior).
+		_reverse_hold = 0.0
+		speed = move_toward(speed, 0.0, BRAKE_DECEL * grip * delta)
+		return
+	if speed > 0.0:
+		# Brake hard down to a full stop; reverse never engages in the same phase.
+		speed = move_toward(speed, 0.0, BRAKE_DECEL * grip * delta)
+		_reverse_hold = 0.0
+		return
+	if _reverse_hold < REVERSE_HOLD_DELAY and speed > -1.0:
+		# Short hold at standstill before reverse engages.
+		_reverse_hold += delta
+		speed = 0.0
+		return
+	super._apply_drive(delta, throttle)
+
+
+func _land(n: Vector2, hit_pos: Vector2) -> void:
+	_reverse_hold = 0.0
+	super._land(n, hit_pos)
+
+
+func _update_air(delta: float, throttle: float, want_jump: bool = false) -> void:
+	if finish_coast:
+		# In the air the coast also slows the horizontal speed (same v² / 2d deceleration), so
+		# a jump or a nitro jump over the line lands and stops within the coast distance.
+		air_velocity.x = move_toward(air_velocity.x, 0.0, _finish_decel(absf(air_velocity.x)) * delta)
+	super._update_air(delta, throttle, want_jump)
+
+
+func start_finish_coast() -> void:
+	# Called when the car crosses the finish line: the car keeps its speed and coasts to a
+	# stop behind the line (see _apply_drive and _update_air), then freezes under the panel.
+	finish_coast = true
+	_finish_left = FINISH_COAST_DIST
 
 
 func _physics_process(delta: float) -> void:
@@ -188,7 +379,18 @@ func _physics_process(delta: float) -> void:
 	_update_nitro(delta)
 	ice_timer = maxf(0.0, ice_timer - delta)
 	slippery = ice_timer > 0.0
+	var coast_x := global_position.x
 	super._physics_process(delta)
+	if finish_coast:
+		_finish_left = maxf(0.0, _finish_left - absf(global_position.x - coast_x))
+		if grounded and not pitching and absf(speed) < 2.0:
+			speed = 0.0
+			finish_coast = false
+			set_physics_process(false)
+	if not grounded and _was_rotate_key and not _rotate_key and absf(_rotate) <= 0.05:
+		# Releasing the rotation key stops the fast backflip instead of spinning on to landing.
+		angular_vel = 0.0
+	_was_rotate_key = _rotate_key
 	if not grounded and absf(air_spin) >= TAU:
 		# Like the original: a full flip in the air restores some nitro.
 		var flips := int(absf(air_spin) / TAU)
@@ -198,7 +400,9 @@ func _physics_process(delta: float) -> void:
 
 
 func _update_nitro(delta: float) -> void:
-	nitro_active = _nitro_key and nitro > 0.0 and not dead
+	# Nitro only burns while driving forward (gas/turbo) or in the air: braking or coasting on
+	# the ground never drains it. In the air without brake it pushes the car along its nose.
+	nitro_active = _nitro_key and nitro > 0.0 and not dead and (_throttle > 0.0 or (not grounded and not _brake_held))
 	nitro_boost = nitro_active
 	nitro_boost_mult = _nitro_mult
 	if nitro_active:
@@ -219,20 +423,21 @@ func _update_nitro(delta: float) -> void:
 func _update_combat(delta: float) -> void:
 	gun_timer = maxf(0.0, gun_timer - delta)
 	rocket_cooldown = maxf(0.0, rocket_cooldown - delta)
-	invuln_timer = maxf(0.0, invuln_timer - delta)
+	blink_timer = maxf(0.0, blink_timer - delta)
 	jump_cooldown = maxf(0.0, jump_cooldown - delta)
-	if invuln_timer > 0.0:
-		body_sprite.modulate = Color(1, 1, 1, 0.55 + 0.45 * absf(sin(invuln_timer * 34.0)))
+	if blink_timer > 0.0:
+		body_sprite.modulate = Color(1, 1, 1, 0.55 + 0.45 * absf(sin(blink_timer * 34.0)))
 	elif body_sprite.modulate != Color.WHITE:
 		body_sprite.modulate = Color.WHITE
 	if aim_target != null and aim_target is Vector2:
 		var tpos: Vector2 = aim_target
 		aim_gun_at(tpos)
-		var gpos := gun_sprite.global_position + Vector2(30, 0).rotated(gun_sprite.global_rotation)
+		var gpos := get_muzzle_position()
 		var dir := (tpos - gpos).normalized()
 		if gun_timer <= 0.0 and gpos.distance_to(tpos) < 700.0:
 			gun_timer = fire_interval
 			dir = dir.rotated(randf_range(-0.035, 0.035))
+			kick_gun(3.5)
 			shot_fired.emit(gpos, dir)
 			Audio.play_sfx("gun", -9.0, randf_range(0.94, 1.08))
 	elif gun_sprite:
@@ -242,31 +447,44 @@ func _update_combat(delta: float) -> void:
 		rockets -= 1
 		rockets_fired += 1
 		rocket_cooldown = 0.9
-		var rdir := Vector2(1, -0.22).normalized()
+		var rpos := visual_root.to_global(Vector2(74, -16))
+		var rdir := Vector2(facing, -0.22).normalized().rotated(rotation)
 		if aim_target != null and aim_target is Vector2:
-			rdir = ((aim_target as Vector2) - global_position).normalized()
-		var rpos := global_position + Vector2(74, -16)
+			rdir = ((aim_target as Vector2) - rpos).normalized()
+		kick_gun(9.0)
 		rocket_fired.emit(rpos, rdir)
 		rockets_changed.emit(rockets)
 		Audio.play_sfx("rocket", -3.0)
 
 
-func take_damage(amount: float, from_pos: Vector2 = Vector2.ZERO) -> void:
-	if dead or invuln_timer > 0.0:
+func take_damage(amount: float, from_pos: Vector2 = Vector2.ZERO, knockback: bool = true) -> void:
+	# The original has no invulnerability after a hit: every hit counts. blink_timer only
+	# drives the short hit flash.
+	if dead:
 		return
 	hp = maxf(0.0, hp - amount)
-	invuln_timer = 0.45
+	_update_damage_visuals()
+	blink_timer = 0.25
 	health_changed.emit(hp, max_hp)
 	hit_taken.emit(amount)
-	var dir := signf(position.x - from_pos.x)
-	if dir == 0.0:
-		dir = -1.0
-	if grounded:
-		speed += dir * 57.0
-	else:
-		air_velocity += Vector2(dir * 48.0, -31.0)
+	if knockback:
+		var dir := signf(position.x - from_pos.x)
+		if dir == 0.0:
+			dir = -1.0
+		if grounded:
+			speed += dir * 57.0
+		else:
+			air_velocity += Vector2(dir * 48.0, -31.0)
 	if hp <= 0.0:
 		_die()
+
+
+func _on_body_crash(impact_speed: float) -> void:
+	take_damage(impact_speed * BODY_CRASH_DAMAGE, global_position, false)
+
+
+func _update_damage_visuals() -> void:
+	set_damage_fraction(hp / maxf(max_hp, 1.0))
 
 
 func _die() -> void:
@@ -285,8 +503,10 @@ func _die() -> void:
 func _on_fell_in_pit() -> void:
 	if dead:
 		return
+	_reverse_hold = 0.0
 	hp = maxf(0.0, hp - 15.0)
-	invuln_timer = 0.6
+	_update_damage_visuals()
+	blink_timer = 0.4
 	health_changed.emit(hp, max_hp)
 	hit_taken.emit(15.0)
 	if hp <= 0.0:
@@ -297,6 +517,7 @@ func heal(amount: float) -> void:
 	if dead:
 		return
 	hp = minf(max_hp, hp + amount)
+	_update_damage_visuals()
 	health_changed.emit(hp, max_hp)
 
 

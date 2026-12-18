@@ -120,6 +120,12 @@ func show_screen(screen_name: String, params: Dictionary = {}) -> void:
 			s = MainMenu.new()
 		"levels":
 			s = LevelSelect.new()
+		"choose_car":
+			# Loaded by path so the screen also works before the editor rescans the class cache.
+			var cc = load("res://scripts/screens/choose_car.gd").new()
+			var lv := int(params.get("level", 10))
+			cc.level_id = 0 if lv <= 0 else clampi(lv, 10, 12)
+			s = cc
 		"garage":
 			s = Garage.new()
 		"shop":

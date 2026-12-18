@@ -3,7 +3,7 @@ extends CarBase
 ## Enemy vehicle (AI driver, optional shooter, optional racer).
 
 signal destroyed(enemy)
-signal shot_fired(pos: Vector2, dir: Vector2, dmg: float)
+signal shot_fired(pos: Vector2, dir: Vector2, dmg: float, heavy: bool)
 
 var enemy_type := "Car_Bike1"
 var hp := 40.0
@@ -28,7 +28,7 @@ var _jump_cd := 0.0
 var _throttle := 0.0
 
 
-func setup(type_name: String, def: Dictionary, body_tex: Texture2D, gun_tex: Texture2D, wheel_tex: Texture2D, scale_factor: float = 1.0) -> void:
+func setup(type_name: String, def: Dictionary, body_tex: Texture2D, gun_tex: Texture2D, wheel_tex: Texture2D, scale_factor: float = 1.0, light_dmg_tex: Texture2D = null, heavy_dmg_tex: Texture2D = null) -> void:
 	enemy_type = type_name
 	collision_layer = 4
 	collision_mask = 1
@@ -43,19 +43,26 @@ func setup(type_name: String, def: Dictionary, body_tex: Texture2D, gun_tex: Tex
 	cs.position = Vector2(0, -2)
 	add_child(cs)
 	setup_visuals(body_tex, gun_tex, wheel_tex, scale_factor)
+	setup_damage_visuals(light_dmg_tex, heavy_dmg_tex)
 	hp = float(def.get("hp", 50.0))
 	max_hp = hp
 	reward = int(def.get("reward", 25))
 	shooter = bool(def.get("shooter", false))
 	ram_damage = float(def.get("ram", 10.0))
-	engine_accel = float(def.get("accel", 590.0))
-	max_speed = float(def.get("max_speed", 230.0))
+	engine_accel = float(def.get("accel", BASE_ACCEL))
+	max_speed = float(def.get("max_speed", BASE_MAX_SPEED))
 	hit_radius = float(def.get("hit_radius", 60.0))
 	shoot_interval = float(def.get("shoot_interval", 1.8))
 	bullet_damage = float(def.get("bullet_damage", 8.0))
 	if not shooter and gun_sprite:
 		gun_sprite.visible = false
+	body_crash.connect(_on_body_crash)
 	active = false
+
+
+func _on_body_crash(impact_speed: float) -> void:
+	# Original: any car body hitting the ground costs hit(0.5 * impulse), like the player's.
+	take_damage(impact_speed * BODY_CRASH_DAMAGE, global_position)
 
 
 func get_throttle(delta: float) -> float:
@@ -104,12 +111,14 @@ func _physics_process(delta: float) -> void:
 		finished = true
 		game_ref.on_racer_finished(self)
 	if shooter and player_ref != null and not player_ref.dead and not is_racer:
+		if gun_sprite:
+			aim_gun_at(player_ref.global_position)
 		shoot_timer -= delta
 		if shoot_timer <= 0.0:
 			var dx := player_ref.position.x - position.x
 			var dy := player_ref.position.y - position.y
 			if absf(dx) < 780.0 and absf(dy) < 360.0:
-				var from_pos := global_position + Vector2(0, -34)
+				var from_pos := get_muzzle_position()
 				var space := get_world_2d().direct_space_state
 				var q := PhysicsRayQueryParameters2D.create(from_pos, player_ref.global_position, 1)
 				q.exclude = [get_rid()]
@@ -117,18 +126,18 @@ func _physics_process(delta: float) -> void:
 				if hit.is_empty():
 					shoot_timer = shoot_interval * randf_range(0.85, 1.2)
 					var dir := (player_ref.global_position - from_pos).normalized().rotated(randf_range(-0.05, 0.05))
-					shot_fired.emit(from_pos, dir, bullet_damage)
+					kick_gun(2.5)
+					shot_fired.emit(from_pos, dir, bullet_damage, false)
 					Audio.play_sfx("gun", -16.0, randf_range(0.8, 0.95))
 			else:
 				shoot_timer = 0.4
-		if gun_sprite:
-			aim_gun_at(player_ref.global_position)
 
 
 func take_damage(amount: float, _from_pos: Vector2 = Vector2.ZERO) -> void:
 	if dead:
 		return
 	hp -= amount
+	set_damage_fraction(hp / maxf(max_hp, 1.0))
 	hit_flash = 0.1
 	if hp <= 0.0:
 		dead = true

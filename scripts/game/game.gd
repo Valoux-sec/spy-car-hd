@@ -2,16 +2,17 @@ class_name Game
 extends Node2D
 ## Gameplay scene: builds the level from converted data and runs the action.
 
+# max_speed values are the previous tuning scaled by 478 / 230 with the player's new top speed.
 const ENEMY_DEFS := {
-	"Car_Bike1": {"sprite": "bike1", "wheel": "bike_wheel", "gun": "bike_gun1", "hp": 30.0, "accel": 590.0, "max_speed": 438.0, "reward": 25, "shooter": false, "ram": 8.0, "hit_radius": 50.0},
-	"Car_Bike2": {"sprite": "bike2", "wheel": "bike_wheel", "gun": "bike_gun2", "hp": 35.0, "accel": 590.0, "max_speed": 438.0, "reward": 30, "shooter": false, "ram": 8.0, "hit_radius": 50.0},
-	"Car_Lamborgini": {"sprite": "lambo", "wheel": "lambo_wheel", "gun": "lambo_gun", "hp": 60.0, "accel": 590.0, "max_speed": 477.0, "reward": 45, "shooter": true, "ram": 12.0, "hit_radius": 75.0, "shoot_interval": 2.0, "bullet_damage": 8.0},
-	"Car_MustangMK1": {"sprite": "mustang1", "wheel": "mustang_wheel", "gun": "mustang_gun", "hp": 70.0, "accel": 590.0, "max_speed": 473.0, "reward": 50, "shooter": true, "ram": 12.0, "hit_radius": 80.0, "shoot_interval": 1.9, "bullet_damage": 9.0},
-	"Car_MustangMK1a": {"sprite": "mustang1a", "wheel": "mustang_wheel", "gun": "mustang_gun", "hp": 70.0, "accel": 590.0, "max_speed": 473.0, "reward": 50, "shooter": true, "ram": 12.0, "hit_radius": 80.0, "shoot_interval": 1.9, "bullet_damage": 9.0},
-	"Car_MustangMK2": {"sprite": "mustang2", "wheel": "mustang_wheel", "gun": "mustang_gun", "hp": 85.0, "accel": 590.0, "max_speed": 473.0, "reward": 60, "shooter": true, "ram": 14.0, "hit_radius": 80.0, "shoot_interval": 1.7, "bullet_damage": 10.0},
-	"Car_Humvy": {"sprite": "humvy1", "wheel": "humvy_wheel", "gun": "humvy_gun1", "hp": 120.0, "accel": 590.0, "max_speed": 589.0, "reward": 80, "shooter": true, "ram": 16.0, "hit_radius": 88.0, "shoot_interval": 1.6, "bullet_damage": 12.0},
-	"Car_Humvy2": {"sprite": "humvy2", "wheel": "humvy_wheel", "gun": "humvy_gun2", "hp": 140.0, "accel": 590.0, "max_speed": 589.0, "reward": 90, "shooter": true, "ram": 16.0, "hit_radius": 88.0, "shoot_interval": 1.5, "bullet_damage": 12.0},
-	"Car_Police": {"sprite": "police", "wheel": "police_wheel", "gun": "police_gun", "hp": 80.0, "accel": 590.0, "max_speed": 389.0, "reward": 55, "shooter": true, "ram": 12.0, "hit_radius": 75.0, "shoot_interval": 1.8, "bullet_damage": 9.0},
+	"Car_Bike1": {"sprite": "bike1", "wheel": "bike_wheel", "gun": "bike_gun1", "hp": 30.0, "accel": 250.0, "max_speed": 910.0, "reward": 25, "shooter": false, "ram": 8.0, "hit_radius": 50.0},
+	"Car_Bike2": {"sprite": "bike2", "wheel": "bike_wheel", "gun": "bike_gun2", "hp": 35.0, "accel": 250.0, "max_speed": 910.0, "reward": 30, "shooter": false, "ram": 8.0, "hit_radius": 50.0},
+	"Car_Lamborgini": {"sprite": "lambo", "wheel": "lambo_wheel", "gun": "lambo_gun", "hp": 60.0, "accel": 250.0, "max_speed": 991.0, "reward": 45, "shooter": true, "ram": 12.0, "hit_radius": 75.0, "shoot_interval": 2.0, "bullet_damage": 8.0},
+	"Car_MustangMK1": {"sprite": "mustang1", "wheel": "mustang_wheel", "gun": "mustang_gun", "hp": 70.0, "accel": 250.0, "max_speed": 983.0, "reward": 50, "shooter": true, "ram": 12.0, "hit_radius": 80.0, "shoot_interval": 1.9, "bullet_damage": 9.0},
+	"Car_MustangMK1a": {"sprite": "mustang1a", "wheel": "mustang_wheel", "gun": "mustang_gun", "hp": 70.0, "accel": 250.0, "max_speed": 983.0, "reward": 50, "shooter": true, "ram": 12.0, "hit_radius": 80.0, "shoot_interval": 1.9, "bullet_damage": 9.0},
+	"Car_MustangMK2": {"sprite": "mustang2", "wheel": "mustang_wheel", "gun": "mustang_gun", "hp": 85.0, "accel": 250.0, "max_speed": 983.0, "reward": 60, "shooter": true, "ram": 14.0, "hit_radius": 80.0, "shoot_interval": 1.7, "bullet_damage": 10.0},
+	"Car_Humvy": {"sprite": "humvy1", "wheel": "humvy_wheel", "gun": "humvy_gun1", "hp": 120.0, "accel": 250.0, "max_speed": 1224.0, "reward": 80, "shooter": true, "ram": 16.0, "hit_radius": 88.0, "shoot_interval": 1.6, "bullet_damage": 12.0},
+	"Car_Humvy2": {"sprite": "humvy2", "wheel": "humvy_wheel", "gun": "humvy_gun2", "hp": 140.0, "accel": 250.0, "max_speed": 1224.0, "reward": 90, "shooter": true, "ram": 16.0, "hit_radius": 88.0, "shoot_interval": 1.5, "bullet_damage": 12.0},
+	"Car_Police": {"sprite": "police", "wheel": "police_wheel", "gun": "police_gun", "hp": 80.0, "accel": 250.0, "max_speed": 808.0, "reward": 55, "shooter": true, "ram": 12.0, "hit_radius": 75.0, "shoot_interval": 1.8, "bullet_damage": 9.0},
 }
 const PICKUP_TEX := {
 	"st_Coin": "coin", "st_Money_1": "money1", "st_Money_2_left": "money2_left", "st_Money_2_right": "money2_right",
@@ -25,6 +26,72 @@ const DECOR_TEX := {
 	"barel_01_01": "barel1a", "barel_01_02": "barel1b", "barel_02_01": "barel2a", "barel_02_02": "barel2b",
 }
 const RACER_PAINTS := ["spycar_red", "spycar_blue", "spycar_black", "spycar_pink", "spycar_super"]
+# Original scrap parts (sc_* children of the car templates) that fly out when a car breaks.
+const SCRAP_DEFS := {
+	"Car_Bike1": [
+		{"tex": "bike_part_01", "x": 6.7, "y": -0.3},
+		{"tex": "bike_wheel", "x": 23.05, "y": 11.35},
+		{"tex": "bike_head_01", "x": 5.45, "y": -18.55},
+		{"tex": "bike_wheel", "x": -24.55, "y": 11.95, "s": 1.11},
+		{"tex": "bike_part_05", "x": -23.75, "y": 4.9},
+		{"tex": "bike_part_02", "x": -8.6, "y": -0.25},
+	],
+	"Car_Bike2": [
+		{"tex": "mustang1_part_01", "x": 6.7, "y": -0.3},
+		{"tex": "bike_wheel", "x": 23.05, "y": 11.35},
+		{"tex": "bike_head_02", "x": 5.45, "y": -18.55},
+		{"tex": "bike_wheel", "x": -24.55, "y": 11.95, "s": 1.11},
+		{"tex": "bike_part_05", "x": -23.75, "y": 4.9},
+		{"tex": "mustang1_part_02", "x": -8.6, "y": -0.25},
+	],
+	"Car_Lamborgini": [
+		{"tex": "bike_part_02", "x": 6.0, "y": -0.85},
+		{"tex": "bike_part_01", "x": -9.65, "y": -3.55},
+		{"tex": "bike_part_01", "x": -22.4, "y": -6.25},
+		{"tex": "lambo_weapon", "x": 11.4, "y": -20.7},
+		{"tex": "lambo_wheel", "x": 32.65, "y": 11.55},
+		{"tex": "lambo_wheel", "x": -37.85, "y": 11.0},
+	],
+	"Car_MustangMK1": [
+		{"tex": "mustang1_part_01", "x": -31.7, "y": -7.05},
+		{"tex": "mustang1_part_02", "x": -10.85, "y": -3.7},
+		{"tex": "mustang1_part_01", "x": 20.75, "y": -7.25},
+		{"tex": "mustang1_part_01", "x": 8.3, "y": 2.05},
+		{"tex": "mustang1_part_03", "x": -51.1, "y": -21.65},
+		{"tex": "mustang1_wheel", "x": 33.35, "y": 9.35},
+		{"tex": "mustang1_wheel", "x": -34.0, "y": 9.1},
+	],
+	"Car_MustangMK1a": [
+		{"tex": "mustang1_part_01", "x": -31.45, "y": -7.05},
+		{"tex": "mustang1_part_02", "x": -10.6, "y": -3.7},
+		{"tex": "mustang1_part_01", "x": 21.0, "y": -7.25},
+		{"tex": "mustang1_part_01", "x": 8.55, "y": 2.05},
+		{"tex": "mustang1_part_03", "x": -50.85, "y": -21.65},
+		{"tex": "mustang1_wheel", "x": 33.6, "y": 9.35},
+		{"tex": "mustang1_wheel", "x": -33.75, "y": 9.1},
+	],
+	"Car_MustangMK2": [
+		{"tex": "mustang2_part_01", "x": 53.4, "y": 9.25},
+		{"tex": "mustang2_part_02", "x": -1.65, "y": -2.65},
+		{"tex": "mustang2_part_03", "x": -36.9, "y": -7.65},
+		{"tex": "mustang2_wheel", "x": 32.2, "y": 9.85},
+		{"tex": "mustang2_wheel", "x": -33.8, "y": 9.85},
+	],
+	"Car_Humvy2": [
+		{"tex": "humvy_part_001", "x": -53.7, "y": -11.85},
+		{"tex": "humvy_part_002", "x": -17.85, "y": -28.05},
+		{"tex": "humvy_part_003", "x": 39.8, "y": -10.45},
+		{"tex": "humvy_part_004", "x": 4.25, "y": 3.6},
+		{"tex": "humvy_wheel", "x": 43.2, "y": 11.9},
+	],
+	"Car_Police": [
+		{"tex": "police_part_03", "x": 1.9, "y": -18.1},
+		{"tex": "police_wheel", "x": 34.6, "y": 12.1},
+		{"tex": "police_wheel", "x": -28.1, "y": 12.1},
+		{"tex": "police_part_01", "x": 23.2, "y": 1.1},
+		{"tex": "police_part_02", "x": -20.7, "y": 2.0},
+	],
+}
 # HD ground tiles are 2x the pixel size of the original tiles, so they are drawn at half
 # the original scale to keep the level layout identical.
 const GROUND_SCALE := 2.0
@@ -43,6 +110,21 @@ const DECOR_DRAW_RANGE := 2000.0
 const DECOR_LOAD_RANGE := 2600.0
 const DECOR_KEEP_RANGE := 2800.0
 const DECOR_FORCE_RANGE := 2100.0
+# Dynamic crates, barrels and bonus boxes use the original gravity (11 m/s² = 264 px/s²) and
+# wake up 600 px before the car reaches them (original livenUp2), so stacks stay intact
+# until the player approaches, then fall and collide when their support is destroyed.
+const PROP_GRAVITY := 264.0
+const PROP_TERMINAL_SPEED := 900.0
+const PROP_ACTIVATE_AHEAD := 600.0
+const PROP_SIM_RANGE := 1900.0
+const PROP_GROUND_FRICTION := 900.0
+# Player / enemy physical contact: one damaging hit per contact, then the cars separate.
+const CONTACT_COOLDOWN := 0.35
+# Streaming/culling refresh intervals and spatial bucket size for nearby pickups/props.
+const STREAM_INTERVAL := 0.1
+const CULL_INTERVAL := 0.08
+const CULL_MOVE_STEP := 48.0
+const BUCKET_SIZE := 256.0
 
 var level_id := 1
 var level_data: Dictionary = {}
@@ -73,6 +155,12 @@ var pickups: Array[Dictionary] = []
 var props: Array[Dictionary] = []
 var enemies: Array = []
 var _fire_nodes: Array[Dictionary] = []
+var _visible_pickups: Array[Dictionary] = []
+var _pickup_buckets: Dictionary = {}
+var _stream_timer := 0.0
+var _cull_timer := 0.0
+var _last_cull_x := -1.0e9
+var _bg_size := Vector2.ZERO
 
 var start_x := 0.0
 var max_y := 1200.0
@@ -81,17 +169,25 @@ var kills := 0
 var cash_this_run := 0
 var racers_finished := 0
 var player_finished := false
-var spawn_timer := 4.0
+# Original enemy spawn timers (seconds): a Car_Bike1 every 2 × randi(100..300) / 31 s
+# (6.5–19.4 s) and a Car_Police first after 800 / 31 s (25.8 s), then every
+# 2 × (400 + randi(0..299)) / 31 s (25.8–45.2 s).
+var enemy_spawn_timer := 0.0
+var police_spawn_timer := 0.0
 var heli_spawned := false
 var _t := 0.0
 var _cam_shake := 0.0
 var _bg_scroll := 0.0
 var _rng := RandomNumberGenerator.new()
+var _spawn_rng := RandomNumberGenerator.new()
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_PAUSABLE
 	_rng.seed = 12345 + level_id
+	_spawn_rng.seed = 12345 + level_id
+	enemy_spawn_timer = _next_enemy_spawn_delay()
+	police_spawn_timer = 800.0 / 31.0
 	level_data = GameData.get_level_data(level_id)
 	finish_x = float(level_data.get("finish_x", 18000.0))
 	location_id = clampi(int(level_data.get("location", 1)), 1, 4)
@@ -107,6 +203,9 @@ func _ready() -> void:
 	_build_camera()
 	_update_ground_textures(camera.position.x)
 	_update_decor_textures(camera.position.x)
+	_update_culling()
+	_update_fires()
+	_last_cull_x = camera.position.x
 	effects = EffectsLayer.new()
 	effects.game = self
 	add_child(effects)
@@ -139,7 +238,6 @@ func _ready() -> void:
 
 func _debug_die() -> void:
 	if player != null:
-		player.invuln_timer = 0.0
 		player.take_damage(99999.0)
 
 
@@ -394,6 +492,9 @@ func _update_decor_textures(cam_x: float) -> void:
 
 
 func _build_decor() -> void:
+	# Original draw order (Phaser zIndex, small = behind): decor, low decor2 (decor_02,
+	# decor_03, road1_2) behind the cars (z 210+); bridges, bars, foreground barrels,
+	# water, bridge parts and the raised road1_1 in front of them (z 100300/100450).
 	for arr_key in ["decor", "decor2"]:
 		for d in level_data.get(arr_key, []):
 			var t: String = str(d.get("type", ""))
@@ -412,7 +513,14 @@ func _build_decor() -> void:
 				continue
 			var sx := _num(d, "scaleX", 1.0)
 			var sy := _num(d, "scaleY", 1.0)
-			_add_decor_sprite(tex_name, x, y, rot, sx, sy, -2 if t == "finish_sign" else -3)
+			var z := -3
+			if arr_key == "decor":
+				z = -2 if t == "finish_sign" else -3
+			elif t == "road1_1":
+				z = 5
+			elif not (t in ["decor_02", "decor_03", "road1_2"]):
+				z = 4
+			_add_decor_sprite(tex_name, x, y, rot, sx, sy, z)
 
 
 func _add_decor_sprite(tex_name: String, x: float, y: float, rot: float, sx: float, sy: float, z: int) -> void:
@@ -436,14 +544,14 @@ func _add_water(x: float, y: float, w: float, h: float) -> void:
 	poly.polygon = PackedVector2Array([Vector2(-w * 0.5, -h * 0.5), Vector2(w * 0.5, -h * 0.5), Vector2(w * 0.5, h * 0.5), Vector2(-w * 0.5, h * 0.5)])
 	poly.position = Vector2(x, y)
 	poly.color = Color(0.1, 0.42, 0.85, 0.5)
-	poly.z_index = -4
+	poly.z_index = 4
 	world.add_child(poly)
 	decor_sprites.append(poly)
 	var top := Polygon2D.new()
 	top.polygon = PackedVector2Array([Vector2(-w * 0.5, -h * 0.5), Vector2(w * 0.5, -h * 0.5), Vector2(w * 0.5, -h * 0.5 + 5.0), Vector2(-w * 0.5, -h * 0.5 + 5.0)])
 	top.position = Vector2(x, y)
 	top.color = Color(0.55, 0.85, 1.0, 0.65)
-	top.z_index = -4
+	top.z_index = 4
 	world.add_child(top)
 	decor_sprites.append(top)
 
@@ -464,6 +572,7 @@ func _build_objects() -> void:
 	# Player first so enemies can reference it
 	player = PlayerCar.new()
 	player.autopilot = autopilot
+	player.race_vehicle = is_race
 	world.add_child(player)
 	player.place_on_ground(start_pos)
 	if OS.is_debug_build() and OS.get_cmdline_user_args().has("--nearfinish"):
@@ -517,7 +626,8 @@ func _build_camera() -> void:
 	camera.position = player.position + Vector2(0, -60)
 	camera.zoom = Vector2(1.5, 1.5)
 	camera.position_smoothing_enabled = true
-	camera.position_smoothing_speed = 5.5
+	# Original camera catches up in about 6 frames (~0.1 s).
+	camera.position_smoothing_speed = 10.0
 	camera.limit_left = -400
 	camera.limit_right = int(finish_x + 900.0)
 	camera.limit_top = -1500
@@ -545,6 +655,8 @@ func _prop_def(t: String) -> Dictionary:
 			return {"kind": "crate", "tex": "desk", "radius": 32.0, "hp": 30.0, "reward": 12}
 		"it_BonusBoxCrystal", "it_BonusBoxEngine", "it_BonusCogwheelBox":
 			return {"kind": "bonus", "tex": "bonusbox", "radius": 34.0, "hp": 40.0, "reward": 100}
+		"it_1lok_wheal", "it_1lok_wheal2", "it_lok1_wheal2", "it_lok1_wheel", "wheel03", "Wheel04":
+			return {"kind": "wheel", "tex": "bigwheel", "radius": 30.0}
 		"it_spickeball01":
 			return {"kind": "spike", "tex": "spikeball1", "radius": 26.0, "damage": 12.0}
 		"it_spickeball02":
@@ -576,7 +688,9 @@ func _prop_def(t: String) -> Dictionary:
 		"it_trampBoxBig_07", "it_trampBoxBig_07_static":
 			return {"kind": "tramp", "tex": "tramp2", "radius": 76.0, "boost": 365.0}
 		"ac_Fire":
-			return {"kind": "fire", "radius": 42.0, "damage": 8.0}
+			# Original fire: kindle() costs 0.5 per frame and refreshes a 0.3 s burn of 0.05 per ms
+			# (about 80 dps in contact, 15 more after leaving); applied here every 0.55 s.
+			return {"kind": "fire", "radius": 42.0, "damage": 40.0}
 		"ac_Burning", "ac_BurningGreen", "Spray_mc":
 			return {"kind": "smoke", "radius": 0.0}
 	return {}
@@ -594,7 +708,12 @@ func _add_pickup(type_name: String, pos: Vector2, w: float, h: float) -> void:
 		s.scale = Vector2.ONE / PICKUP_TEX_SCALE
 	s.z_index = 1
 	world.add_child(s)
-	pickups.append({"type": type_name, "pos": pos, "sprite": s, "collected": false, "phase": _rng.randf() * TAU, "base_y": pos.y})
+	var p := {"type": type_name, "pos": pos, "sprite": s, "collected": false, "phase": _rng.randf() * TAU, "base_y": pos.y}
+	pickups.append(p)
+	var b := int(floor(pos.x / BUCKET_SIZE))
+	if not _pickup_buckets.has(b):
+		_pickup_buckets[b] = []
+	_pickup_buckets[b].append(p)
 
 
 func _add_prop(type_name: String, def: Dictionary, pos: Vector2, rot: float, w: float, h: float) -> void:
@@ -619,13 +738,30 @@ func _add_prop(type_name: String, def: Dictionary, pos: Vector2, rot: float, w: 
 	var radius_val := float(def.get("radius", 30.0))
 	if kind == "ice":
 		radius_val = maxf(60.0, maxf(w, h) * 0.5)
-	props.append({
+	# Crates, barrels, bonus boxes and loose wheels are dynamic bodies in the original (Box2D);
+	# spikes, mines, rings, trampolines and beams stay static.
+	var dynamic := kind == "barrel" or kind == "crate" or kind == "bonus" or kind == "wheel"
+	var half := Vector2(radius_val, radius_val) * 0.85
+	if w > 0.0 and h > 0.0:
+		var hw := w * 0.5
+		var hh := h * 0.5
+		if absf(rot) > 0.001:
+			var c := absf(cos(rot))
+			var sn := absf(sin(rot))
+			half = Vector2(c * hw + sn * hh, sn * hw + c * hh)
+		else:
+			half = Vector2(hw, hh)
+		half.x = clampf(half.x, 6.0, 120.0)
+		half.y = clampf(half.y, 6.0, 120.0)
+	var p := {
 		"type": type_name, "kind": kind, "pos": pos, "sprite": s, "alive": true,
 		"hp": float(def.get("hp", 0.0)), "radius": radius_val,
 		"reward": int(def.get("reward", 0)), "damage": float(def.get("damage", 0.0)),
 		"blast": float(def.get("blast", 0.0)), "boost": float(def.get("boost", 0.0)),
-		"cooldown": 0.0,
-	})
+		"cooldown": 0.0, "hit_cd": 0.0, "dynamic": dynamic, "active": false, "player_touch": false,
+		"half": half, "vel": Vector2.ZERO,
+	}
+	props.append(p)
 
 
 func _add_fire(type_name: String, pos: Vector2, w: float, h: float) -> void:
@@ -633,19 +769,34 @@ func _add_fire(type_name: String, pos: Vector2, w: float, h: float) -> void:
 	_fire_nodes.append({"type": type_name, "kind": kind, "pos": pos, "w": w, "h": h, "node": null, "green": type_name == "ac_BurningGreen"})
 
 
-func _spawn_enemy(type_name: String, pos: Vector2, obj_w: float) -> EnemyCar:
+func _damage_tex(sprite_name: String, stage: int) -> Texture2D:
+	var path := "res://assets/sprites/vehicles/damage/%s_dmg%d.png" % [sprite_name, stage]
+	if not ResourceLoader.exists(path):
+		return null
+	return UI.tex(path)
+
+
+func _spawn_enemy(type_name: String, pos: Vector2, _obj_w: float) -> EnemyCar:
 	var def: Dictionary = ENEMY_DEFS[type_name]
-	var body_tex: Texture2D = UI.tex("res://assets/sprites/vehicles/%s.png" % def.sprite)
+	var sprite_name := str(def.sprite)
+	var body_tex: Texture2D = UI.tex("res://assets/sprites/vehicles/%s.png" % sprite_name)
 	var gun_tex: Texture2D = UI.tex("res://assets/sprites/vehicles/%s.png" % def.gun)
 	var wheel_tex: Texture2D = UI.tex("res://assets/sprites/vehicles/%s.png" % def.wheel)
+	# Original: every car body is drawn at the same scale (scale 0.79 of the source art), so
+	# enemies have the same size as the player car. The level 'width' field is not a visual
+	# size: using it made enemies 15-50% bigger than the player.
 	var scale_factor := 1.0
-	if obj_w > 0.0:
-		scale_factor = clampf(obj_w / (body_tex.get_width() / (3.0 * CarBase.VEHICLE_TEX_SCALE)), 0.85, 1.5)
+	var light_tex := _damage_tex(sprite_name, 1)
+	var heavy_tex := _damage_tex(sprite_name, 2)
+	if heavy_tex == null:
+		# Bikes only have the original damage2 texture (_002 cracks), shown below 70% health.
+		heavy_tex = light_tex
+		light_tex = null
 	var e := EnemyCar.new()
 	e.game_ref = self
 	e.player_ref = player
 	world.add_child(e)
-	e.setup(type_name, def, body_tex, gun_tex, wheel_tex, scale_factor)
+	e.setup(type_name, def, body_tex, gun_tex, wheel_tex, scale_factor, light_tex, heavy_tex)
 	e.place_on_ground(pos)
 	e.destroyed.connect(_on_enemy_destroyed)
 	e.shot_fired.connect(_on_enemy_shot)
@@ -656,16 +807,16 @@ func _spawn_enemy(type_name: String, pos: Vector2, obj_w: float) -> EnemyCar:
 	return e
 
 
-func _spawn_racer(pos: Vector2, obj_w: float, index: int) -> void:
-	# Original race wheel speeds (levels 10-12), converted to px/s for the Spy Car wheels.
-	var racer_speed := 164.0 if level_id <= 10 else (250.0 if level_id == 11 else 136.0)
-	var def := {"hp": 100.0, "accel": 590.0, "max_speed": racer_speed, "reward": 0, "shooter": false, "ram": 0.0, "hit_radius": 75.0}
-	var body_tex: Texture2D = UI.tex("res://assets/sprites/vehicles/%s.png" % RACER_PAINTS[index % RACER_PAINTS.size()])
+func _spawn_racer(pos: Vector2, _obj_w: float, index: int) -> void:
+	# Original race wheel speeds (levels 10-12), converted to px/s for the Spy Car wheels
+	# and scaled by 478 / 230 with the player's new top speed.
+	var racer_speed := 341.0 if level_id <= 10 else (520.0 if level_id == 11 else 283.0)
+	var def := {"hp": 100.0, "accel": CarBase.BASE_ACCEL, "max_speed": racer_speed, "reward": 0, "shooter": false, "ram": 0.0, "hit_radius": 75.0}
+	var paint_name: String = RACER_PAINTS[index % RACER_PAINTS.size()]
+	var body_tex: Texture2D = UI.tex("res://assets/sprites/vehicles/%s.png" % paint_name)
 	var gun_tex: Texture2D = UI.tex("res://assets/sprites/vehicles/spycar_gun1.png")
 	var wheel_tex: Texture2D = UI.tex("res://assets/sprites/vehicles/spycar_wheel.png")
 	var scale_factor := 1.0
-	if obj_w > 0.0:
-		scale_factor = clampf(obj_w / (body_tex.get_width() / (3.0 * CarBase.VEHICLE_TEX_SCALE)), 0.85, 1.5)
 	var e := EnemyCar.new()
 	e.game_ref = self
 	e.player_ref = player
@@ -686,7 +837,7 @@ func _physics_process(delta: float) -> void:
 	if _spawn_ground_pending:
 		_spawn_ground_pending = false
 		# Short ray: only the road just below the spawn point (skip high platforms above it).
-		player.place_on_ground(player.position, 10.0, 460.0)
+		player.place_on_ground(player.position)
 		if camera != null:
 			camera.position = player.global_position + Vector2(0, -60)
 			camera.reset_smoothing()
@@ -708,9 +859,18 @@ func _process(delta: float) -> void:
 		return
 	_t += delta
 	_update_camera(delta)
-	_update_ground_textures(camera.position.x)
-	_update_decor_textures(camera.position.x)
-	_update_culling()
+	# Texture streaming and culling do not need to run every frame: throttle them and
+	# refresh immediately when the camera has moved far enough.
+	_stream_timer += delta
+	if _stream_timer >= STREAM_INTERVAL:
+		_stream_timer = 0.0
+		_update_ground_textures(camera.position.x)
+		_update_decor_textures(camera.position.x)
+	_cull_timer += delta
+	if _cull_timer >= CULL_INTERVAL or absf(camera.position.x - _last_cull_x) >= CULL_MOVE_STEP:
+		_cull_timer = 0.0
+		_last_cull_x = camera.position.x
+		_update_culling()
 	_update_pickup_visuals()
 	_update_fires()
 	if hud != null and state == "playing":
@@ -721,7 +881,8 @@ func _process(delta: float) -> void:
 func _update_camera(delta: float) -> void:
 	if camera == null or player == null:
 		return
-	var look := clampf(player.speed * 0.63, -120.0, 170.0)
+	# Original camera looks ahead by 10 × vx (m/s) = 0.417 s of travel.
+	var look := clampf(player.speed * 0.4167, -120.0, 220.0)
 	camera.position = player.global_position + Vector2(look, -60.0)
 	if _cam_shake > 0.0:
 		_cam_shake = move_toward(_cam_shake, 0.0, 34.0 * delta)
@@ -729,7 +890,11 @@ func _update_camera(delta: float) -> void:
 	elif camera.offset != Vector2.ZERO:
 		camera.offset = Vector2.ZERO
 	var vs := get_viewport_rect().size
-	_bg_scroll = clampf((camera.position.x - start_x) * 0.02, 0.0, 160.0)
+	var scroll := clampf((camera.position.x - start_x) * 0.02, 0.0, 160.0)
+	if is_equal_approx(scroll, _bg_scroll) and vs.is_equal_approx(_bg_size):
+		return
+	_bg_scroll = scroll
+	_bg_size = vs
 	# The background shifts left with the camera, so it must also grow by _bg_scroll
 	# to keep its right edge past the right side of the screen at any aspect ratio.
 	bg_rect.size = Vector2(vs.x * 1.18 + _bg_scroll, vs.y * 1.18)
@@ -737,31 +902,44 @@ func _update_camera(delta: float) -> void:
 
 
 func _update_culling() -> void:
+	_visible_pickups.clear()
 	if nocull:
+		for p in pickups:
+			if not bool(p.collected):
+				_visible_pickups.append(p)
 		return
 	var cam_x := camera.position.x
 	for t in tiles:
 		# Matches GROUND_FORCE_RANGE: any visible tile has its texture loaded in the same frame.
-		t.visible = absf(t.position.x - cam_x) < GROUND_FORCE_RANGE
+		var tv := absf(t.position.x - cam_x) < GROUND_FORCE_RANGE
+		if t.visible != tv:
+			t.visible = tv
 	for d in decor_sprites:
-		d.visible = absf(d.position.x - cam_x) < DECOR_DRAW_RANGE
-	for p in pickups:
-		if not bool(p.collected):
-			var s: Sprite2D = p.sprite
-			s.visible = absf(float(p.pos.x) - cam_x) < 1300.0
-	for p in props:
-		if bool(p.alive) and p.sprite != null:
-			var s2: Sprite2D = p.sprite
-			s2.visible = absf(float(p.pos.x) - cam_x) < 1400.0
-
-
-func _update_pickup_visuals() -> void:
+		var dv := absf(d.position.x - cam_x) < DECOR_DRAW_RANGE
+		if d.visible != dv:
+			d.visible = dv
 	for p in pickups:
 		if bool(p.collected):
 			continue
 		var s: Sprite2D = p.sprite
-		if not s.visible:
+		var pv := absf(float(p.pos.x) - cam_x) < 1300.0
+		if s.visible != pv:
+			s.visible = pv
+		if pv:
+			_visible_pickups.append(p)
+	for p in props:
+		if bool(p.alive) and p.sprite != null:
+			var s2: Sprite2D = p.sprite
+			var prv := absf(float(p.pos.x) - cam_x) < 1400.0
+			if s2.visible != prv:
+				s2.visible = prv
+
+
+func _update_pickup_visuals() -> void:
+	for p in _visible_pickups:
+		if bool(p.collected):
 			continue
+		var s: Sprite2D = p.sprite
 		s.position.y = float(p.base_y) + sin(_t * 3.2 + float(p.phase)) * 5.0
 		s.rotation = sin(_t * 2.0 + float(p.phase)) * 0.08
 
@@ -826,11 +1004,20 @@ func _make_fire_node(f: Dictionary) -> CPUParticles2D:
 
 # ------------------------------------------------------------------ pickups & props
 
+func _nearby_pickups(ppos: Vector2) -> Array:
+	var out: Array = []
+	var b := int(floor(ppos.x / BUCKET_SIZE))
+	for bi in range(b - 1, b + 2):
+		if _pickup_buckets.has(bi):
+			out.append_array(_pickup_buckets[bi])
+	return out
+
+
 func _update_pickups() -> void:
 	if player == null or player.dead:
 		return
 	var ppos := player.global_position
-	for p in pickups:
+	for p in _nearby_pickups(ppos):
 		if bool(p.collected):
 			continue
 		var pos: Vector2 = p.pos
@@ -847,9 +1034,9 @@ func _collect_pickup(p: Dictionary) -> void:
 	var t: String = p.type
 	var pos: Vector2 = p.pos
 	if t == "st_Repair":
-		player.heal(25.0)
+		player.heal(20.0)
 		Audio.play_sfx("bonus", -5.0, 1.25)
-		effects.float_text(pos + Vector2(0, -30), "+25 PV", UI.COL_GREEN)
+		effects.float_text(pos + Vector2(0, -30), "+20 PV", UI.COL_GREEN)
 	else:
 		var base := float(GameData.PICKUP_VALUES.get(t, 5))
 		var got := player.add_cash(base)
@@ -858,10 +1045,196 @@ func _collect_pickup(p: Dictionary) -> void:
 		effects.float_text(pos + Vector2(0, -30), "+%d" % got, UI.COL_GOLD if base < 500.0 else UI.COL_PINK)
 
 
+func _car_velocity(c: CarBase) -> Vector2:
+	if c.grounded:
+		return c.ground_tangent * (c.speed + c.pitch_slide)
+	return c.air_velocity
+
+
+func _player_touches_prop(p: Dictionary, pc: Vector2) -> bool:
+	var ph := _car_half_extents(player)
+	var half: Vector2 = p.get("half", Vector2(float(p.radius), float(p.radius)))
+	var d: Vector2 = (p.pos as Vector2) - pc
+	return absf(d.x) < ph.x + half.x and absf(d.y) < ph.y + half.y
+
+
+func _wake_prop(p: Dictionary, impulse: Vector2 = Vector2.ZERO) -> void:
+	if not bool(p.dynamic) or not bool(p.alive):
+		return
+	p.active = true
+	if impulse != Vector2.ZERO:
+		p.vel = (p.vel as Vector2) + impulse
+
+
+func _prop_ground_y(x: float, half_w: float, from_y: float, to_y: float) -> float:
+	# Highest terrain surface under the box footprint (left, centre and right samples).
+	var space := get_world_2d().direct_space_state
+	var best := INF
+	for off in [-0.8, 0.0, 0.8]:
+		var sx := x + half_w * float(off)
+		var hit := space.intersect_ray(PhysicsRayQueryParameters2D.create(Vector2(sx, from_y), Vector2(sx, to_y), 1))
+		if not hit.is_empty():
+			best = minf(best, (hit.position as Vector2).y)
+	return best
+
+
+func _update_prop_physics(delta: float) -> void:
+	var px := player.global_position.x
+	var active: Array = []
+	for p in props:
+		if not bool(p.alive) or not bool(p.dynamic):
+			continue
+		if not bool(p.active):
+			# Original livenUp2(): dynamic props wake up 600 px before the car reaches
+			# them, so stacks stay intact until the player approaches.
+			if px <= float(p.pos.x) - PROP_ACTIVATE_AHEAD:
+				continue
+			p.active = true
+		if absf(float(p.pos.x) - px) <= PROP_SIM_RANGE:
+			active.append(p)
+	if active.is_empty():
+		return
+	for p in active:
+		p.hit_cd = maxf(0.0, float(p.hit_cd) - delta)
+		var vel: Vector2 = p.vel
+		vel.y = minf(vel.y + PROP_GRAVITY * delta, PROP_TERMINAL_SPEED)
+		p.vel = vel
+		p.pos = (p.pos as Vector2) + vel * delta
+		if _resolve_prop_ground(p, delta):
+			# Ground friction once per frame for boxes resting on the floor.
+			vel.x = move_toward(vel.x, 0.0, PROP_GROUND_FRICTION * delta)
+			p.vel = vel
+	for _iter in 2:
+		for i in range(active.size()):
+			var a: Dictionary = active[i]
+			if not bool(a.alive):
+				continue
+			for j in range(i + 1, active.size()):
+				var b: Dictionary = active[j]
+				if bool(b.alive):
+					_resolve_prop_pair(a, b)
+		for p in active:
+			if bool(p.alive):
+				_resolve_prop_ground(p, delta)
+	for p in active:
+		if not bool(p.alive):
+			continue
+		_resolve_prop_player(p)
+		if p.sprite != null:
+			(p.sprite as Sprite2D).position = p.pos
+
+
+func _resolve_prop_ground(p: Dictionary, delta: float) -> bool:
+	# Returns true when the box rests on the ground (friction applies).
+	var pos: Vector2 = p.pos
+	var half: Vector2 = p.half
+	var bottom := pos.y + half.y
+	var vel: Vector2 = p.vel
+	# Start above the box (compensating a fast fall) so it cannot tunnel through a slab.
+	var ground_y := _prop_ground_y(pos.x, half.x, bottom - 8.0 - maxf(vel.y, 0.0) * delta, bottom + 28.0)
+	if ground_y == INF:
+		# No floor under the box: it may overlap a platform (spawned inside or pushed into
+		# it). Lift it onto the surface it cuts instead of letting it fall through.
+		ground_y = _prop_ground_y(pos.x, half.x, pos.y - half.y + 2.0, bottom)
+		if ground_y == INF:
+			return false
+	if ground_y > bottom + 0.5:
+		return false
+	if ground_y < bottom:
+		p.pos = Vector2(pos.x, ground_y - half.y)
+	if vel.y > 0.0:
+		vel.y = 0.0
+	p.vel = vel
+	return true
+
+
+func _resolve_prop_pair(a: Dictionary, b: Dictionary) -> void:
+	var pa: Vector2 = a.pos
+	var pb: Vector2 = b.pos
+	var ha: Vector2 = a.half
+	var hb: Vector2 = b.half
+	var dx := pa.x - pb.x
+	var dy := pa.y - pb.y
+	var ox := ha.x + hb.x - absf(dx)
+	var oy := ha.y + hb.y - absf(dy)
+	if ox <= 0.0 or oy <= 0.0:
+		return
+	var va: Vector2 = a.vel
+	var vb: Vector2 = b.vel
+	if oy <= ox:
+		# Vertical contact: push the upper box back up onto the lower one.
+		var top: Dictionary = a if dy < 0.0 else b
+		var tp: Vector2 = top.pos
+		tp.y -= oy
+		top.pos = tp
+		top.vel = Vector2((va.x + vb.x) * 0.5, minf(va.y, vb.y))
+	else:
+		# Side contact: push apart and exchange part of the horizontal momentum.
+		var dirx := 1.0 if dx >= 0.0 else -1.0
+		pa.x += dirx * ox * 0.5
+		pb.x -= dirx * ox * 0.5
+		a.pos = pa
+		b.pos = pb
+		if (va.x - vb.x) * dirx < 0.0:
+			a.vel = Vector2(vb.x * 0.35, va.y)
+			b.vel = Vector2(va.x * 0.35, vb.y)
+
+
+func _resolve_prop_player(p: Dictionary) -> void:
+	# Dynamic props (falling crates, barrels, bonus boxes) collide with the player car: a crate
+	# falling from above rests on the roof or bounces off, and debris thrown at the car is
+	# pushed back and damaged. Crates hit by the moving car are handled in _update_props
+	# (damage, push, slow down) instead; only barrels hurt the player, when they explode.
+	if player == null or player.dead:
+		return
+	var pc := player.get_visual_center()
+	var ph := _car_half_extents(player)
+	var pos: Vector2 = p.pos
+	var half: Vector2 = p.half
+	var d := pos - pc
+	var ox := ph.x + half.x - absf(d.x)
+	var oy := ph.y + half.y - absf(d.y)
+	if ox <= 0.0 or oy <= 0.0:
+		return
+	var vel: Vector2 = p.vel
+	var impact := 0.0
+	if oy <= ox:
+		# Vertical contact: the prop is above the car, or moves up into its underside.
+		var sy := signf(d.y) if d.y != 0.0 else 1.0
+		impact = maxf(0.0, -vel.y * sy)
+		if sy > 0.0 and impact <= 60.0:
+			# Resting in front of / under the car: the touch handling deals with it.
+			return
+		p.pos = Vector2(pos.x, pc.y + sy * (ph.y + half.y))
+		if sy < 0.0:
+			# Above the car (roof): bounce up on a hard hit, otherwise rest on top.
+			vel.y = -maxf(impact * 0.25, 100.0) if impact > 60.0 else 0.0
+			if impact > 60.0:
+				vel.x = lerpf(vel.x, _car_velocity(player).x, 0.35) + (1.0 if d.x >= 0.0 else -1.0) * 45.0
+		else:
+			vel.y = maxf(impact * 0.25, 40.0)
+	else:
+		# Side contact: only when the prop itself is moving into the car.
+		var sx := signf(d.x) if d.x != 0.0 else 1.0
+		impact = maxf(0.0, -vel.x * sx)
+		if impact <= 60.0:
+			return
+		p.pos = Vector2(pc.x + sx * (ph.x + half.x), pos.y)
+		vel.x = sx * maxf(impact * 0.3, 35.0)
+		vel.y = minf(vel.y, -30.0)
+	p.vel = vel
+	if impact > 110.0 and float(p.hit_cd) <= 0.0:
+		p.hit_cd = 0.4
+		_damage_prop(p, clampf(impact * 0.04, 3.0, 16.0))
+
+
 func _update_props(delta: float) -> void:
 	if player == null or player.dead:
 		return
+	_update_prop_physics(delta)
 	var ppos := player.global_position
+	var pc := player.get_visual_center()
+	var pvel := _car_velocity(player)
 	for p in props:
 		if not bool(p.alive):
 			continue
@@ -869,6 +1242,7 @@ func _update_props(delta: float) -> void:
 		var pos: Vector2 = p.pos
 		var dx := pos.x - ppos.x
 		if absf(dx) > 240.0:
+			p.player_touch = false
 			continue
 		var dy := pos.y - ppos.y
 		var cd := float(p.cooldown)
@@ -880,8 +1254,9 @@ func _update_props(delta: float) -> void:
 				if absf(dx) < float(p.radius) and absf(dy) < 70.0:
 					player.ice_timer = 0.2
 			"spike":
-				if dist < float(p.radius) + 34.0 and player.invuln_timer <= 0.0:
+				if dist < float(p.radius) + 34.0 and float(p.cooldown) <= 0.0:
 					player.take_damage(float(p.damage), pos)
+					p.cooldown = 0.55
 			"mine":
 				if dist < float(p.radius) + 44.0:
 					_explode_mine(p)
@@ -914,10 +1289,33 @@ func _update_props(delta: float) -> void:
 					Audio.play_sfx("bonus", -4.0, 1.1)
 					effects.float_text(pos + Vector2(0, -50), "+%d" % got, UI.COL_PINK)
 			"barrel", "crate", "bonus":
-				if dist < float(p.radius) + 40.0 and absf(player.speed) > 65.0 and float(p.cooldown) <= 0.0:
-					p.cooldown = 0.35
-					_damage_prop(p, 22.0)
-					player.speed *= 0.72
+				var touching := _player_touches_prop(p, pc)
+				if touching and not bool(p.player_touch) and pvel.length() > 45.0:
+					# Original DisposableContact runs once per new contact: the car body hitting a
+					# prop costs hit(0.5 * impulse), about 0.02 damage per px/s against a 12-28 kg
+					# barrel, crate or bonus box (1 kg body).
+					player.take_damage(pvel.length() * 0.02, pos, false)
+				p.player_touch = touching
+				if float(p.cooldown) <= 0.0 and touching:
+					var hit_spd := pvel.length()
+					if hit_spd > 45.0:
+						p.cooldown = 0.25
+						var dirx := signf(pvel.x) if absf(pvel.x) > 1.0 else float(player.facing)
+						_wake_prop(p, Vector2(dirx * hit_spd * 0.45, -55.0))
+						_damage_prop(p, clampf(hit_spd * 0.085, 10.0, 50.0))
+						if player.grounded:
+							player.speed *= 0.72
+						else:
+							player.air_velocity *= 0.85
+						pvel = _car_velocity(player)
+			"wheel":
+				# Loose tyres: the car pushes them, with no damage and no slowdown.
+				if float(p.cooldown) <= 0.0 and _player_touches_prop(p, pc):
+					var hit_spd_w := pvel.length()
+					if hit_spd_w > 45.0:
+						p.cooldown = 0.25
+						var dirx_w := signf(pvel.x) if absf(pvel.x) > 1.0 else float(player.facing)
+						_wake_prop(p, Vector2(dirx_w * hit_spd_w * 0.45, -40.0))
 
 
 func _animate_tramp(p: Dictionary) -> void:
@@ -951,6 +1349,7 @@ func _explode_mine(p: Dictionary) -> void:
 func _damage_prop(p: Dictionary, dmg: float) -> void:
 	if not bool(p.alive) or float(p.hp) <= 0.0:
 		return
+	_wake_prop(p)
 	p.hp = float(p.hp) - dmg
 	if p.sprite != null:
 		var s: Sprite2D = p.sprite
@@ -1009,14 +1408,92 @@ func damage_props_in_radius(pos: Vector2, radius: float, dmg: float, skip: Varia
 		var kind: String = p.kind
 		if kind != "barrel" and kind != "crate" and kind != "bonus" and kind != "mine":
 			continue
-		if pos.distance_to(p.pos) < radius + float(p.radius):
+		var dist: float = pos.distance_to(p.pos)
+		if dist < radius + float(p.radius):
 			if kind == "mine":
 				_explode_mine(p)
 			else:
+				var dirv: Vector2 = (p.pos as Vector2) - pos
+				if dirv.length() < 1.0:
+					dirv = Vector2(0.0, -1.0)
+				var falloff := clampf(1.0 - dist / (radius + float(p.radius) + 1.0), 0.25, 1.0)
+				var push_dir := Vector2(dirv.normalized().x, -0.45).normalized()
+				_wake_prop(p, push_dir * 320.0 * falloff)
 				_damage_prop(p, dmg)
 
 
 # ------------------------------------------------------------------ enemies
+
+func _car_half_extents(c: CarBase) -> Vector2:
+	if c.body_sprite != null and c.body_sprite.texture != null:
+		var tw := float(c.body_sprite.texture.get_width()) / (3.0 * CarBase.VEHICLE_TEX_SCALE) * c.body_scale
+		var th := float(c.body_sprite.texture.get_height()) / (3.0 * CarBase.VEHICLE_TEX_SCALE) * c.body_scale
+		return Vector2(maxf(tw * 0.46, 20.0), maxf(th * 0.42, 14.0))
+	return Vector2(70.0, 20.0) * c.body_scale
+
+
+func _resolve_player_enemy_contact(e: EnemyCar) -> void:
+	# Original Box2D PostSolve contact: the cars collide physically, the enemy is damaged by
+	# half the impulse and the player by 0.7 of it (x3/x4 against Mustang MK1/MK1a), and an
+	# enemy with no health left is destroyed on the spot. The remake keeps kinematic cars,
+	# so the contact is resolved here from their boxes and closing speed.
+	var p := player
+	if p == null or p.dead or e.dead or not e.active:
+		return
+	var pc := p.get_visual_center()
+	var ec := e.get_visual_center()
+	var ph := _car_half_extents(p)
+	var eh := _car_half_extents(e)
+	var delta := ec - pc
+	var px := ph.x + eh.x - absf(delta.x)
+	var py := ph.y + eh.y - absf(delta.y)
+	if px <= 0.0 or py <= 0.0:
+		return
+	var n := Vector2.ZERO
+	var pen := 0.0
+	if px <= py:
+		n = Vector2(1.0 if delta.x >= 0.0 else -1.0, 0.0)
+		pen = px
+	else:
+		n = Vector2(0.0, 1.0 if delta.y >= 0.0 else -1.0)
+		pen = py
+	# Physical separation: the enemy is pushed out of the player so the cars never pass
+	# through each other (racers and enemies alike).
+	e.position += n * pen
+	var vp := _car_velocity(p)
+	var ve := _car_velocity(e)
+	var closing := (vp - ve).dot(n)
+	if closing <= 20.0 or e.ram_cooldown > 0.0:
+		return
+	if e.is_racer:
+		# Race contacts are physical only, like the original (no crash damage between racers).
+		if e.grounded:
+			e.speed += n.x * closing * 0.45
+		if p.grounded:
+			p.speed *= 0.88
+		return
+	e.ram_cooldown = CONTACT_COOLDOWN
+	var dmg_enemy := clampf(closing * 0.18, 12.0, 140.0)
+	var ram_scale := clampf(e.ram_damage / 10.0, 0.6, 2.0)
+	var heavy_mult := 1.0
+	if e.enemy_type == "Car_MustangMK1":
+		heavy_mult = 3.0
+	elif e.enemy_type == "Car_MustangMK1a":
+		heavy_mult = 4.0
+	# No effective cap: the original's crash(0.7 * impulse * 3 or 4) for Mustang MK1/MK1a reaches
+	# about 0.048-0.064 * closing speed, so 48-96 damage at 1000-1500 px/s.
+	var dmg_player := clampf(closing * 0.016 * ram_scale * heavy_mult, 2.0, 100.0)
+	if e.grounded:
+		e.speed = clampf(e.speed + n.x * closing * 0.65, -e.max_speed * 1.4, e.max_speed * 1.4)
+	else:
+		e.air_velocity += n * closing * 0.55
+	if p.grounded:
+		p.speed *= clampf(1.0 - closing / 1400.0, 0.55, 0.9)
+	else:
+		p.air_velocity *= 0.8
+	e.take_damage(dmg_enemy, p.global_position)
+	p.take_damage(dmg_player, e.global_position)
+
 
 func _update_enemies() -> void:
 	if player == null:
@@ -1033,23 +1510,22 @@ func _update_enemies() -> void:
 			if e.is_racer:
 				e.active = not e.finished
 			else:
-				e.active = adx < 1750.0
-				if adx > 3000.0:
+				# Keep enemies placed ahead in the level until the player reaches them.
+				if e.global_position.x < ppos.x - 3000.0:
 					enemies.remove_at(i)
 					e.queue_free()
 					continue
+				e.active = adx < 1750.0
 			if not e.active:
 				continue
-			if not e.is_racer:
-				var d: float = e.global_position.distance_to(ppos)
-				if d < 96.0 and e.ram_cooldown <= 0.0:
-					e.ram_cooldown = 0.9
-					player.take_damage(e.ram_damage, e.global_position)
-					e.take_damage(16.0, ppos)
-					Audio.play_sfx("car_hit", -3.0)
-				if d < nearest_dist:
-					nearest_dist = d
-					nearest_pos = e.global_position + Vector2(0, -10)
+			_resolve_player_enemy_contact(e)
+			if e.dead:
+				continue
+			# Racers are unarmed in the original and immune to the player's weapons: never aim at them.
+			var d: float = e.global_position.distance_to(ppos)
+			if not e.is_racer and d < nearest_dist:
+				nearest_dist = d
+				nearest_pos = e.global_position + Vector2(0, -10)
 		elif e is Helicopter:
 			if e.dead:
 				continue
@@ -1059,7 +1535,7 @@ func _update_enemies() -> void:
 				if d2 < nearest_dist:
 					nearest_dist = d2
 					nearest_pos = e.global_position
-	if player != null and not player.dead:
+	if not player.dead:
 		player.aim_target = nearest_pos
 
 
@@ -1096,19 +1572,22 @@ func is_enemy_near(pos: Vector2, radius: float) -> bool:
 
 
 func damage_enemies_in_radius(pos: Vector2, radius: float, dmg: float) -> void:
+	# Falloff is measured from the hull surface (not the centre) and the inner 60% of the
+	# radius deals full damage, so a rocket fused on an armoured enemy still applies its
+	# full hit (a rocket must destroy Humvy/Humvy2 as the shop says).
 	for e in enemies.duplicate():
 		if e is EnemyCar:
 			if e.dead or not e.active or e.is_racer:
 				continue
-			var d: float = pos.distance_to(e.global_position)
-			if d < radius + e.hit_radius:
-				e.take_damage(dmg * clampf(1.0 - d / (radius * 1.6), 0.35, 1.0), pos)
+			if pos.distance_to(e.global_position) < radius + e.hit_radius:
+				var d: float = maxf(0.0, pos.distance_to(e.global_position) - e.hit_radius)
+				e.take_damage(dmg * clampf(1.0 - (d - radius * 0.6) / (radius * 1.6), 0.35, 1.0), pos)
 		elif e is Helicopter:
 			if e.dead or not e.active:
 				continue
-			var d2: float = pos.distance_to(e.global_position)
-			if d2 < radius + e.hit_radius:
-				e.take_damage(dmg * clampf(1.0 - d2 / (radius * 1.6), 0.35, 1.0), pos)
+			if pos.distance_to(e.global_position) < radius + e.hit_radius:
+				var d2: float = maxf(0.0, pos.distance_to(e.global_position) - e.hit_radius)
+				e.take_damage(dmg * clampf(1.0 - (d2 - radius * 0.6) / (radius * 1.6), 0.35, 1.0), pos)
 
 
 func rocket_explode(pos: Vector2, radius: float, dmg: float) -> void:
@@ -1118,44 +1597,50 @@ func rocket_explode(pos: Vector2, radius: float, dmg: float) -> void:
 	damage_props_in_radius(pos, radius, 60.0)
 
 
+func _next_enemy_spawn_delay() -> float:
+	# Original: createEnemy = 2 * randomInt(100, 300), decremented by 31/fps each frame.
+	return 2.0 * float(_spawn_rng.randi_range(100, 300)) / 31.0
+
+
+func _next_police_spawn_delay() -> float:
+	# Original: createPolice = 2 * (400 + floor(300 * random)).
+	return 2.0 * (400.0 + float(_spawn_rng.randi_range(0, 299))) / 31.0
+
+
 func _update_spawning(delta: float) -> void:
 	if is_race or player == null or player.dead:
 		return
-	spawn_timer -= delta
-	if spawn_timer > 0.0:
-		return
-	spawn_timer = _rng.randf_range(5.5, 8.5)
-	var active_count := 0
-	for e in enemies:
-		if e is EnemyCar and not e.is_racer and e.active and not e.dead:
-			active_count += 1
-	if active_count >= 4:
-		return
-	var side := -1.0 if _rng.randf() < 0.65 else 1.0
-	var sx := player.global_position.x + side * _rng.randf_range(760.0, 900.0)
-	if sx < -150.0 or sx > finish_x - 250.0:
-		sx = player.global_position.x - side * _rng.randf_range(760.0, 900.0)
-	if sx < -150.0 or sx > finish_x - 250.0:
-		return
+	enemy_spawn_timer -= delta
+	if enemy_spawn_timer <= 0.0:
+		enemy_spawn_timer = _next_enemy_spawn_delay()
+		_spawn_chase_enemy("Car_Bike1")
+	police_spawn_timer -= delta
+	if police_spawn_timer <= 0.0:
+		police_spawn_timer = _next_police_spawn_delay()
+		_spawn_chase_enemy("Car_Police")
+		Audio.play_sfx("siren", -14.0)
+
+
+func _spawn_chase_enemy(type_name: String) -> void:
+	# Original: x = -camera.x - 1000 + 10 × vx (m/s), i.e. behind the player:
+	# player.x - 1000 + 20 × vx (m/s).
+	var vx := player.speed if player.grounded else player.air_velocity.x
+	var desired_x := player.global_position.x - 1000.0 + vx * (20.0 / 24.0)
 	var space := get_world_2d().direct_space_state
-	var q := PhysicsRayQueryParameters2D.create(Vector2(sx, player.global_position.y - 420.0), Vector2(sx, player.global_position.y + 520.0), 1)
-	var hit := space.intersect_ray(q)
+	var base_y := player.last_safe_pos.y
+	var hit := {}
+	for candidate in [desired_x, player.global_position.x - 900.0, player.global_position.x - 600.0, player.global_position.x - 250.0]:
+		var cx: float = candidate
+		if cx < -580.0 or cx > finish_x - 250.0:
+			continue
+		var q := PhysicsRayQueryParameters2D.create(Vector2(cx, base_y - 420.0), Vector2(cx, base_y + 520.0), 1)
+		hit = space.intersect_ray(q)
+		if not hit.is_empty():
+			break
 	if hit.is_empty():
 		return
-	var r := _rng.randf()
-	var type_name := "Car_Bike1"
-	if r < 0.35:
-		type_name = "Car_Bike1"
-	elif r < 0.6:
-		type_name = "Car_Bike2"
-	elif r < 0.85:
-		type_name = "Car_Police"
-	else:
-		type_name = "Car_Lamborgini"
 	var e := _spawn_enemy(type_name, hit.position + Vector2(0, -40), 0.0)
 	e.active = true
-	if type_name == "Car_Police":
-		Audio.play_sfx("siren", -14.0)
 
 
 func _update_heli() -> void:
@@ -1190,9 +1675,8 @@ func _on_enemy_destroyed(e) -> void:
 	enemies.erase(e)
 	if e is Helicopter:
 		kills += 1
-		effects.explode(e.global_position, 160.0, true)
+		effects.explode(e.global_position, 160.0, true, -1.0)
 		_cam_shake = maxf(_cam_shake, 14.0)
-		Audio.play_sfx("big_explosion", -1.0)
 		if player != null and not player.dead:
 			var got := player.add_cash(float(e.reward))
 			effects.float_text(e.global_position + Vector2(0, -40), "+%d" % got, UI.COL_GOLD)
@@ -1201,11 +1685,15 @@ func _on_enemy_destroyed(e) -> void:
 	var car: EnemyCar = e
 	kills += 1
 	var big := car.enemy_type in ["Car_Humvy", "Car_Humvy2", "Car_MustangMK2"]
-	effects.explode(car.global_position, 110.0 if big else 80.0, big)
+	var car_pos := car.get_visual_center()
+	if effects != null:
+		var base_vel := car.air_velocity if not car.grounded else car.ground_tangent * car.speed
+		effects.spawn_scraps(car_pos, SCRAP_DEFS.get(car.enemy_type, []), car.facing, car.body_scale, car.rotation, base_vel)
+		effects.explode(car_pos, 110.0 if big else 80.0, big)
 	_cam_shake = maxf(_cam_shake, 8.0 if big else 5.0)
 	if car.reward > 0 and player != null and not player.dead:
 		var got2 := player.add_cash(float(car.reward))
-		effects.float_text(car.global_position + Vector2(0, -36), "+%d" % got2, UI.COL_GOLD)
+		effects.float_text(car_pos + Vector2(0, -36), "+%d" % got2, UI.COL_GOLD)
 	car.queue_free()
 
 
@@ -1234,6 +1722,8 @@ func _on_player_cash(amount: int) -> void:
 
 func _on_player_hit(_amount: float) -> void:
 	_cam_shake = maxf(_cam_shake, 9.0)
+	if effects != null and player != null:
+		effects.impact(player.global_position + Vector2(0, -10), Vector2.UP, Color(1.0, 0.35, 0.3))
 	if hud != null:
 		hud.flash_damage()
 	Audio.play_sfx("car_hit", -2.0)
@@ -1242,17 +1732,27 @@ func _on_player_hit(_amount: float) -> void:
 func _on_player_shot(pos: Vector2, dir: Vector2) -> void:
 	if effects != null:
 		effects.spawn_bullet(pos, dir, 920.0, player.gun_damage, true, Color(1.0, 0.85, 0.3))
+		effects.muzzle_flash(pos, dir, Color(1.0, 0.85, 0.35), 1.0)
+		effects.spawn_casing(pos, dir)
 
 
 func _on_player_rocket(pos: Vector2, dir: Vector2) -> void:
 	if effects != null:
-		effects.spawn_rocket(pos, dir, 640.0, 90.0, 130.0)
-	_cam_shake = maxf(_cam_shake, 4.0)
+		effects.spawn_rocket(pos, dir, 640.0, 150.0, 130.0)
+		effects.muzzle_flash(pos, dir, Color(1.0, 0.6, 0.25), 1.6)
+	_cam_shake = maxf(_cam_shake, 5.0)
 
 
-func _on_enemy_shot(pos: Vector2, dir: Vector2, dmg: float) -> void:
+func _on_enemy_shot(pos: Vector2, dir: Vector2, dmg: float, heavy: bool = false) -> void:
 	if effects != null:
-		effects.spawn_bullet(pos, dir, 560.0, dmg, false, Color(1.0, 0.35, 0.3))
+		if heavy:
+			effects.spawn_bullet(pos, dir, 620.0, dmg, false, Color(1.0, 0.3, 0.2))
+			effects.muzzle_flash(pos, dir, Color(1.0, 0.35, 0.2), 1.25)
+			effects.spawn_casing(pos, dir, Color(1.0, 0.55, 0.3))
+		else:
+			effects.spawn_bullet(pos, dir, 560.0, dmg, false, Color(1.0, 0.35, 0.3))
+			effects.muzzle_flash(pos, dir, Color(1.0, 0.45, 0.3), 0.85)
+			effects.spawn_casing(pos, dir)
 
 
 func _on_player_died() -> void:
@@ -1260,9 +1760,8 @@ func _on_player_died() -> void:
 		return
 	state = "lost"
 	if effects != null:
-		effects.explode(player.global_position, 150.0, true)
+		effects.explode(player.get_visual_center(), 150.0, true, 0.0)
 	_cam_shake = 16.0
-	Audio.play_sfx("big_explosion", 0.0)
 	Audio.stop_engine()
 	var kept := GameData.fail_level(cash_this_run)
 	await get_tree().create_timer(0.9).timeout
@@ -1276,7 +1775,7 @@ func _win() -> void:
 	if state != "playing":
 		return
 	state = "won"
-	player.set_physics_process(false)
+	player.start_finish_coast()
 	player.aim_target = null
 	Audio.stop_engine()
 	Audio.play_sfx("finish", -2.0)
@@ -1307,7 +1806,18 @@ func _win() -> void:
 	var trophies: Array = GameData.complete_level(level_id, stars, score, cash_this_run, kills, player.rockets_fired, player.nitro_used_total)
 	if trophies.size() > 0:
 		Audio.play_sfx("trophy", -4.0)
+	# The car coasts to a stop behind the line before the result panel appears: at least
+	# 0.6 s so the finish sound starts, then until the coast ends. The longest coast is
+	# sqrt(2 × distance / min decel) (2.25 s), plus 1 s of margin for a jump or a wheelie
+	# at the line; a car left on its roof still gets the panel at that cap.
 	await get_tree().create_timer(0.6).timeout
+	if not is_inside_tree() or state != "won":
+		return
+	var max_wait := sqrt(2.0 * PlayerCar.FINISH_COAST_DIST / PlayerCar.FINISH_COAST_MIN_DECEL) + 1.0
+	var waited := 0.6
+	while state == "won" and is_inside_tree() and player != null and player.finish_coast and waited < max_wait:
+		await get_tree().physics_frame
+		waited += get_physics_process_delta_time()
 	if not is_inside_tree() or state != "won":
 		return
 	if hud != null:
@@ -1350,7 +1860,12 @@ func _next_level() -> void:
 	Audio.stop_engine()
 	var main := get_tree().current_scene
 	if main and main.has_method("show_screen"):
-		main.show_screen("game", {"level": mini(level_id + 1, 12)})
+		var next := mini(level_id + 1, 12)
+		# Race missions (10-12) start with the car selection screen.
+		if next >= 10:
+			main.show_screen("choose_car", {"level": next})
+		else:
+			main.show_screen("game", {"level": next})
 
 
 func _to_menu() -> void:

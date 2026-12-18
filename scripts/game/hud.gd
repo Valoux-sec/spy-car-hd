@@ -9,7 +9,7 @@ signal menu_pressed
 signal next_pressed
 signal garage_pressed
 
-var touch := {"gas": false, "brake": false, "jump": false, "nitro": false, "rotate": false, "rocket_pressed": false}
+var touch := {"gas": false, "brake": false, "turbo": false, "jump": false, "rotate": false, "rocket_pressed": false}
 
 var _hp_bar: ProgressBar
 var _hp_label: Label
@@ -38,6 +38,13 @@ var _hp_fill_gold: StyleBoxFlat
 var _hp_fill_red: StyleBoxFlat
 var _hp_state := 0
 var _touch_only := false
+var _flash_tween: Tween
+var _last_hp_text := ""
+var _last_nitro_text := ""
+var _last_rockets_text := ""
+var _last_cash_text := ""
+var _last_progress_pct := -1
+var _last_progress_value := -1.0
 
 
 func _ready() -> void:
@@ -61,73 +68,74 @@ func _ready() -> void:
 	_hp_fill_gold = _fill_style(UI.COL_GOLD)
 	_hp_fill_red = _fill_style(UI.COL_RED)
 
-	# Top-left: mission + health + nitro
-	var tl := UI.panel(Color(0.04, 0.06, 0.15, 0.82), Color(0.13, 0.83, 0.93, 0.3), 18, 12)
+	# Top-left: mission + health + nitro (compact so the three top panels never overlap at 16:9)
+	var tl := UI.panel(Color(0.04, 0.06, 0.15, 0.82), Color(0.13, 0.83, 0.93, 0.3), 18, 14)
 	tl.position = Vector2(14, 12)
 	tl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	safe.add_child(tl)
 	var tlv := VBoxContainer.new()
-	tlv.add_theme_constant_override("separation", 5)
+	tlv.add_theme_constant_override("separation", 4)
 	tlv.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tl.add_child(tlv)
 	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 10)
+	head.add_theme_constant_override("separation", 8)
 	head.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tlv.add_child(head)
-	_level_label = UI.label("MISSION 01", 27, Color.WHITE, 800, true)
+	_level_label = UI.label("MISSION 01", 26, Color.WHITE, 800, true)
 	head.add_child(_level_label)
-	_loc_label = UI.label("NÉONS CITY", 18, UI.COL_CYAN, 700, true)
+	_loc_label = UI.label("NÉONS CITY", 17, UI.COL_CYAN, 700, true)
 	_loc_label.size_flags_vertical = Control.SIZE_SHRINK_END
 	head.add_child(_loc_label)
+	tlv.add_child(UI.hsep(Color(0.13, 0.83, 0.93, 0.22), 1))
 	var hp_row := HBoxContainer.new()
-	hp_row.add_theme_constant_override("separation", 8)
+	hp_row.add_theme_constant_override("separation", 6)
 	hp_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tlv.add_child(hp_row)
-	var hp_cap := UI.label("PV", 19, UI.COL_MUTED, 700)
-	hp_cap.custom_minimum_size = Vector2(58, 0)
+	var hp_cap := UI.label("PV", 18, UI.COL_MUTED, 700)
+	hp_cap.custom_minimum_size = Vector2(46, 0)
 	hp_row.add_child(hp_cap)
-	_hp_bar = _make_bar(UI.COL_GREEN, Vector2(250, 22))
+	_hp_bar = _make_bar(UI.COL_GREEN, Vector2(200, 22))
 	_hp_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	hp_row.add_child(_hp_bar)
-	_hp_label = UI.label("100", 21, Color.WHITE, 800)
-	_hp_label.custom_minimum_size = Vector2(54, 0)
+	_hp_label = UI.label("100", 20, Color.WHITE, 800)
+	_hp_label.custom_minimum_size = Vector2(44, 0)
 	_hp_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	hp_row.add_child(_hp_label)
 	var ni_row := HBoxContainer.new()
-	ni_row.add_theme_constant_override("separation", 8)
+	ni_row.add_theme_constant_override("separation", 6)
 	ni_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tlv.add_child(ni_row)
-	var ni_cap := UI.label("NITRO", 19, UI.COL_MUTED, 700)
-	ni_cap.custom_minimum_size = Vector2(58, 0)
+	var ni_cap := UI.label("NITRO", 18, UI.COL_MUTED, 700)
+	ni_cap.custom_minimum_size = Vector2(46, 0)
 	ni_row.add_child(ni_cap)
-	_nitro_bar = _make_bar(UI.COL_CYAN, Vector2(250, 15))
+	_nitro_bar = _make_bar(UI.COL_CYAN, Vector2(200, 14))
 	_nitro_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	ni_row.add_child(_nitro_bar)
-	_nitro_label = UI.label("100", 19, UI.COL_CYAN, 800)
-	_nitro_label.custom_minimum_size = Vector2(54, 0)
+	_nitro_label = UI.label("100", 18, UI.COL_CYAN, 800)
+	_nitro_label.custom_minimum_size = Vector2(44, 0)
 	_nitro_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	ni_row.add_child(_nitro_label)
 
 	# Top-center: progress
 	var tc := UI.panel(Color(0.04, 0.06, 0.15, 0.82), Color(1.0, 0.82, 0.25, 0.35), 18, 10)
 	tc.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	tc.offset_left = -232
+	tc.offset_left = -205
 	tc.offset_top = 12
-	tc.offset_right = 232
+	tc.offset_right = 205
 	tc.offset_bottom = 84
 	tc.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	safe.add_child(tc)
 	var tch := HBoxContainer.new()
-	tch.add_theme_constant_override("separation", 12)
+	tch.add_theme_constant_override("separation", 10)
 	tch.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tc.add_child(tch)
-	tch.add_child(UI.icon("res://assets/ui/flag_goal.png", Vector2(44, 44)))
-	_progress_bar = _make_bar(UI.COL_GOLD, Vector2(240, 20))
+	tch.add_child(UI.icon("res://assets/ui/flag_goal.png", Vector2(40, 40)))
+	_progress_bar = _make_bar(UI.COL_GOLD, Vector2(200, 20))
 	_progress_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_progress_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	tch.add_child(_progress_bar)
-	_progress_label = UI.label("0%", 26, UI.COL_GOLD, 800)
-	_progress_label.custom_minimum_size = Vector2(66, 0)
+	_progress_label = UI.label("0%", 24, UI.COL_GOLD, 800)
+	_progress_label.custom_minimum_size = Vector2(58, 0)
 	_progress_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_progress_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	tch.add_child(_progress_label)
@@ -135,38 +143,38 @@ func _ready() -> void:
 	# Top-right: cash, rockets, pause
 	var tr := HBoxContainer.new()
 	tr.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	tr.offset_left = -420
+	tr.offset_left = -360
 	tr.offset_top = 12
 	tr.offset_right = -14
-	tr.offset_bottom = 82
+	tr.offset_bottom = 76
 	tr.alignment = BoxContainer.ALIGNMENT_END
-	tr.add_theme_constant_override("separation", 10)
+	tr.add_theme_constant_override("separation", 8)
 	safe.add_child(tr)
-	var cash_panel := UI.panel(Color(0.04, 0.06, 0.15, 0.82), Color(1.0, 0.82, 0.25, 0.45), 18, 10)
+	var cash_panel := UI.panel(Color(0.04, 0.06, 0.15, 0.82), Color(1.0, 0.82, 0.25, 0.45), 18, 8)
 	cash_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var ch := HBoxContainer.new()
-	ch.add_theme_constant_override("separation", 8)
+	ch.add_theme_constant_override("separation", 6)
 	ch.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	ch.add_child(UI.icon("res://assets/ui/coin.png", Vector2(34, 34)))
-	_cash_label = UI.label("0", 28, UI.COL_GOLD, 800)
-	_cash_label.custom_minimum_size = Vector2(72, 0)
+	ch.add_child(UI.icon("res://assets/ui/coin.png", Vector2(32, 32)))
+	_cash_label = UI.label("0", 26, UI.COL_GOLD, 800)
+	_cash_label.custom_minimum_size = Vector2(64, 0)
 	ch.add_child(_cash_label)
 	cash_panel.add_child(ch)
 	tr.add_child(cash_panel)
-	var rocket_panel := UI.panel(Color(0.04, 0.06, 0.15, 0.82), Color(0.13, 0.83, 0.93, 0.4), 18, 10)
+	var rocket_panel := UI.panel(Color(0.04, 0.06, 0.15, 0.82), Color(0.13, 0.83, 0.93, 0.4), 18, 8)
 	rocket_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var rh := HBoxContainer.new()
 	rh.add_theme_constant_override("separation", 6)
 	rh.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	rh.add_child(UI.icon("res://assets/ui/rocket.png", Vector2(36, 36)))
-	_rocket_label = UI.label("x1", 28, Color.WHITE, 800)
+	rh.add_child(UI.icon("res://assets/ui/rocket.png", Vector2(34, 34)))
+	_rocket_label = UI.label("x1", 26, Color.WHITE, 800)
 	rh.add_child(_rocket_label)
 	rocket_panel.add_child(rh)
 	tr.add_child(rocket_panel)
 	var pause_btn := Button.new()
 	pause_btn.icon = UI.tex("res://assets/ui/pause_glyph.png")
 	pause_btn.expand_icon = true
-	pause_btn.custom_minimum_size = Vector2(68, 68)
+	pause_btn.custom_minimum_size = Vector2(64, 64)
 	pause_btn.focus_mode = Control.FOCUS_NONE
 	pause_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	pause_btn.add_theme_stylebox_override("normal", UI._stylebox(Color(0.04, 0.06, 0.15, 0.82), Color(0.13, 0.83, 0.93, 0.45), 18, 3, false))
@@ -178,28 +186,30 @@ func _ready() -> void:
 	)
 	tr.add_child(pause_btn)
 
-	# Touch controls
-	var brake_btn := _make_touch_btn("FREIN", "A / ←", Control.PRESET_BOTTOM_LEFT, 22, -154, 154, -22)
-	brake_btn.button_down.connect(func() -> void: touch["brake"] = true)
-	brake_btn.button_up.connect(func() -> void: touch["brake"] = false)
-	safe.add_child(brake_btn)
-	var jump_btn := _make_touch_btn("SAUT", "Espace", Control.PRESET_BOTTOM_LEFT, 170, -252, 284, -138)
-	jump_btn.button_down.connect(func() -> void: touch["jump"] = true)
-	jump_btn.button_up.connect(func() -> void: touch["jump"] = false)
-	safe.add_child(jump_btn)
-	var pitch_btn := _make_touch_btn("CABRER", "R", Control.PRESET_BOTTOM_LEFT, 22, -298, 154, -166)
-	pitch_btn.button_down.connect(func() -> void: touch["rotate"] = true)
-	pitch_btn.button_up.connect(func() -> void: touch["rotate"] = false)
-	safe.add_child(pitch_btn)
-	var gas_btn := _make_touch_btn("GAZ", "D / →", Control.PRESET_BOTTOM_RIGHT, -154, -154, -22, -22)
+	# Touch controls: one thumb per side. The car only moves while GAZ or TURBO is held
+	# (no input = brakes). TURBO sits in the bottom-left corner and does GAZ + NITRO at
+	# once. Right thumb: jump (hold in air = salto), manual roll/roof recovery and rocket.
+	var turbo_btn := _make_touch_btn("TURBO", "Maj / X", Control.PRESET_BOTTOM_LEFT, 22, -170, 182, -22, Color("22d3ee"), 22, 23, "GAZ + NITRO")
+	turbo_btn.button_down.connect(func() -> void: touch["turbo"] = true)
+	turbo_btn.button_up.connect(func() -> void: touch["turbo"] = false)
+	safe.add_child(turbo_btn)
+	var gas_btn := _make_touch_btn("GAZ", "D / →", Control.PRESET_BOTTOM_LEFT, 22, -328, 182, -180, Color("4ade80"), 24, 28)
 	gas_btn.button_down.connect(func() -> void: touch["gas"] = true)
 	gas_btn.button_up.connect(func() -> void: touch["gas"] = false)
 	safe.add_child(gas_btn)
-	var nitro_btn := _make_touch_btn("NITRO", "Maj", Control.PRESET_BOTTOM_RIGHT, -292, -154, -176, -38)
-	nitro_btn.button_down.connect(func() -> void: touch["nitro"] = true)
-	nitro_btn.button_up.connect(func() -> void: touch["nitro"] = false)
-	safe.add_child(nitro_btn)
-	var rocket_btn := _make_touch_btn("ROCK.", "E", Control.PRESET_BOTTOM_RIGHT, -154, -282, -36, -164)
+	var brake_btn := _make_touch_btn("FREIN", "A / ←", Control.PRESET_BOTTOM_LEFT, 22, -486, 182, -338, Color("ff5a76"), 24, 26, "RECUL")
+	brake_btn.button_down.connect(func() -> void: touch["brake"] = true)
+	brake_btn.button_up.connect(func() -> void: touch["brake"] = false)
+	safe.add_child(brake_btn)
+	var jump_btn := _make_touch_btn("SAUT", "Espace = salto", Control.PRESET_BOTTOM_RIGHT, -182, -170, -22, -22, Color("ffd23f"), 0, 0, "MAINTENIR = SALTO")
+	jump_btn.button_down.connect(func() -> void: touch["jump"] = true)
+	jump_btn.button_up.connect(func() -> void: touch["jump"] = false)
+	safe.add_child(jump_btn)
+	var rotate_btn := _make_touch_btn("CABRER", "R", Control.PRESET_BOTTOM_RIGHT, -182, -328, -22, -180, Color("a78bfa"), 24, 24, "MAINTENIR = ROULER")
+	rotate_btn.button_down.connect(func() -> void: touch["rotate"] = true)
+	rotate_btn.button_up.connect(func() -> void: touch["rotate"] = false)
+	safe.add_child(rotate_btn)
+	var rocket_btn := _make_touch_btn("ROQUETTE", "E", Control.PRESET_BOTTOM_RIGHT, -182, -486, -22, -338, Color("ff2e88"), 23, 23)
 	rocket_btn.button_down.connect(func() -> void: touch["rocket_pressed"] = true)
 	safe.add_child(rocket_btn)
 
@@ -219,6 +229,8 @@ func _fill_style(color: Color) -> StyleBoxFlat:
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = color
 	sb.set_corner_radius_all(6)
+	sb.shadow_color = Color(color.r, color.g, color.b, 0.35)
+	sb.shadow_size = 4
 	return sb
 
 
@@ -233,7 +245,7 @@ func _make_bar(color: Color, bar_size: Vector2) -> ProgressBar:
 	var bg := StyleBoxFlat.new()
 	bg.bg_color = Color(0.02, 0.04, 0.1, 0.92)
 	bg.set_corner_radius_all(int(bar_size.y / 2.0))
-	bg.border_color = Color(1, 1, 1, 0.18)
+	bg.border_color = Color(1, 1, 1, 0.22)
 	bg.set_border_width_all(2)
 	var fill := StyleBoxFlat.new()
 	fill.bg_color = color
@@ -243,32 +255,52 @@ func _make_bar(color: Color, bar_size: Vector2) -> ProgressBar:
 	return pb
 
 
-func _make_touch_btn(text: String, hint: String, preset: int, left: float, top: float, right: float, bottom: float) -> Button:
-	var touch_only := _touch_only
+func _make_touch_btn(text: String, hint: String, preset: int, left: float, top: float, right: float, bottom: float, accent: Color, font_size: int = 0, mobile_font_size: int = 0, touch_hint: String = "") -> Button:
 	var b := Button.new()
 	b.text = text
 	b.focus_mode = Control.FOCUS_NONE
 	b.keep_pressed_outside = true
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	b.add_theme_font_override("font", UI.font(800, true))
-	b.add_theme_font_size_override("font_size", 29 if touch_only else 24)
-	b.add_theme_color_override("font_color", Color(1, 1, 1, 0.94))
+	var fs := (mobile_font_size if mobile_font_size > 0 else 29) if _touch_only else (font_size if font_size > 0 else 24)
+	b.add_theme_font_size_override("font_size", fs)
+	b.add_theme_color_override("font_color", Color(1, 1, 1, 0.96))
 	b.add_theme_color_override("font_hover_color", Color.WHITE)
-	b.add_theme_color_override("font_pressed_color", UI.COL_CYAN)
-	b.add_theme_stylebox_override("normal", UI._stylebox(Color(0.05, 0.08, 0.18, 0.55), Color(0.13, 0.83, 0.93, 0.5), 26, 3, false))
-	b.add_theme_stylebox_override("hover", UI._stylebox(Color(0.08, 0.13, 0.28, 0.72), Color(0.13, 0.83, 0.93, 0.9), 26, 3, false))
-	b.add_theme_stylebox_override("pressed", UI._stylebox(Color(0.1, 0.2, 0.35, 0.88), Color(1, 1, 1, 0.9), 26, 3, false))
+	b.add_theme_color_override("font_pressed_color", Color.WHITE)
+	var hover_bg := Color(0.08 + accent.r * 0.08, 0.11 + accent.g * 0.08, 0.24 + accent.b * 0.08, 0.8)
+	var pressed_bg := Color(0.04 + accent.r * 0.32, 0.06 + accent.g * 0.32, 0.12 + accent.b * 0.32, 0.92)
+	# Thicker top border = colour accent without an extra draw call.
+	var sb_normal := UI._stylebox(Color(0.05, 0.08, 0.18, 0.62), Color(accent.r, accent.g, accent.b, 0.62), 26, 3, false)
+	sb_normal.border_width_top = 6
+	var sb_hover := UI._stylebox(hover_bg, Color(accent.r, accent.g, accent.b, 1.0), 26, 3, false)
+	sb_hover.border_width_top = 6
+	var sb_pressed := UI._stylebox(pressed_bg, Color(1, 1, 1, 0.92), 26, 3, false)
+	sb_pressed.border_width_top = 6
+	b.add_theme_stylebox_override("normal", sb_normal)
+	b.add_theme_stylebox_override("hover", sb_hover)
+	b.add_theme_stylebox_override("pressed", sb_pressed)
 	b.set_anchors_preset(preset)
 	b.offset_left = left
 	b.offset_top = top
 	b.offset_right = right
 	b.offset_bottom = bottom
-	if not touch_only:
-		var h := UI.label(hint, 15, Color(0.85, 0.9, 1, 0.75), 600)
+	var hint_col := Color(lerpf(1.0, accent.r, 0.35), lerpf(1.0, accent.g, 0.35), lerpf(1.0, accent.b, 0.35), 0.85)
+	if _touch_only:
+		if touch_hint != "":
+			var th := UI.label(touch_hint, 14, hint_col, 700)
+			th.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+			th.offset_top = -34
+			th.offset_bottom = -12
+			th.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			th.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			b.add_child(th)
+	else:
+		var h := UI.label(hint, 15, hint_col, 600)
 		h.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 		h.offset_top = -30
 		h.offset_bottom = -10
 		h.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		h.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		b.add_child(h)
 	return b
 
@@ -396,25 +428,31 @@ func _build_lose_overlay(root: Control) -> void:
 func setup(level_id: int, location_name: String, max_hp: float, max_nitro: float, rockets: int, is_race: bool) -> void:
 	_level_label.text = "MISSION %02d" % level_id
 	_loc_label.text = location_name.to_upper()
-	_hp_bar.max_value = max_hp
-	_hp_bar.value = max_hp
-	_hp_label.text = str(int(max_hp))
-	_nitro_bar.max_value = max_nitro
-	_nitro_bar.value = max_nitro
-	_nitro_label.text = str(int(max_nitro))
-	_rocket_label.text = "x%d" % rockets
-	_cash_label.text = "0"
-	_progress_bar.value = 0.0
-	_progress_label.text = "0%"
+	_last_hp_text = ""
+	_last_nitro_text = ""
+	_last_rockets_text = ""
+	_last_cash_text = ""
+	_last_progress_pct = -1
+	_last_progress_value = -1.0
+	_hp_state = -1
+	set_health(max_hp, max_hp)
+	set_nitro(max_nitro, max_nitro)
+	set_rockets(rockets)
+	set_cash(0)
+	set_progress(0.0)
 	_win_next_btn.visible = level_id < 12
-	if is_race:
-		_win_title.text = "COURSE TERMINÉE"
+	_win_title.text = "COURSE TERMINÉE" if is_race else "MISSION ACCOMPLIE"
 
 
 func set_health(hp: float, max_hp: float) -> void:
-	_hp_bar.max_value = max_hp
-	_hp_bar.value = hp
-	_hp_label.text = str(int(ceil(hp)))
+	if not is_equal_approx(_hp_bar.max_value, max_hp):
+		_hp_bar.max_value = max_hp
+	if not is_equal_approx(_hp_bar.value, hp):
+		_hp_bar.value = hp
+	var hp_text := str(int(ceil(hp)))
+	if hp_text != _last_hp_text:
+		_last_hp_text = hp_text
+		_hp_label.text = hp_text
 	var ratio := hp / maxf(max_hp, 1.0)
 	var state := 0 if ratio > 0.5 else (1 if ratio > 0.25 else 2)
 	if state != _hp_state:
@@ -423,44 +461,87 @@ func set_health(hp: float, max_hp: float) -> void:
 
 
 func set_nitro(n: float, max_n: float) -> void:
-	_nitro_bar.max_value = max_n
-	_nitro_bar.value = n
-	_nitro_label.text = str(int(n))
+	if not is_equal_approx(_nitro_bar.max_value, max_n):
+		_nitro_bar.max_value = max_n
+	if not is_equal_approx(_nitro_bar.value, n):
+		_nitro_bar.value = n
+	var n_text := str(int(n))
+	if n_text != _last_nitro_text:
+		_last_nitro_text = n_text
+		_nitro_label.text = n_text
 
 
 func set_rockets(n: int) -> void:
-	_rocket_label.text = "x%d" % n
+	var r_text := "x%d" % n
+	if r_text != _last_rockets_text:
+		_last_rockets_text = r_text
+		_rocket_label.text = r_text
 
 
 func set_cash(n: int) -> void:
-	_cash_label.text = UI.format_number(n)
+	var c_text := UI.format_number(n)
+	if c_text != _last_cash_text:
+		_last_cash_text = c_text
+		_cash_label.text = c_text
 
 
 func set_progress(ratio: float) -> void:
 	var r := clampf(ratio, 0.0, 1.0)
-	_progress_bar.value = r * _progress_bar.max_value
-	_progress_label.text = "%d%%" % int(r * 100.0)
+	var v := r * _progress_bar.max_value
+	if absf(v - _last_progress_value) >= 0.05:
+		_last_progress_value = v
+		_progress_bar.value = v
+	var pct := int(r * 100.0)
+	if pct != _last_progress_pct:
+		_last_progress_pct = pct
+		_progress_label.text = "%d%%" % pct
 
 
 func flash_damage() -> void:
+	if _flash_tween != null and _flash_tween.is_valid():
+		_flash_tween.kill()
 	_flash.color.a = 0.28
-	var tw := create_tween()
-	tw.tween_property(_flash, "color:a", 0.0, 0.35)
+	_flash_tween = create_tween()
+	_flash_tween.tween_property(_flash, "color:a", 0.0, 0.35)
+
+
+func release_touch() -> void:
+	# Clear held touch buttons (pause, focus loss) so no input stays stuck.
+	for k in touch.keys():
+		touch[k] = false
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+		release_touch()
 
 
 func show_pause(v: bool) -> void:
+	if v:
+		release_touch()
 	_pause_overlay.visible = v
 
 
+func _coins_text(n: int) -> String:
+	return "pièce" if absi(n) <= 1 else "pièces"
+
+
 func show_win(data: Dictionary) -> void:
+	release_touch()
 	_win_title.text = str(data.get("title", "MISSION ACCOMPLIE"))
 	_win_score.text = "SCORE  %s" % UI.format_number(int(data.get("score", 0)))
 	_win_breakdown.text = str(data.get("breakdown", ""))
-	_win_coins.text = "+ %s pièces" % UI.format_number(int(data.get("coins", 0)))
+	var coins := int(data.get("coins", 0))
+	_win_coins.text = "+ %s %s" % [UI.format_number(coins), _coins_text(coins)]
 	var trophies: Array = data.get("trophies", [])
-	_win_trophies.text = ("Succès débloqué : " + ", ".join(trophies)) if trophies.size() > 0 else ""
-	_win_next_btn.visible = int(data.get("level", 1)) < 12
+	if trophies.size() == 1:
+		_win_trophies.text = "Succès débloqué : " + ", ".join(trophies)
+	elif trophies.size() > 1:
+		_win_trophies.text = "Succès débloqués : " + ", ".join(trophies)
+	else:
+		_win_trophies.text = ""
 	for c in _win_stars.get_children():
+		_win_stars.remove_child(c)
 		c.queue_free()
 	var stars := int(data.get("stars", 1))
 	for i in range(3):
@@ -480,7 +561,12 @@ func show_win(data: Dictionary) -> void:
 
 
 func show_lose(data: Dictionary) -> void:
-	_lose_coins.text = "Argent conservé : +%s pièces (25%%)" % UI.format_number(int(data.get("kept", 0)))
+	release_touch()
+	var kept := int(data.get("kept", 0))
+	if kept > 0:
+		_lose_coins.text = "Argent conservé : +%s %s (25%%)" % [UI.format_number(kept), _coins_text(kept)]
+	else:
+		_lose_coins.text = "Aucun argent conservé"
 	_lose_overlay.visible = true
 	_lose_overlay.modulate.a = 0.0
 	var tw := create_tween()
