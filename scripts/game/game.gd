@@ -125,6 +125,9 @@ const PROP_SIM_RANGE := 1900.0
 const PROP_GROUND_FRICTION := 900.0
 # Player / enemy physical contact: one damaging hit per contact, then the cars separate.
 const CONTACT_COOLDOWN := 0.35
+# Enemy car / enemy car contact: a pair stays in the same contact episode while the boxes
+# touch or are within this gap (px); leaving it allows a new hit on the next touch.
+const CAR_CONTACT_SLOP := 6.0
 # Original gun targeting (Weapon._update): game.targets holds the destructible or explosive
 # props, and the nearest one within 300 px ahead of the gun mount is aimed before enemy cars.
 const AIM_PROP_RANGE := 300.0
@@ -178,6 +181,7 @@ var _decor_textures: Dictionary = {}
 var pickups: Array[Dictionary] = []
 var props: Array[Dictionary] = []
 var enemies: Array = []
+var _car_contacts: Dictionary = {}
 var _fire_nodes: Array[Dictionary] = []
 var _visible_pickups: Array[Dictionary] = []
 var _pickup_buckets: Dictionary = {}
@@ -1817,6 +1821,97 @@ func _resolve_player_enemy_contact(e: EnemyCar) -> void:
 	p.take_damage(dmg_player, e.global_position)
 
 
+func _resolve_enemy_car_contacts() -> void:
+	# Original DisposableContact (Box2D PostSolve) in normal levels: two non-player cars that
+	# touch take hit(0.5 * impulse), once per contact (only the first PostSolve after a
+	# BeginContact deals damage, not the next ones while the contact persists).
+	# Car bodies: 1 kg, restitution 0.1, 24 px per metre (same convention as the props):
+	# normal impulse = 1.1 x (1 x 1 / (1 + 1)) x closing / 24 = 0.55 x closing / 24, so each
+	# of the two touching cars takes hit(0.5 * impulse) = closing / 87.27. The original gives
+	# hit(0.5 * impulse) to one chassis and crash(0.7 * impulse) to the other car through its
+	# wheels; the remake has no wheel fixtures, so both touching cars take the same hit.
+	# Race levels (id > 9) deal no car damage in the original: racers are left out of this
+	# resolver, so the race flow stays unchanged. The cars are kinematic boxes: the boxes are
+	# separated on contact (which would end the contact), so a pair stays in the same contact
+	# episode while the boxes touch or are within CAR_CONTACT_SLOP of each other.
+	if is_race:
+		return
+	var cars: Array[EnemyCar] = []
+	for e in enemies:
+		if e is EnemyCar and e.active and not e.dead and not e.is_racer:
+			cars.append(e)
+	var next_contacts: Dictionary = {}
+	for i in range(cars.size()):
+		var a: EnemyCar = cars[i]
+		if a.dead or not is_instance_valid(a):
+			continue
+		var ah := _car_half_extents(a)
+		for j in range(i + 1, cars.size()):
+			var b: EnemyCar = cars[j]
+			if b.dead or not is_instance_valid(b):
+				continue
+			var ac := a.get_visual_center()
+			var bc := b.get_visual_center()
+			var bh := _car_half_extents(b)
+			var delta := bc - ac
+			var px := ah.x + bh.x - absf(delta.x)
+			var py := ah.y + bh.y - absf(delta.y)
+			var in_episode: bool = _car_contacts.has(a) and (_car_contacts[a] as Dictionary).has(b)
+			if px <= 0.0 or py <= 0.0:
+				if in_episode and Vector2(maxf(-px, 0.0), maxf(-py, 0.0)).length() <= CAR_CONTACT_SLOP:
+					_mark_car_contact(next_contacts, a, b)
+				continue
+			var n := Vector2.ZERO
+			var pen := 0.0
+			if px <= py:
+				n = Vector2(1.0 if delta.x >= 0.0 else -1.0, 0.0)
+				pen = px
+				# Horizontal contact: push both cars apart by half the overlap each.
+				a.position -= n * (pen * 0.5)
+				b.position += n * (pen * 0.5)
+			else:
+				n = Vector2(0.0, 1.0 if delta.y >= 0.0 else -1.0)
+				pen = py
+				# Vertical contact: lift the upper car only, so the lower one is not driven
+				# into the ground.
+				if n.y < 0.0:
+					b.position.y -= pen
+				else:
+					a.position.y -= pen
+			# Equal-mass push along the contact normal: both cars meet at the mean speed,
+			# so the rear car shoves the front one instead of crossing it.
+			var closing := (_car_velocity(a) - _car_velocity(b)).dot(n)
+			if closing > 20.0:
+				if a.grounded:
+					a.speed -= n.x * closing * 0.5
+				else:
+					a.air_velocity -= n * closing * 0.5
+				if b.grounded:
+					b.speed += n.x * closing * 0.5
+				else:
+					b.air_velocity += n * closing * 0.5
+			if in_episode:
+				_mark_car_contact(next_contacts, a, b)
+				continue
+			if closing <= 20.0:
+				continue
+			var impulse := closing / IMPULSE_RATIO * 0.55
+			var dmg := 0.5 * impulse
+			a.take_damage(dmg, bc)
+			b.take_damage(dmg, ac)
+			if a.dead or not is_instance_valid(a):
+				break
+			if not b.dead:
+				_mark_car_contact(next_contacts, a, b)
+	_car_contacts = next_contacts
+
+
+func _mark_car_contact(contacts: Dictionary, a: EnemyCar, b: EnemyCar) -> void:
+	if not contacts.has(a):
+		contacts[a] = {}
+	(contacts[a] as Dictionary)[b] = true
+
+
 func _is_gun_target_prop(p: Dictionary) -> bool:
 	# Original PhysicsDecor adds a prop to game.targets when it is destructible (positive
 	# Health_* sum) or explosive (BlackSmoke_mk: aviation bombs and grenades).
@@ -1852,6 +1947,7 @@ func _aim_prop_in_front() -> Variant:
 func _update_enemies() -> void:
 	if player == null:
 		return
+	_resolve_enemy_car_contacts()
 	var ppos := player.global_position
 	var nearest_dist := 720.0
 	var nearest_pos: Variant = null
