@@ -443,8 +443,8 @@ func _update_combat(delta: float) -> void:
 
 func take_damage(amount: float, from_pos: Vector2 = Vector2.ZERO, knockback: bool = true) -> void:
 	# The original has no invulnerability after a hit: every hit counts. blink_timer only
-	# drives the short hit flash.
-	if dead:
+	# drives the short hit flash. A negative amount is ignored instead of healing.
+	if dead or amount <= 0.0:
 		return
 	hp = maxf(0.0, hp - amount)
 	_update_damage_visuals()
@@ -497,7 +497,7 @@ func _on_fell_in_pit() -> void:
 
 
 func heal(amount: float) -> void:
-	if dead:
+	if dead or amount <= 0.0:
 		return
 	hp = minf(max_hp, hp + amount)
 	_update_damage_visuals()
@@ -505,6 +505,8 @@ func heal(amount: float) -> void:
 
 
 func add_nitro(amount: float) -> void:
+	if amount <= 0.0:
+		return
 	nitro = minf(max_nitro, nitro + amount)
 	nitro_changed.emit(nitro, max_nitro)
 
@@ -517,7 +519,7 @@ func boost_forward(amount: float) -> void:
 
 
 func add_cash(base_value: float) -> int:
-	if dead:
+	if dead or base_value <= 0.0:
 		return 0
 	var amount := int(round(base_value * GameData.get_cash_mult()))
 	cash_collected.emit(amount)

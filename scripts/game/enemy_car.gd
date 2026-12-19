@@ -134,7 +134,7 @@ func _physics_process(delta: float) -> void:
 
 
 func take_damage(amount: float, _from_pos: Vector2 = Vector2.ZERO) -> void:
-	if dead:
+	if dead or amount <= 0.0:
 		return
 	hp -= amount
 	set_damage_fraction(hp / maxf(max_hp, 1.0))

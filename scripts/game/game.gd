@@ -217,6 +217,11 @@ func _ready() -> void:
 	enemy_spawn_timer = _next_enemy_spawn_delay()
 	police_spawn_timer = 800.0 / 31.0
 	level_data = GameData.get_level_data(level_id)
+	if level_data.is_empty():
+		# Missing or unusable level file: never crash, go back to the mission list.
+		push_warning("Niveau %d introuvable ou invalide" % level_id)
+		call_deferred("_abort_missing_level")
+		return
 	finish_x = float(level_data.get("finish_x", 18000.0))
 	location_id = clampi(int(level_data.get("location", 1)), 1, 4)
 	is_race = level_id >= 10
@@ -266,6 +271,14 @@ func _ready() -> void:
 			call_deferred("_debug_die")
 		if OS.get_cmdline_user_args().has("--pause"):
 			call_deferred("toggle_pause")
+
+
+func _abort_missing_level() -> void:
+	var main := get_tree().current_scene
+	if main != null and main.has_method("show_screen"):
+		main.show_screen("levels")
+	elif is_inside_tree():
+		get_tree().change_scene_to_file("res://scenes/Main.tscn")
 
 
 func _warm_runtime_assets() -> void:
@@ -777,6 +790,8 @@ func _prop_def(t: String) -> Dictionary:
 func _add_pickup(type_name: String, pos: Vector2, w: float, h: float) -> void:
 	var tex_name: String = PICKUP_TEX[type_name]
 	var tex: Texture2D = UI.tex("res://assets/sprites/pickups/%s.webp" % tex_name)
+	if tex == null:
+		return
 	var s := Sprite2D.new()
 	s.texture = tex
 	s.position = pos
@@ -806,19 +821,20 @@ func _add_prop(type_name: String, def: Dictionary, pos: Vector2, rot: float, w: 
 	if def.has("tex"):
 		var tex_path: String = str(def.get("path", "res://assets/sprites/props/%s.webp" % def.tex))
 		var tex: Texture2D = UI.tex(tex_path)
-		s = Sprite2D.new()
-		s.texture = tex
-		s.position = pos
-		s.rotation = rot
-		if w > 0.0 and h > 0.0:
-			s.scale = Vector2(w / float(tex.get_width()), h / float(tex.get_height()))
-		else:
-			var tex_scale := DECOR_TEX_SCALE if tex_path.begins_with("res://assets/sprites/decor/") else PROP_TEX_SCALE
-			s.scale = Vector2.ONE / tex_scale
-		if def.has("tint"):
-			s.modulate = def.tint
-		s.z_index = 0
-		world.add_child(s)
+		if tex != null:
+			s = Sprite2D.new()
+			s.texture = tex
+			s.position = pos
+			s.rotation = rot
+			if w > 0.0 and h > 0.0:
+				s.scale = Vector2(w / float(tex.get_width()), h / float(tex.get_height()))
+			else:
+				var tex_scale := DECOR_TEX_SCALE if tex_path.begins_with("res://assets/sprites/decor/") else PROP_TEX_SCALE
+				s.scale = Vector2.ONE / tex_scale
+			if def.has("tint"):
+				s.modulate = def.tint
+			s.z_index = 0
+			world.add_child(s)
 	var radius_val := float(def.get("radius", 30.0))
 	if kind == "ice":
 		radius_val = maxf(60.0, maxf(w, h) * 0.5)

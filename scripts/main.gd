@@ -18,11 +18,16 @@ var _shot_count := 0
 var _bench_start_ms := 0
 var _bench_phys_start := 0
 var _safe_poll := 0.0
+var _quitting := false
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_parse_args()
+	# Desktop: a window close goes through _quit_cleanly() so the audio stops and the
+	# mixer releases its playbacks before the engine shuts down.
+	if not OS.has_feature("mobile") and not OS.has_feature("web"):
+		get_tree().auto_accept_quit = false
 	get_viewport().size_changed.connect(_update_safe_area)
 	_setup_display()
 	_update_safe_area()
@@ -61,6 +66,24 @@ func _ready() -> void:
 
 func _exit_tree() -> void:
 	UI.clear_cache()
+	if not OS.has_feature("mobile") and not OS.has_feature("web") and get_tree() != null:
+		get_tree().auto_accept_quit = true
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		_quit_cleanly()
+
+
+func _quit_cleanly(exit_code: int = 0) -> void:
+	if _quitting:
+		return
+	_quitting = true
+	get_tree().paused = false
+	Audio.shutdown()
+	# Let the audio thread drop the stopped playbacks before the engine exits.
+	await get_tree().create_timer(0.2, true, false, true).timeout
+	get_tree().quit(exit_code)
 
 
 ## Fullscreen on phones (edge to edge, both landscape orientations) and desktop option.
@@ -98,13 +121,18 @@ func _update_safe_area() -> void:
 
 
 func _parse_args() -> void:
+	var dev_tools := OS.is_debug_build()
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--"):
 			var kv := a.substr(2).split("=", true, 1)
+			var key: String = kv[0]
+			# Capture, benchmark and autopilot tools only exist in debug builds.
+			if not dev_tools and key in GameData.DEV_ARGS:
+				continue
 			if kv.size() == 2:
-				_args[kv[0]] = kv[1]
+				_args[key] = kv[1]
 			else:
-				_args[kv[0]] = "1"
+				_args[key] = "1"
 
 
 func show_screen(screen_name: String, params: Dictionary = {}) -> void:
@@ -169,7 +197,7 @@ func _process(delta: float) -> void:
 		if _bench_count >= _bench_skip + _bench_frames:
 			_bench_done = true
 			_report_benchmark()
-			get_tree().quit()
+			_quit_cleanly()
 
 
 func _physics_process(delta: float) -> void:
@@ -212,7 +240,7 @@ func _capture_and_quit() -> void:
 		print("SHOT_SAVED ", path, " err=", err, " size=", img.get_size())
 	else:
 		print("SHOT_FAILED no image")
-	get_tree().quit()
+	_quit_cleanly()
 
 
 func _report_benchmark() -> void:

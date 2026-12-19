@@ -166,7 +166,13 @@ static func font(weight: int = 700, italic: bool = false) -> Font:
 static func tex(path: String) -> Texture2D:
 	if _tex_cache.has(path):
 		return _tex_cache[path]
-	var t: Texture2D = load(path)
+	var t: Texture2D = null
+	if ResourceLoader.exists(path):
+		var res: Resource = load(path)
+		if res is Texture2D:
+			t = res
+	else:
+		push_warning("Texture manquante : %s" % path)
 	_tex_cache[path] = t
 	return t
 

@@ -2,6 +2,9 @@ extends Node
 ## GameData autoload: save file, upgrades, shop, trophies, level helpers.
 
 const SAVE_PATH := "user://save.json"
+## Save format version. Version 1 = original files without a "version" key.
+const SAVE_VERSION := 2
+const MAX_COINS := 999_999_999
 const LEVEL_COUNT := 12
 const LOCATION_NAMES := ["Néons City", "Canyon Ardant", "Port Industriel", "Base Arctique"]
 const LOCATION_PREVIEWS := [
@@ -54,6 +57,9 @@ const RACE_PRIZES := [2500, 1500, 800, 400, 200, 100]
 # User arguments (after `--`) of the automated capture/benchmark/autopilot tools; a run with
 # one of them must never write the player's save file.
 const TEST_ARGS := ["no-save", "screen", "level", "autopilot", "nocull", "bench", "trace", "shot", "frames", "skip", "fakesafe", "touchui", "die", "pause", "nearfinish"]
+# Development-only arguments: ignored by release builds, so the benchmark, capture and
+# autopilot tools are never active in a production build. "--no-save" stays allowed.
+const DEV_ARGS := ["screen", "level", "autopilot", "nocull", "bench", "trace", "shot", "frames", "skip", "fakesafe", "touchui", "die", "pause", "nearfinish"]
 const TROPHIES := [
 	{"id": "kills10", "name": "Premier sang", "desc": "Détruire 10 ennemis"},
 	{"id": "kills50", "name": "Nettoyeur", "desc": "Détruire 50 ennemis"},
@@ -72,8 +78,15 @@ const TROPHIES := [
 var data: Dictionary = {}
 # False until _ready() has checked the run mode: saving before that stays a safe no-op.
 var save_enabled := false
+# Save file and rolling backup. Kept as variables so the automated tests can point them at
+# temporary files instead of the player's save.
+var save_path := SAVE_PATH
+var backup_path := SAVE_PATH + ".bak"
+# True when the last load_game() had to restore the backup file.
+var last_load_used_backup := false
 var _level_cache: Dictionary = {}
 var _threshold_cache: Dictionary = {}
+var _texture_cache: Dictionary = {}
 
 
 func _ready() -> void:
@@ -97,6 +110,7 @@ func _is_test_run() -> bool:
 
 func _default_data() -> Dictionary:
 	return {
+		"version": SAVE_VERSION,
 		"coins": 0,
 		"stars": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
 		"best_scores": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
@@ -118,71 +132,282 @@ func _default_data() -> Dictionary:
 	}
 
 
-func load_game() -> void:
-	data = _default_data()
-	if FileAccess.file_exists(SAVE_PATH):
-		var f := FileAccess.open(SAVE_PATH, FileAccess.READ)
-		if f:
-			var parsed: Variant = JSON.parse_string(f.get_as_text())
-			if parsed is Dictionary:
-				for k in parsed.keys():
-					if data.has(k):
-						data[k] = parsed[k]
-	# Sanity checks / migrations
-	for key in ["stars", "best_scores", "trophies"]:
-		var arr: Array = data[key]
-		while arr.size() < LEVEL_COUNT:
-			arr.append(0 if key != "trophies" else false)
-		if arr.size() > LEVEL_COUNT:
-			arr.resize(LEVEL_COUNT)
-	for id in UPGRADE_ORDER:
-		if not data.upgrades.has(id):
-			data.upgrades[id] = 0
-		data.upgrades[id] = clampi(int(data.upgrades[id]), 0, int(UPGRADES[id].max))
-	if not PAINTS.has(data.paint):
-		data.paint = "red"
-	if not data.paints_owned.has(data.paint):
-		data.paints_owned.append(data.paint)
-	var vid := str(data.vehicle)
-	if not is_vehicle_unlocked(vid):
+# ---------------------------------------------------------------- validation helpers
+
+func _is_number(v: Variant) -> bool:
+	return v is int or v is float
+
+
+func _to_int(v: Variant, def: int, lo: int, hi: int) -> int:
+	if v is bool:
+		return def
+	if v is int:
+		return clampi(v, lo, hi)
+	if v is float:
+		if is_nan(v) or is_inf(v):
+			return def
+		return clampi(int(v), lo, hi)
+	return def
+
+
+func _to_float(v: Variant, def: float, lo: float, hi: float) -> float:
+	if not _is_number(v):
+		return def
+	var f := float(v)
+	if is_nan(f) or is_inf(f):
+		return def
+	return clampf(f, lo, hi)
+
+
+func _sanitize_fixed(v: Variant, size: int, lo: int, hi: int, def: int) -> Array:
+	# Fixed-size integer list: wrong type, wrong length or bad entries fall back to defaults.
+	var out: Array = []
+	out.resize(size)
+	out.fill(def)
+	if v is Array:
+		var src: Array = v
+		for i in range(mini(src.size(), size)):
+			out[i] = _to_int(src[i], def, lo, hi)
+	return out
+
+
+func _sanitize_flags(v: Variant, size: int) -> Array:
+	var out: Array = []
+	out.resize(size)
+	out.fill(false)
+	if v is Array:
+		var src: Array = v
+		for i in range(mini(src.size(), size)):
+			out[i] = src[i] if src[i] is bool else false
+	return out
+
+
+## Migrations between save versions. Each step keeps the existing progress; a save without
+## a "version" key is the original version 1 layout (same keys as version 2).
+func _migrate_data(src: Dictionary, from_version: int) -> Dictionary:
+	var d := src.duplicate(true)
+	if from_version < 1:
+		# Version 0 (no version key): original layout, nothing to rename.
+		from_version = 1
+	if from_version < 2:
+		# Version 1 -> 2: the "version" key was added; every value is validated afterwards
+		# by sanitize_data(). Nothing is removed from the old save.
+		d["version"] = 2
+	return d
+
+
+## Returns a clean, fully validated copy of any parsed save value. Never throws: wrong
+## types, missing keys, wrong array sizes and out-of-range values fall back to safe values.
+func sanitize_data(parsed: Variant) -> Dictionary:
+	if not (parsed is Dictionary):
+		return _default_data()
+	var src: Dictionary = parsed
+	var from_version := 0
+	if _is_number(src.get("version", null)):
+		from_version = clampi(int(src.get("version")), 0, SAVE_VERSION)
+	var d := _migrate_data(src, from_version)
+	var defaults := _default_data()
+
+	d["version"] = SAVE_VERSION
+	d["coins"] = _to_int(d.get("coins"), 0, 0, MAX_COINS)
+	d["unlocked"] = _to_int(d.get("unlocked"), 1, 1, LEVEL_COUNT)
+	d["rockets_level"] = _to_int(d.get("rockets_level"), 1, 1, 3)
+	for key in ["kills", "rockets_fired", "nitro_used", "levels_done", "runs"]:
+		d[key] = _to_int(d.get(key), 0, 0, MAX_COINS)
+	d["music"] = _to_float(d.get("music"), 0.7, 0.0, 1.0)
+	d["sfx"] = _to_float(d.get("sfx"), 0.8, 0.0, 1.0)
+	d["fullscreen"] = d.get("fullscreen") if d.get("fullscreen") is bool else false
+
+	d["stars"] = _sanitize_fixed(d.get("stars"), LEVEL_COUNT, 0, 3, 0)
+	d["best_scores"] = _sanitize_fixed(d.get("best_scores"), LEVEL_COUNT, 0, MAX_COINS, 0)
+	d["trophies"] = _sanitize_flags(d.get("trophies"), TROPHIES.size())
+
+	# Upgrades: only the known ids, each clamped to its maximum level.
+	var upgrades: Dictionary = (defaults["upgrades"] as Dictionary).duplicate()
+	var src_up: Variant = d.get("upgrades", null)
+	if src_up is Dictionary:
+		var up: Dictionary = src_up
+		for id in UPGRADE_ORDER:
+			upgrades[id] = _to_int(up.get(id, 0), 0, 0, int(UPGRADES[id].max))
+	d["upgrades"] = upgrades
+
+	# Paints: only existing paints, no duplicates, "red" always owned.
+	var owned: Array = []
+	var src_owned: Variant = d.get("paints_owned", null)
+	if src_owned is Array:
+		for v in src_owned:
+			if v is String and PAINTS.has(v) and not owned.has(v):
+				owned.append(v)
+	if not owned.has("red"):
+		owned.push_front("red")
+	var paint: Variant = d.get("paint", "red")
+	if not (paint is String) or not PAINTS.has(paint):
+		paint = "red"
+	if not owned.has(paint):
+		owned.append(paint)
+	d["paint"] = paint
+	d["paints_owned"] = owned
+
+	# Vehicles: only a known, unlocked racer; otherwise the Spy Car ("").
+	var total := 0
+	for v in d["stars"]:
+		total += int(v)
+	var vid: Variant = d.get("vehicle", "")
+	if not (vid is String) or str(vid) == "" or not VEHICLES.has(str(vid)) or total < int(VEHICLES[str(vid)].stars):
 		vid = ""
-	data.vehicle = vid
-	data.unlocked = clampi(int(data.unlocked), 1, LEVEL_COUNT)
-	data.rockets_level = clampi(int(data.rockets_level), 1, 3)
-	data.coins = maxi(0, int(data.coins))
+	d["vehicle"] = vid
+
+	# Progression coherence: a level that has stars or a record is unlocked, and so is the
+	# next one. unlocked never goes down and never exceeds LEVEL_COUNT.
+	var unlocked := int(d["unlocked"])
+	for i in range(LEVEL_COUNT):
+		if int(d["stars"][i]) > 0 or int(d["best_scores"][i]) > 0:
+			unlocked = maxi(unlocked, mini(i + 2, LEVEL_COUNT))
+	d["unlocked"] = clampi(unlocked, 1, LEVEL_COUNT)
+	return d
+
+
+# ---------------------------------------------------------------- save file
+
+func _parse_json(text: String) -> Variant:
+	# JSON.parse_string() logs an engine error for a broken document. A corrupted save or
+	# level file is an expected case handled here, so parse without logging.
+	if text.strip_edges() == "":
+		return null
+	var parser := JSON.new()
+	if parser.parse(text) != OK:
+		return null
+	return parser.data
+
+
+func _is_valid_save_text(text: String) -> bool:
+	var parsed: Variant = _parse_json(text)
+	return parsed is Dictionary and not (parsed as Dictionary).is_empty()
+
+
+func _load_save_file(path: String) -> bool:
+	if path == "" or not FileAccess.file_exists(path):
+		return false
+	var f := FileAccess.open(path, FileAccess.READ)
+	if f == null:
+		return false
+	var text := f.get_as_text()
+	f.close()
+	var parsed: Variant = _parse_json(text)
+	# An empty or non-dictionary document is treated as corrupted.
+	if not (parsed is Dictionary) or (parsed as Dictionary).is_empty():
+		return false
+	data = sanitize_data(parsed)
+	return true
+
+
+func _write_raw(path: String, text: String) -> bool:
+	# Write text through a temporary file, check it, then move it into place.
+	var tmp := path + ".tmp"
+	var f := FileAccess.open(tmp, FileAccess.WRITE)
+	if f == null:
+		return false
+	f.store_string(text)
+	f.flush()
+	var err := f.get_error()
+	f.close()
+	if err != OK:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(tmp))
+		return false
+	var verify := FileAccess.open(tmp, FileAccess.READ)
+	var ok := verify != null and _parse_json(verify.get_as_text()) is Dictionary
+	if verify != null:
+		verify.close()
+	if not ok:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(tmp))
+		return false
+	var abs_tmp := ProjectSettings.globalize_path(tmp)
+	var abs_path := ProjectSettings.globalize_path(path)
+	var rename_err := DirAccess.rename_absolute(abs_tmp, abs_path)
+	if rename_err != OK:
+		# Some file systems refuse to rename over an existing file: remove it first.
+		if FileAccess.file_exists(path):
+			DirAccess.remove_absolute(abs_path)
+		rename_err = DirAccess.rename_absolute(abs_tmp, abs_path)
+	if rename_err != OK:
+		DirAccess.remove_absolute(abs_tmp)
+		return false
+	return true
+
+
+func _write_atomic(path: String, bak: String, text: String) -> bool:
+	# Never write data that cannot be parsed back as a save dictionary.
+	var check: Variant = _parse_json(text)
+	if not (check is Dictionary) or (check as Dictionary).is_empty():
+		return false
+	# Keep the previous valid save as the rolling backup before replacing it.
+	if bak != "" and bak != path and FileAccess.file_exists(path):
+		var old_text := FileAccess.get_file_as_string(path)
+		if _is_valid_save_text(old_text):
+			_write_raw(bak, old_text)
+	return _write_raw(path, text)
+
+
+func load_game() -> void:
+	last_load_used_backup = false
+	data = _default_data()
+	if _load_save_file(save_path):
+		return
+	if backup_path != "" and _load_save_file(backup_path):
+		last_load_used_backup = true
+		# Repair the main file from the valid backup. Never in a test/automated run.
+		if save_enabled and save_path != "":
+			_write_atomic(save_path, "", JSON.stringify(data, "\t"))
 
 
 func save_game() -> void:
 	if not save_enabled:
 		return
-	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
-	if f:
-		f.store_string(JSON.stringify(data, "\t"))
+	# Sanitize a copy first so invalid data can never overwrite a valid save.
+	data = sanitize_data(data)
+	if not _write_atomic(save_path, backup_path, JSON.stringify(data, "\t")):
+		push_warning("Sauvegarde non écrite : %s" % save_path)
 
 
 func reset_save() -> void:
 	data = _default_data()
-	save_game()
+	if save_enabled:
+		var text := JSON.stringify(data, "\t")
+		_write_atomic(save_path, backup_path, text)
+		# Do not let an old progress come back from the backup after a reset.
+		_write_raw(backup_path, text)
 
 
 func add_coins(amount: int) -> void:
-	data.coins = maxi(0, int(data.coins) + amount)
+	if amount <= 0:
+		return
+	data.coins = mini(MAX_COINS, maxi(0, _to_int(data.get("coins"), 0, 0, MAX_COINS) + amount))
 
 
 func spend_coins(amount: int) -> bool:
-	if int(data.coins) < amount:
+	if amount < 0:
 		return false
-	data.coins = int(data.coins) - amount
+	var coins := _to_int(data.get("coins"), 0, 0, MAX_COINS)
+	if coins < amount:
+		return false
+	data.coins = coins - amount
 	return true
 
 
 # ---------------------------------------------------------------- upgrades
 
 func get_upgrade_level(id: String) -> int:
-	return int(data.upgrades.get(id, 0))
+	if not UPGRADES.has(id):
+		return 0
+	var up: Variant = data.get("upgrades", null)
+	if not (up is Dictionary):
+		return 0
+	return _to_int((up as Dictionary).get(id, 0), 0, 0, int(UPGRADES[id].max))
 
 
 func get_upgrade_cost(id: String) -> int:
+	if not UPGRADES.has(id):
+		return -1
 	var lvl := get_upgrade_level(id)
 	var costs: Array = UPGRADES[id].costs
 	if lvl >= costs.size():
@@ -191,10 +416,15 @@ func get_upgrade_cost(id: String) -> int:
 
 
 func buy_upgrade(id: String) -> bool:
+	if not UPGRADES.has(id):
+		return false
 	var cost := get_upgrade_cost(id)
 	if cost < 0 or not spend_coins(cost):
 		return false
-	data.upgrades[id] = get_upgrade_level(id) + 1
+	if not (data.get("upgrades") is Dictionary):
+		data["upgrades"] = (_default_data()["upgrades"] as Dictionary).duplicate()
+	var max_lvl := int(UPGRADES[id].max)
+	data.upgrades[id] = mini(get_upgrade_level(id) + 1, max_lvl)
 	refresh_trophies()
 	save_game()
 	return true
@@ -237,12 +467,12 @@ func get_cash_mult() -> float:
 
 
 func get_rocket_count() -> int:
-	return int(data.rockets_level)
+	return _to_int(data.get("rockets_level"), 1, 1, 3)
 
 
 func get_next_rocket_cost() -> int:
-	var lvl := int(data.rockets_level)
-	if lvl >= 3:
+	var lvl := get_rocket_count()
+	if lvl >= ROCKET_COSTS.size():
 		return -1
 	return int(ROCKET_COSTS[lvl])
 
@@ -251,21 +481,26 @@ func buy_rocket_pack() -> bool:
 	var cost := get_next_rocket_cost()
 	if cost < 0 or not spend_coins(cost):
 		return false
-	data.rockets_level = int(data.rockets_level) + 1
+	data.rockets_level = mini(get_rocket_count() + 1, ROCKET_COSTS.size())
 	save_game()
 	return true
 
 
 func owns_paint(id: String) -> bool:
-	return data.paints_owned.has(id)
+	if not PAINTS.has(id):
+		return false
+	var owned: Variant = data.get("paints_owned", null)
+	return owned is Array and (owned as Array).has(id)
 
 
 func buy_paint(id: String) -> bool:
-	if owns_paint(id) or not PAINTS.has(id):
+	if not PAINTS.has(id) or owns_paint(id):
 		return false
 	var cost := int(PAINTS[id].cost)
 	if not spend_coins(cost):
 		return false
+	if not (data.get("paints_owned") is Array):
+		data["paints_owned"] = ["red"]
 	data.paints_owned.append(id)
 	data.paint = id
 	refresh_trophies()
@@ -274,17 +509,35 @@ func buy_paint(id: String) -> bool:
 
 
 func select_paint(id: String) -> void:
-	if owns_paint(id):
+	if PAINTS.has(id) and owns_paint(id):
 		data.paint = id
 		save_game()
 
 
+func _safe_texture(path: String) -> Texture2D:
+	if _texture_cache.has(path):
+		return _texture_cache[path]
+	var tex: Texture2D = null
+	if ResourceLoader.exists(path):
+		var res: Resource = load(path)
+		if res is Texture2D:
+			tex = res
+	if tex == null:
+		push_warning("Texture manquante : %s" % path)
+	_texture_cache[path] = tex
+	return tex
+
+
 func get_body_texture() -> Texture2D:
-	return load(PAINTS[data.paint].tex)
+	var paint: Variant = data.get("paint", "red")
+	var path := str(PAINTS["red"].tex)
+	if paint is String and PAINTS.has(paint):
+		path = str(PAINTS[paint].tex)
+	return _safe_texture(path)
 
 
 func get_gun_texture() -> Texture2D:
-	return load("res://assets/sprites/vehicles/spycar_gun%d.png" % get_gun_level())
+	return _safe_texture("res://assets/sprites/vehicles/spycar_gun%d.png" % clampi(get_gun_level(), 1, 5))
 
 
 func is_vehicle_unlocked(id: String) -> bool:
@@ -295,8 +548,9 @@ func is_vehicle_unlocked(id: String) -> bool:
 func get_race_vehicle() -> String:
 	if data.is_empty():
 		return ""
-	var id := str(data.get("vehicle", ""))
-	return id if is_vehicle_unlocked(id) else ""
+	var raw: Variant = data.get("vehicle", "")
+	var id := str(raw) if raw is String else ""
+	return id if id != "" and is_vehicle_unlocked(id) else ""
 
 
 func select_vehicle(id: String) -> bool:
@@ -309,13 +563,13 @@ func select_vehicle(id: String) -> bool:
 
 
 func vehicle_texture(id: String, part: String) -> Texture2D:
-	# part: "body", "gun" or "wheel" ("" = none)
-	if not VEHICLES.has(id):
+	# part: "body", "gun" or "wheel" ("gun" may be "" = none)
+	if not VEHICLES.has(id) or not (part in ["body", "gun", "wheel"]):
 		return null
 	var key := str(VEHICLES[id].get(part, ""))
 	if key == "":
 		return null
-	return load("res://assets/sprites/vehicles/%s.png" % key)
+	return _safe_texture("res://assets/sprites/vehicles/%s.png" % key)
 
 
 ## Existing texture paths of the progressive damage stages for a vehicle base name.
@@ -339,7 +593,11 @@ func damage_stage_paths(base: String) -> Array:
 func damage_stage_textures(base: String) -> Array:
 	var stages: Array = []
 	for path in damage_stage_paths(base):
-		stages.append(load(path))
+		if ResourceLoader.exists(path):
+			var res: Resource = load(path)
+			stages.append(res if res is Texture2D else null)
+		else:
+			stages.append(null)
 	return stages
 
 
@@ -351,18 +609,56 @@ func vehicle_damage_stages(vid: String) -> Array:
 
 # ---------------------------------------------------------------- levels
 
+## Validates a level document: keeps only well-formed entries and requires objects, ground
+## and a positive finish line. Returns {} for a missing or unusable level.
+func _sanitize_level_data(src: Dictionary) -> Dictionary:
+	var d := src.duplicate(true)
+	for key in ["objects", "ground", "decor", "decor2"]:
+		var arr: Array = []
+		var v: Variant = d.get(key, [])
+		if v is Array:
+			for item in v:
+				if item is Dictionary:
+					arr.append(item)
+		d[key] = arr
+	if not (d.get("tiles") is Dictionary):
+		d["tiles"] = {}
+	var fx: Variant = d.get("finish_x", null)
+	if not _is_number(fx) or (fx is float and (is_nan(fx) or is_inf(fx))) or float(fx) <= 0.0:
+		return {}
+	var loc: Variant = d.get("location", 1)
+	d["location"] = _to_int(loc, 1, 1, 4)
+	var lid: Variant = d.get("id", 0)
+	d["id"] = _to_int(lid, 0, 0, LEVEL_COUNT)
+	if (d["objects"] as Array).is_empty() or (d["ground"] as Array).is_empty():
+		return {}
+	return d
+
+
 func get_level_data(n: int) -> Dictionary:
+	if n < 1 or n > LEVEL_COUNT:
+		return {}
 	if _level_cache.has(n):
 		return _level_cache[n]
 	var path := "res://assets/data/levels/level%d.json" % n
-	var f := FileAccess.open(path, FileAccess.READ)
 	var d: Dictionary = {}
-	if f:
-		var parsed: Variant = JSON.parse_string(f.get_as_text())
-		if parsed is Dictionary:
-			d = parsed
+	if FileAccess.file_exists(path):
+		var f := FileAccess.open(path, FileAccess.READ)
+		if f != null:
+			var text := f.get_as_text()
+			f.close()
+			var parsed: Variant = _parse_json(text)
+			if parsed is Dictionary:
+				d = _sanitize_level_data(parsed)
+			else:
+				push_warning("Niveau %d illisible : %s" % [n, path])
 	_level_cache[n] = d
 	return d
+
+
+## True when level n exists and its data is usable.
+func is_valid_level(n: int) -> bool:
+	return not get_level_data(n).is_empty()
 
 
 func get_level_thresholds(n: int) -> Array:
@@ -370,10 +666,14 @@ func get_level_thresholds(n: int) -> Array:
 		return _threshold_cache[n]
 	var d := get_level_data(n)
 	var max_cash := 0.0
-	for o in d.get("objects", []):
-		var t: String = str(o.get("type", ""))
-		if PICKUP_VALUES.has(t):
-			max_cash += float(PICKUP_VALUES[t])
+	var objects: Variant = d.get("objects", [])
+	if objects is Array:
+		for o in objects:
+			if not (o is Dictionary):
+				continue
+			var t: String = str((o as Dictionary).get("type", ""))
+			if PICKUP_VALUES.has(t):
+				max_cash += float(PICKUP_VALUES[t])
 	var t2 := int(max_cash * 0.45) + 150
 	var t3 := int(max_cash * 0.70) + 300
 	_threshold_cache[n] = [t2, t3]
@@ -388,60 +688,88 @@ func get_race_prize(n: int, place: int) -> int:
 
 
 func is_level_unlocked(n: int) -> bool:
-	return n <= int(data.unlocked)
+	if n < 1 or n > LEVEL_COUNT:
+		return false
+	return n <= _to_int(data.get("unlocked"), 1, 1, LEVEL_COUNT)
 
 
 func total_stars() -> int:
 	var s := 0
-	for v in data.stars:
-		s += int(v)
+	var arr: Variant = data.get("stars", null)
+	if arr is Array:
+		var src: Array = arr
+		for i in range(mini(src.size(), LEVEL_COUNT)):
+			s += _to_int(src[i], 0, 0, 3)
 	return s
 
 
 func get_location(n: int) -> int:
-	return clampi((n - 1) / 3, 0, 3)
+	return clampi((clampi(n, 1, LEVEL_COUNT) - 1) / 3, 0, 3)
 
 
 func get_location_name(n: int) -> String:
 	return LOCATION_NAMES[get_location(n)]
 
 
+func _stat_int(key: String) -> int:
+	return _to_int(data.get(key), 0, 0, MAX_COINS)
+
+
 func complete_level(n: int, stars: int, score: int, coins_earned: int, kills: int, rockets_fired: int, nitro_used: float) -> Array:
+	if n < 1 or n > LEVEL_COUNT:
+		return []
 	var idx := n - 1
-	data.stars[idx] = maxi(int(data.stars[idx]), stars)
-	data.best_scores[idx] = maxi(int(data.best_scores[idx]), score)
-	add_coins(coins_earned)
-	data.kills = int(data.kills) + kills
-	data.rockets_fired = int(data.rockets_fired) + rockets_fired
-	data.nitro_used = int(data.nitro_used) + int(nitro_used)
-	data.levels_done = int(data.levels_done) + 1
-	data.runs = int(data.runs) + 1
+	# Repair the fixed arrays if data was modified outside load_game().
+	if not (data.get("stars") is Array) or (data.stars as Array).size() != LEVEL_COUNT:
+		data["stars"] = _sanitize_fixed(data.get("stars"), LEVEL_COUNT, 0, 3, 0)
+	if not (data.get("best_scores") is Array) or (data.best_scores as Array).size() != LEVEL_COUNT:
+		data["best_scores"] = _sanitize_fixed(data.get("best_scores"), LEVEL_COUNT, 0, MAX_COINS, 0)
+	data.stars[idx] = clampi(maxi(int(data.stars[idx]), stars), 0, 3)
+	data.best_scores[idx] = clampi(maxi(int(data.best_scores[idx]), score), 0, MAX_COINS)
+	add_coins(maxi(0, coins_earned))
+	data.kills = mini(MAX_COINS, _stat_int("kills") + maxi(0, kills))
+	data.rockets_fired = mini(MAX_COINS, _stat_int("rockets_fired") + maxi(0, rockets_fired))
+	data.nitro_used = mini(MAX_COINS, _stat_int("nitro_used") + maxi(0, int(round(nitro_used))))
+	data.levels_done = mini(MAX_COINS, _stat_int("levels_done") + 1)
+	data.runs = mini(MAX_COINS, _stat_int("runs") + 1)
 	if n < LEVEL_COUNT:
-		data.unlocked = maxi(int(data.unlocked), n + 1)
+		data.unlocked = clampi(maxi(_to_int(data.get("unlocked"), 1, 1, LEVEL_COUNT), n + 1), 1, LEVEL_COUNT)
 	var newly := refresh_trophies()
 	save_game()
 	return newly
 
 
 func fail_level(coins_earned: int) -> int:
-	var kept := int(coins_earned * 0.25)
+	var kept := int(maxi(0, coins_earned) * 0.25)
 	add_coins(kept)
-	data.runs = int(data.runs) + 1
+	data.runs = mini(MAX_COINS, _stat_int("runs") + 1)
 	save_game()
 	return kept
 
 
+func _owned_paint_count() -> int:
+	var owned: Variant = data.get("paints_owned", null)
+	return (owned as Array).size() if owned is Array else 0
+
+
+func _star_at(i: int) -> int:
+	var arr: Variant = data.get("stars", null)
+	if arr is Array and i >= 0 and i < (arr as Array).size():
+		return _to_int((arr as Array)[i], 0, 0, 3)
+	return 0
+
+
 func _trophy_earned(id: String) -> bool:
 	match id:
-		"kills10": return int(data.kills) >= 10
-		"kills50": return int(data.kills) >= 50
-		"kills500": return int(data.kills) >= 500
+		"kills10": return _stat_int("kills") >= 10
+		"kills50": return _stat_int("kills") >= 50
+		"kills500": return _stat_int("kills") >= 500
 		"stars18": return total_stars() >= 18
 		"stars36": return total_stars() >= 36
-		"painter": return data.paints_owned.size() >= 2
-		"rockets25": return int(data.rockets_fired) >= 25
+		"painter": return _owned_paint_count() >= 2
+		"rockets25": return _stat_int("rockets_fired") >= 25
 		"gunmax": return get_upgrade_level("gun") >= 4
-		"nitro50": return int(data.nitro_used) >= 50
+		"nitro50": return _stat_int("nitro_used") >= 50
 		"maxed":
 			for u in UPGRADE_ORDER:
 				if get_upgrade_level(u) < int(UPGRADES[u].max):
@@ -449,12 +777,12 @@ func _trophy_earned(id: String) -> bool:
 			return true
 		"winner":
 			for i in [2, 5, 8, 11]:
-				if int(data.stars[i]) <= 0:
+				if _star_at(i) <= 0:
 					return false
 			return true
 		"elite":
-			for v in data.stars:
-				if int(v) < 3:
+			for i in range(LEVEL_COUNT):
+				if _star_at(i) < 3:
 					return false
 			return true
 	return false
@@ -462,8 +790,13 @@ func _trophy_earned(id: String) -> bool:
 
 func refresh_trophies() -> Array:
 	var newly: Array = []
+	var arr: Variant = data.get("trophies", null)
+	if not (arr is Array) or (arr as Array).size() < TROPHIES.size():
+		data["trophies"] = _sanitize_flags(arr, TROPHIES.size())
 	for i in range(TROPHIES.size()):
-		var earned := _trophy_earned(TROPHIES[i].id)
+		if not (data.trophies[i] is bool):
+			data.trophies[i] = false
+		var earned := _trophy_earned(str(TROPHIES[i].id))
 		if earned and not bool(data.trophies[i]):
 			data.trophies[i] = true
 			newly.append(TROPHIES[i].name)
@@ -472,15 +805,15 @@ func refresh_trophies() -> Array:
 
 func trophy_progress(id: String) -> String:
 	match id:
-		"kills10": return "%d / 10" % mini(int(data.kills), 10)
-		"kills50": return "%d / 50" % mini(int(data.kills), 50)
-		"kills500": return "%d / 500" % mini(int(data.kills), 500)
+		"kills10": return "%d / 10" % mini(_stat_int("kills"), 10)
+		"kills50": return "%d / 50" % mini(_stat_int("kills"), 50)
+		"kills500": return "%d / 500" % mini(_stat_int("kills"), 500)
 		"stars18": return "%d / 18" % mini(total_stars(), 18)
 		"stars36": return "%d / 36" % mini(total_stars(), 36)
-		"painter": return "%d / 2" % mini(data.paints_owned.size(), 2)
-		"rockets25": return "%d / 25" % mini(int(data.rockets_fired), 25)
+		"painter": return "%d / 2" % mini(_owned_paint_count(), 2)
+		"rockets25": return "%d / 25" % mini(_stat_int("rockets_fired"), 25)
 		"gunmax": return "%d / 4" % get_upgrade_level("gun")
-		"nitro50": return "%d / 50" % mini(int(data.nitro_used), 50)
+		"nitro50": return "%d / 50" % mini(_stat_int("nitro_used"), 50)
 		"maxed":
 			var c := 0
 			for u in UPGRADE_ORDER:
@@ -489,13 +822,13 @@ func trophy_progress(id: String) -> String:
 		"winner":
 			var c2 := 0
 			for i in [2, 5, 8, 11]:
-				if int(data.stars[i]) > 0:
+				if _star_at(i) > 0:
 					c2 += 1
 			return "%d / 4" % c2
 		"elite":
 			var c3 := 0
-			for v in data.stars:
-				if int(v) >= 3:
+			for i in range(LEVEL_COUNT):
+				if _star_at(i) >= 3:
 					c3 += 1
 			return "%d / 12" % c3
 	return ""

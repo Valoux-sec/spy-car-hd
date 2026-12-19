@@ -8,9 +8,6 @@ const VIDEO_PATH := "res://assets/video/loading.ogv"
 const VIDEO_ASPECT := 16.0 / 9.0
 ## Minimum time the loading screen stays up, counted from its first frame.
 const MIN_LOADING_TIME := 2.0
-## Command-line flags used by the capture/benchmark tools; they skip the splash.
-const TOOLING_ARGS := ["screen", "level", "autopilot", "nocull", "bench", "trace", "shot", "frames", "skip", "fakesafe", "touchui", "die", "pause", "nearfinish"]
-
 var _player: VideoStreamPlayer
 var _finished := false
 var _elapsed := 0.0
@@ -30,7 +27,8 @@ func _ready() -> void:
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)
 	_player = VideoStreamPlayer.new()
-	_player.stream = load(VIDEO_PATH)
+	if ResourceLoader.exists(VIDEO_PATH):
+		_player.stream = load(VIDEO_PATH)
 	_player.expand = true
 	_player.loop = false
 	var music_volume := float(GameData.data.get("music", 0.7))
@@ -44,10 +42,13 @@ func _ready() -> void:
 
 
 func _has_tooling_args() -> bool:
+	# Automated capture/benchmark tools skip the splash, in debug builds only.
+	if not OS.is_debug_build():
+		return false
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--"):
 			var key := arg.substr(2).split("=", true, 1)[0]
-			if key in TOOLING_ARGS:
+			if key in GameData.TEST_ARGS:
 				return true
 	return false
 

@@ -34,9 +34,33 @@ var _music: AudioStreamPlayer
 var _music_name := ""
 var _engine: AudioStreamPlayer
 var _engine_active := false
+# Number of times the engine loop actually started (diagnostics and tests).
+var engine_start_count := 0
 var _sfx_pool: Array[AudioStreamPlayer] = []
 var _sfx_next := 0
 var _last_played: Dictionary = {}
+
+
+func _exit_tree() -> void:
+	shutdown()
+
+
+## Stops every player and drops the stream references. Called on a clean quit so no
+## playback or stream is still alive when the engine shuts down.
+func shutdown() -> void:
+	_engine_active = false
+	if _engine != null:
+		_engine.stop()
+		_engine.stream = null
+	if _music != null:
+		_music.stop()
+		_music.stream = null
+		_music_name = ""
+	for p in _sfx_pool:
+		p.stop()
+		p.stream = null
+	_streams.clear()
+	_last_played.clear()
 
 
 func _ready() -> void:
@@ -45,22 +69,40 @@ func _ready() -> void:
 	_music.bus = "Master"
 	add_child(_music)
 	_engine = AudioStreamPlayer.new()
+	_engine.bus = "Master"
 	add_child(_engine)
 	for i in range(SFX_POOL_SIZE):
 		var p := AudioStreamPlayer.new()
+		p.bus = "Master"
 		add_child(p)
 		_sfx_pool.append(p)
 	apply_volumes()
 
 
-func _stream(name: String) -> AudioStream:
-	if _streams.has(name):
-		return _streams[name]
-	var path: String = SOUNDS.get(name, "")
+## Stream for a sound name, or null when the file is missing. A stream warmed with warm()
+## is taken from the background loader: when its decode already finished, the first play
+## reuses it without any decode on the main thread.
+func _stream(sname: String) -> AudioStream:
+	if _streams.has(sname):
+		return _streams[sname]
+	var path: String = SOUNDS.get(sname, "")
 	var s: AudioStream = null
 	if path != "" and ResourceLoader.exists(path):
-		s = load(path)
-	_streams[name] = s
+		if ResourceLoader.has_cached(path):
+			s = load(path) as AudioStream
+		else:
+			var status := ResourceLoader.load_threaded_get_status(path)
+			if status == ResourceLoader.THREAD_LOAD_LOADED or status == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+				# Warmed by warm(): take the background loader result (waits only if the
+				# decode is still running).
+				var res: Resource = ResourceLoader.load_threaded_get(path)
+				if res is AudioStream:
+					s = res
+			if s == null:
+				var res2: Resource = load(path)
+				if res2 is AudioStream:
+					s = res2
+	_streams[sname] = s
 	return s
 
 
@@ -71,21 +113,27 @@ func warm(names: Array) -> void:
 		if _streams.has(sname):
 			continue
 		var path: String = SOUNDS.get(sname, "")
-		if path != "" and not ResourceLoader.has_cached(path) and ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+		if path == "" or not ResourceLoader.exists(path) or ResourceLoader.has_cached(path):
+			continue
+		var status := ResourceLoader.load_threaded_get_status(path)
+		if status == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE or status == ResourceLoader.THREAD_LOAD_FAILED:
 			ResourceLoader.load_threaded_request(path)
 
 
-func play_music(name: String) -> void:
-	if _music_name == name and _music.playing:
+func play_music(sname: String) -> void:
+	if _music_name == sname and _music.playing:
+		_music.volume_db = _music_db()
 		return
-	_music_name = name
-	var s := _stream(name)
+	_music_name = sname
+	var s := _stream(sname)
 	if s == null:
 		_music.stop()
+		_music_name = ""
 		return
 	if s is AudioStreamMP3:
 		s.loop = true
-	_music.stream = s
+	if _music.stream != s:
+		_music.stream = s
 	_music.volume_db = _music_db()
 	_music.play()
 
@@ -110,38 +158,57 @@ func apply_volumes() -> void:
 		_engine.volume_db = _sfx_db() - 10.0
 
 
-func play_sfx(name: String, volume_db: float = 0.0, pitch: float = 1.0) -> void:
-	var s := _stream(name)
+func play_sfx(sname: String, volume_db: float = 0.0, pitch: float = 1.0) -> void:
+	var s := _stream(sname)
 	if s == null:
 		return
 	var now := Time.get_ticks_msec()
-	if now - int(_last_played.get(name, -1000)) < 35:
+	if now - int(_last_played.get(sname, -1000)) < 35:
 		return
-	_last_played[name] = now
-	var p := _sfx_pool[_sfx_next]
-	_sfx_next = (_sfx_next + 1) % SFX_POOL_SIZE
-	p.stream = s
+	_last_played[sname] = now
+	# Prefer a free player; when all of them are busy, reuse the next one in the pool.
+	var p: AudioStreamPlayer = null
+	for i in range(SFX_POOL_SIZE):
+		var idx := (_sfx_next + i) % SFX_POOL_SIZE
+		if not _sfx_pool[idx].playing:
+			p = _sfx_pool[idx]
+			_sfx_next = (idx + 1) % SFX_POOL_SIZE
+			break
+	if p == null:
+		p = _sfx_pool[_sfx_next]
+		_sfx_next = (_sfx_next + 1) % SFX_POOL_SIZE
+	if p.stream != s:
+		p.stream = s
 	p.volume_db = _sfx_db() + volume_db
 	p.pitch_scale = clampf(pitch, 0.3, 3.0)
 	p.play()
 
 
 func start_engine() -> void:
+	if _engine.playing and _engine.stream != null:
+		# The loop is already running: only refresh the volume, never restart it.
+		_engine_active = true
+		_engine.volume_db = _sfx_db() - 14.0
+		return
 	var s := _stream("engine")
 	if s == null:
+		_engine_active = false
 		return
 	if s is AudioStreamMP3:
 		s.loop = true
-	_engine.stream = s
+	if _engine.stream != s:
+		_engine.stream = s
 	_engine.volume_db = _sfx_db() - 14.0
 	_engine.pitch_scale = 0.8
 	_engine.play()
+	engine_start_count += 1
 	_engine_active = true
 
 
 func stop_engine() -> void:
 	_engine_active = false
-	_engine.stop()
+	if _engine.playing:
+		_engine.stop()
 
 
 func set_engine(speed_ratio: float, nitro: bool) -> void:
