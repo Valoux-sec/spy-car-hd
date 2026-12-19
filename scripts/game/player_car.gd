@@ -12,13 +12,14 @@ signal rocket_fired(pos: Vector2, dir: Vector2)
 signal hit_taken(amount: float)
 
 const REVERSE_MULT := 0.45
-# Braking stops the car hard first, then a short hold starts a slow reverse.
+# Braking stops the car hard first, then reverse engages as soon as the car is stopped.
 const BRAKE_DECEL := 850.0
-const REVERSE_HOLD_DELAY := 0.2
 const JUMP_COOLDOWN := 0.85
 const NITRO_DRAIN := 30.0
-# The rotation key gives a full backflip in a normal jump (gas/brake keep the gentle balance tilt).
-const FLIP_AIR_ROT_SPEED := 7.5
+# Hill Climb Racing pedals in the air: gas rotates the car backward (nose up, backflip) and
+# brake rotates it forward (nose down, frontflip) for as long as the pedal is held. 7.5 rad/s
+# turns the car over once during a normal jump.
+const PEDAL_AIR_ROT_SPEED := 7.5
 # Finish line: the car coasts to a stop behind the line instead of freezing on the spot.
 # The deceleration comes from the speed at the line and the distance left to the stop point,
 # so the stop stays short (before the end of the road) and progressive.
@@ -59,24 +60,23 @@ var _throttle := 0.0
 var _jump_pressed := false
 var _rocket_pressed := false
 var _nitro_key := false
-var _rotate_key := false
-var _was_rotate_key := false
 var _rotate := 0.0
 var _prev_jump := false
 var _prev_rocket := false
-var _prev_touch_both := false
 var _autopilot_jump_cd := 0.0
 var _autopilot_pitch_last := 0.0
 var _autopilot_pitch_stall := 0.0
 var _autopilot_stall_jumps := 0
 var _autopilot_reverse_roll := 0.0
 var _autopilot_reverse := 0.0
+# After backing up from a dead end the autopilot drives forward without any new stuck
+# jump, so the engine gets a real run-up before the next obstacle is judged.
+var _autopilot_run_grace := 0.0
 var _autopilot_stuck_cycles := 0
 var _auto_check := 0.0
 var _auto_last_x := 0.0
 var _auto_stuck_count := 0
 var _last_nitro_int := -1
-var _reverse_hold := 0.0
 var _flame: CPUParticles2D
 var _engine_mult := 1.0
 var _nitro_mult := 1.0
@@ -162,72 +162,56 @@ func _read_inputs(delta: float) -> void:
 		_brake_held = false
 		_throttle = 0.0
 		_rotate = 0.0
-		_rotate_key = false
 		_jump_pressed = false
 		_rocket_pressed = false
 		_nitro_key = false
-		_prev_touch_both = false
 		return
-	var gas := Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT)
-	var brake := Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT)
-	var jump_key := Input.is_key_pressed(KEY_SPACE) or Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP)
+	# Hill Climb Racing controls: two pedals. Gas drives forward and rotates the car backward
+	# in the air; brake brakes, reverses and rotates the car forward in the air.
+	var gas := Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT) or Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP)
+	var brake := Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT) or Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN)
+	var jump_key := Input.is_key_pressed(KEY_SPACE)
 	var nitro_key := Input.is_key_pressed(KEY_SHIFT) or Input.is_key_pressed(KEY_X)
 	var rocket_key := Input.is_key_pressed(KEY_E) or Input.is_key_pressed(KEY_CTRL) or Input.is_key_pressed(KEY_F)
-	var rotate_key := Input.is_key_pressed(KEY_R)
 	if not touch.is_empty():
-		var t_gas := bool(touch.get("gas", false))
-		var t_brake := bool(touch.get("brake", false))
-		if t_gas and t_brake:
-			# Hill Climb Racing style: both pedals together fire the turbo (gas + nitro) and
-			# a jump on the press; the brake does not apply while both are held.
-			gas = true
-			brake = false
-			nitro_key = true
-			if grounded and not _prev_touch_both:
-				jump_key = true
-			_prev_touch_both = true
-		else:
-			_prev_touch_both = false
-			gas = gas or t_gas
-			brake = brake or t_brake
-			# In the air the brake pedal flips the car backward (salto).
-			if t_brake and not grounded:
-				rotate_key = true
+		gas = gas or bool(touch.get("gas", false))
+		brake = brake or bool(touch.get("brake", false))
+		jump_key = jump_key or bool(touch.get("jump", false))
+		nitro_key = nitro_key or bool(touch.get("turbo", false))
 		if bool(touch.get("rocket_pressed", false)):
 			# ROQUETTE button: one shot per press, like the E key.
 			rocket_key = true
 			touch["rocket_pressed"] = false
-	# Turbo = gas + nitro: X/Shift (or GAZ + FREIN together on touch) drives forward in turbo.
+	# Turbo = gas + nitro: X/Shift (or TURBO on touch) drives forward in turbo.
 	# Without gas and without brake the car stays put and brakes (wheels locked, as in the original).
 	if nitro_key and not brake:
 		gas = true
-	# Holding jump in the air launches the backflip (Space/W/↑, R or touch FREIN in the air).
-	if jump_key and not grounded:
-		rotate_key = true
 	if autopilot:
-		# Autopilot drives on the ground only. In the air it levels the car with the gentle
-		# rotation keys; on its roof or tilted it rolls itself back onto its wheels with the
-		# rotation/brake keys (the game never rights the player car automatically).
-		rotate_key = false
+		# Autopilot drives on the ground only. In the air it levels the car with the pedals;
+		# on its roof or tilted it rolls itself back onto its wheels with gas or brake
+		# (the game never rights the player car automatically).
 		nitro_key = nitro > 25.0
 		gas = false
 		brake = false
 		_autopilot_reverse_roll = maxf(0.0, _autopilot_reverse_roll - delta)
 		_autopilot_reverse = maxf(0.0, _autopilot_reverse - delta)
+		_autopilot_run_grace = maxf(0.0, _autopilot_run_grace - delta)
 		if not grounded:
-			# Level the car in the air: gas tilts the nose down, brake tilts it up, toward upright.
-			if rotation > 0.06:
-				brake = true
-			elif rotation < -0.06:
+			# Level the car in the air: gas tilts the nose up, brake tilts it down. Keep
+			# applying the corrective pedal until the tilt crosses upright; the opposite
+			# pedal then catches the fast rotation instead of letting it coast past level.
+			if rotation > 0.02:
 				gas = true
+			elif rotation < -0.02:
+				brake = true
 		elif pitching:
 			if pitch > 1.5:
-				# On the roof: the rotation key rolls backward; after repeated stalls the
-				# timer makes brake roll the car forward back onto its wheels.
+				# On the roof: gas rolls backward; after repeated stalls the timer makes
+				# brake roll the car forward back onto its wheels.
 				if _autopilot_reverse_roll > 0.0:
 					brake = true
 				else:
-					rotate_key = true
+					gas = true
 		elif _autopilot_reverse > 0.0:
 			# Wedged against a ledge or under a low wall: back up before trying again.
 			brake = true
@@ -260,12 +244,17 @@ func _read_inputs(delta: float) -> void:
 		_auto_check -= delta
 		if _auto_check <= 0.0:
 			_auto_check = 0.35
-			if absf(global_position.x - _auto_last_x) < 14.0:
+			if _autopilot_run_grace > 0.0:
+				# Backing up or driving away from a jam: let the car move before testing again.
+				_auto_stuck_count = 0
+				_autopilot_stuck_cycles = 0
+			elif absf(global_position.x - _auto_last_x) < 14.0:
 				_auto_stuck_count += 1
 				if _auto_stuck_count >= 2 and _autopilot_jump_cd <= 0.0:
 					_autopilot_stuck_cycles += 1
 					if _autopilot_stuck_cycles >= 3:
 						_autopilot_reverse = 1.1
+						_autopilot_run_grace = 2.1
 						_autopilot_stuck_cycles = 0
 					elif not pitching:
 						jump_key = true
@@ -278,21 +267,9 @@ func _read_inputs(delta: float) -> void:
 	_gas = gas
 	_brake_held = brake
 	_throttle = (1.0 if gas else 0.0) - (1.0 if brake else 0.0)
-	# Air rotation: the rotation key always tilts the nose up so the car can flip backward
-	# even while accelerating (full salto). Otherwise gas tilts the nose down and brake tilts
-	# it up, but only to level the car back to horizontal: the tilt stops at upright, so
-	# holding gas through a jump no longer dives the nose into the ground and holding brake
-	# no longer loops the car backward.
-	if rotate_key:
-		_rotate = -1.0
-	else:
-		_rotate = (1.0 if gas else 0.0) - (1.0 if brake else 0.0)
-		if not grounded and absf(_rotate) > 0.05:
-			var tilt := wrapf(rotation, -PI, PI)
-			var step := AIR_ROT_SPEED * delta
-			if (_rotate > 0.0 and tilt >= -step) or (_rotate < 0.0 and tilt <= step):
-				_rotate = 0.0
-	_rotate_key = rotate_key
+	# Air rotation, Hill Climb Racing: gas tilts the nose up (backflip) and brake tilts it
+	# down (frontflip) for as long as the pedal is held; both pedals together cancel out.
+	_rotate = (1.0 if brake else 0.0) - (1.0 if gas else 0.0)
 	_jump_pressed = jump_key and not _prev_jump
 	_prev_jump = jump_key
 	_rocket_pressed = rocket_key and not _prev_rocket
@@ -309,27 +286,32 @@ func get_rotate() -> float:
 
 
 func get_air_rotation_speed() -> float:
-	return FLIP_AIR_ROT_SPEED if _rotate_key else super.get_air_rotation_speed()
+	return PEDAL_AIR_ROT_SPEED
 
 
 func get_pitch() -> float:
-	if _rotate_key:
-		return -1.0
-	if pitching and _brake_held and not _gas:
-		if pitch > PI and pitch_vel > 0.0:
-			# Landing from a salto past the roof: keep the landing spin so the car finishes
-			# rolling forward onto its wheels instead of rolling back over its roof.
-			return 0.0
-		# While tilted or upside down, the brake key rotates the car forward (nose down)
-		# so the player can roll it back onto its wheels; nothing rights it automatically.
-		return 1.0
+	# Ground rotation, Hill Climb Racing pedals: gas lifts the nose (rolls backward), brake
+	# dips the nose (rolls forward onto the wheels); both cancel out. It only applies once
+	# the car is tilted (landing on its bumper, side or roof): on flat ground gas just drives.
+	if pitching:
+		if _gas and not _brake_held:
+			if pitch < PI and pitch_vel < 0.0:
+				# Landing from a frontflip past the roof: keep the landing spin so the car
+				# finishes rolling onto its wheels instead of rolling back over its roof.
+				return 0.0
+			return -1.0
+		if _brake_held and not _gas:
+			if pitch > PI and pitch_vel > 0.0:
+				# Landing from a backflip past the roof: keep the landing spin so the car
+				# finishes rolling onto its wheels instead of rolling back over its roof.
+				return 0.0
+			return 1.0
 	return 0.0
 
 
 func consume_jump() -> bool:
 	if _jump_pressed and jump_cooldown <= 0.0:
 		jump_cooldown = JUMP_COOLDOWN
-		_reverse_hold = 0.0
 		Audio.play_sfx("jump", -5.0, randf_range(0.95, 1.1))
 		return true
 	return false
@@ -347,30 +329,17 @@ func _apply_drive(delta: float, throttle: float) -> void:
 		return
 	var grip := brake_grip()
 	if throttle > 0.0:
-		_reverse_hold = 0.0
 		super._apply_drive(delta, throttle)
 		return
 	if throttle == 0.0:
 		# No gas and no brake: the wheels lock and brake the car to a stop (original behavior).
-		_reverse_hold = 0.0
 		speed = move_toward(speed, 0.0, BRAKE_DECEL * grip * delta)
 		return
 	if speed > 0.0:
-		# Brake hard down to a full stop; reverse never engages in the same phase.
+		# Brake hard down to a full stop; reverse engages as soon as the car is stopped.
 		speed = move_toward(speed, 0.0, BRAKE_DECEL * grip * delta)
-		_reverse_hold = 0.0
-		return
-	if _reverse_hold < REVERSE_HOLD_DELAY and speed > -1.0:
-		# Short hold at standstill before reverse engages.
-		_reverse_hold += delta
-		speed = 0.0
 		return
 	super._apply_drive(delta, throttle)
-
-
-func _land(n: Vector2, hit_pos: Vector2) -> void:
-	_reverse_hold = 0.0
-	super._land(n, hit_pos)
 
 
 func _update_air(delta: float, throttle: float, want_jump: bool = false) -> void:
@@ -403,10 +372,6 @@ func _physics_process(delta: float) -> void:
 			speed = 0.0
 			finish_coast = false
 			set_physics_process(false)
-	if not grounded and _was_rotate_key and not _rotate_key and absf(_rotate) <= 0.05:
-		# Releasing the rotation key stops the fast backflip instead of spinning on to landing.
-		angular_vel = 0.0
-	_was_rotate_key = _rotate_key
 	if not grounded and absf(air_spin) >= TAU:
 		# Like the original: a full flip in the air restores some nitro.
 		var flips := int(absf(air_spin) / TAU)
@@ -522,7 +487,6 @@ func _die() -> void:
 func _on_fell_in_pit() -> void:
 	if dead:
 		return
-	_reverse_hold = 0.0
 	hp = maxf(0.0, hp - 15.0)
 	_update_damage_visuals()
 	blink_timer = 0.4

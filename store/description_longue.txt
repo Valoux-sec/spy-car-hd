@@ -10,7 +10,7 @@ Spy Car HD est un jeu d'action et de conduite arcade. Traverse des décors HD co
 Termine chaque mission avec le meilleur score pour décrocher les 3 étoiles.
 
 ★ CONDUITE ARCADE
-Accélère, freine, saute par-dessus les pièges et enchaîne les saltos. Sur téléphone, deux pédales suffisent : GAZ et FREIN. Ramasse les pièces, les billets et les bonus pour faire grimper ton score.
+Accélère, freine, saute par-dessus les pièges et enchaîne les saltos. Sur téléphone, deux pédales façon Hill Climb Racing : GAZ et FREIN. Ramasse les pièces, les billets et les bonus pour faire grimper ton score.
 
 ★ COMBAT ET NITRO
 Utilise ta mitrailleuse et tes roquettes pour venir à bout des motos, voitures de sport, voitures de police, blindés et hélicoptères. Sur téléphone, la mitrailleuse tire toute seule et le bouton ROQUETTE lance une roquette sur l'ennemi le plus proche. Active le nitro pour prendre l'avantage.
@@ -22,6 +22,6 @@ Améliore ton moteur, tes pneus, ton blindage, ta mitrailleuse, ton nitro et ton
 Relève 12 succès, bats ton record sur chaque mission et deviens le pilote d'élite.
 
 ★ SIMPLE ET RAPIDE
-Deux grandes pédales tactiles : GAZ à droite, FREIN à gauche. Appuie sur les deux ensemble pour sauter en turbo. Un petit bouton ROQUETTE complète les commandes. Interface en français, joue hors connexion, où que tu sois.
+Deux grandes pédales tactiles façon Hill Climb Racing : GAZ à droite (en l'air, salto arrière), FREIN à gauche (freine puis recule ; en l'air, salto avant). Les boutons SAUT, TURBO et ROQUETTE complètent les commandes. Interface en français, joue hors connexion, où que tu sois.
 
 Prêt à semer la police et à devenir une légende de la route ? Télécharge Spy Car HD !

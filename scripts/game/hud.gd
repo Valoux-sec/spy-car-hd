@@ -9,11 +9,11 @@ signal menu_pressed
 signal next_pressed
 signal garage_pressed
 
-const KEY_HINT := "D / → : gaz   •   A / ← : frein   •   Espace : saut / salto   •   Maj : turbo   •   E : roquette"
-const PAUSE_KEYS := "D / → gaz  •  A / ← frein  •  Espace saut / salto  •  Maj turbo  •  E roquette  •  R cabrer"
-const PAUSE_TOUCH := "Deux pédales : GAZ + FREIN ensemble = saut + turbo  •  En l'air, FREIN = salto, GAZ = remettre à plat  •  Sur le toit, FREIN = se retourner  •  ROQUETTE : bouton au-dessus de FREIN"
+const KEY_HINT := "GAZ : D / → / W / ↑ (en l'air : salto arrière)   •   FREIN : A / ← / S / ↓ (en l'air : salto avant)\nFREIN au sol : freiner puis reculer   •   Espace : saut   •   Maj : turbo   •   E : roquette"
+const PAUSE_KEYS := "GAZ : D / → / W / ↑ (en l'air : salto arrière)  •  FREIN : A / ← / S / ↓ (frein puis recul ; en l'air : salto avant)  •  Espace saut  •  Maj turbo  •  E roquette"
+const PAUSE_TOUCH := "GAZ : accélérer ; en l'air, salto arrière  •  FREIN : freiner puis reculer ; en l'air, salto avant  •  SAUT : bouton au-dessus de GAZ  •  TURBO : bouton au centre  •  ROQUETTE : bouton au-dessus de FREIN"
 
-var touch := {"gas": false, "brake": false, "rocket_pressed": false}
+var touch := {"gas": false, "brake": false, "jump": false, "turbo": false, "rocket_pressed": false}
 
 var _hp_bar: ProgressBar
 var _hp_label: Label
@@ -198,42 +198,42 @@ func _ready() -> void:
 	# Controls: touch buttons only on touch screens. On desktop the keyboard drives the
 	# car and a single compact hint line replaces the touch boxes so the view stays clear.
 	if _touch_only:
-		# Touch controls, Hill Climb Racing style: two big pedals in the bottom corners and
-		# one small rocket button. Right thumb: GAZ (accelerates; in the air it levels the
-		# car back to horizontal). Left thumb: FREIN (brakes, then reverses; in the air it flips backward for
-		# a salto; on the roof it rolls the car back onto its wheels) and ROQUETTE, just
-		# above FREIN, so the left thumb can fire while the right thumb holds GAZ. Both
-		# pedals together = jump + turbo (gas + nitro).
-		var brake_btn := _make_touch_btn("FREIN", Control.PRESET_BOTTOM_LEFT, 22, -212, 312, -22, Color("ff5a76"), 38, "RECUL  •  SALTO EN L'AIR")
+		# Touch controls, Hill Climb Racing: two big pedals in the bottom corners drive and
+		# rotate the car. Right thumb: GAZ (accelerates; in the air it flips the car backward
+		# for a backflip) with the small SAUT button just above. Left thumb: FREIN (brakes,
+		# then reverses; in the air it flips the car forward for a frontflip) with the small
+		# ROQUETTE button just above. A small TURBO button centered between the pedals
+		# fires the nitro; the two pedals together simply cancel out.
+		var brake_btn := _make_touch_btn("FREIN", Control.PRESET_BOTTOM_LEFT, 22, -212, 312, -22, Color("ff5a76"), 38, "RECUL  •  SALTO AVANT")
 		brake_btn.button_down.connect(func() -> void: touch["brake"] = true)
 		brake_btn.button_up.connect(func() -> void: touch["brake"] = false)
 		safe.add_child(brake_btn)
 		var rocket_btn := _make_touch_btn("ROQUETTE", Control.PRESET_BOTTOM_LEFT, 22, -308, 212, -224, Color("ff2e88"), 23, "", 22)
 		rocket_btn.button_down.connect(func() -> void: touch["rocket_pressed"] = true)
 		safe.add_child(rocket_btn)
-		var gas_btn := _make_touch_btn("GAZ", Control.PRESET_BOTTOM_RIGHT, -312, -212, -22, -22, Color("4ade80"), 42)
+		var gas_btn := _make_touch_btn("GAZ", Control.PRESET_BOTTOM_RIGHT, -312, -212, -22, -22, Color("4ade80"), 42, "SALTO ARRIÈRE EN L'AIR")
 		gas_btn.button_down.connect(func() -> void: touch["gas"] = true)
 		gas_btn.button_up.connect(func() -> void: touch["gas"] = false)
 		safe.add_child(gas_btn)
-		var combo_lbl := UI.outlined_label("GAZ + FREIN = SAUT + TURBO", 17, Color(0.92, 0.96, 1.0, 0.95), Color(0.02, 0.03, 0.08, 0.75), 6, false)
-		combo_lbl.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-		combo_lbl.offset_left = -150
-		combo_lbl.offset_right = 150
-		combo_lbl.offset_top = -46
-		combo_lbl.offset_bottom = -14
-		combo_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		combo_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		safe.add_child(combo_lbl)
+		var jump_btn := _make_touch_btn("SAUT", Control.PRESET_BOTTOM_RIGHT, -212, -308, -22, -224, Color("ffd23f"), 23, "", 22)
+		jump_btn.button_down.connect(func() -> void: touch["jump"] = true)
+		jump_btn.button_up.connect(func() -> void: touch["jump"] = false)
+		safe.add_child(jump_btn)
+		var turbo_btn := _make_touch_btn("TURBO", Control.PRESET_CENTER_BOTTOM, -95, -106, 95, -22, Color("22d3ee"), 24, "", 22)
+		turbo_btn.button_down.connect(func() -> void: touch["turbo"] = true)
+		turbo_btn.button_up.connect(func() -> void: touch["turbo"] = false)
+		safe.add_child(turbo_btn)
 	else:
 		var hint_panel := UI.panel(Color(0.04, 0.06, 0.15, 0.62), Color(0.13, 0.83, 0.93, 0.22), 18, 8)
 		hint_panel.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-		hint_panel.offset_left = -430
-		hint_panel.offset_right = 430
-		hint_panel.offset_top = -58
-		hint_panel.offset_bottom = -14
+		hint_panel.offset_left = -520
+		hint_panel.offset_right = 520
+		hint_panel.offset_top = -82
+		hint_panel.offset_bottom = -12
 		hint_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var hint_lbl := UI.label(KEY_HINT, 18, Color(0.86, 0.91, 1.0, 0.88), 600)
 		hint_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		hint_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		hint_panel.add_child(hint_lbl)
 		safe.add_child(hint_panel)
 

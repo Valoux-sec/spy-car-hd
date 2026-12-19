@@ -956,9 +956,9 @@ func _land(n: Vector2, hit_pos: Vector2) -> void:
 	pitch_pivot = Vector2(contact_x, gy)
 	# Angular velocity becomes rolling velocity: rotation = tangent angle - pitch.
 	pitch_vel = -angular_vel
-	if pitch_vel < 0.0 and gpitch > PI and support >= pitch_hull.size():
-		# Landing nose-down on a wheel: the front wheel absorbs the gentle nose-down spin
-		# instead of digging the nose into the ground.
+	if support >= pitch_hull.size():
+		# Landing on a wheel: the tire contact absorbs the landing spin, so the car settles
+		# onto its wheels instead of rolling over from the residual air rotation.
 		pitch_vel = 0.0
 	pitch_slide = 0.0
 	speed = air_velocity.dot(gt)
