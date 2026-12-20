@@ -11,7 +11,20 @@ signal garage_pressed
 
 const KEY_HINT := "GAZ : D / W / Flèche droite   ·   FREIN : A / S / Flèche gauche (freine puis recule)   ·   Sans pédale : roue libre\nEn l'air : GAZ = salto arrière, FREIN = salto avant   ·   Espace : saut   ·   Maj : turbo   ·   E : roquette"
 const PAUSE_KEYS := "GAZ : D / W / Flèche droite (en l'air : salto arrière)  ·  FREIN : A / S / Flèche gauche (freine puis recule ; en l'air : salto avant)  ·  Sans pédale : roue libre  ·  Espace saut  ·  Maj turbo  ·  E roquette"
-const PAUSE_TOUCH := "GAZ : accélérer ; en l'air, salto arrière  ·  FREIN : freiner puis reculer ; en l'air, salto avant  ·  Sans pédale : roue libre  ·  SAUT : bouton au-dessus de GAZ  ·  TURBO : bouton au centre  ·  ROQUETTE : bouton au-dessus de FREIN"
+const PAUSE_TOUCH := "GAZ : accélérer ; en l'air, salto arrière  ·  FREIN : freiner puis reculer ; en l'air, salto avant  ·  Sans pédale : roue libre  ·  SAUT et ROQUETTE : boutons à côté de FREIN  ·  TURBO : bouton à côté de GAZ"
+## Touch controls, Hill Climb Racing style: the two big pedals sit in the bottom corners (GAZ
+## right, FREIN left) and the other actions stand in the same low strip beside them, so the
+## road above stays clear. SAUT and ROQUETTE beside FREIN (left thumb while the right thumb
+## holds GAZ), TURBO beside GAZ (nitro = gas + nitro); the two pedals together cancel out.
+## action = touch key (rocket = one shot on press), preset/offsets = anchor preset and
+## rectangle in the 720p base layout, plate = HCR plate colour, font = label size.
+const TOUCH_PADS := [
+	{"action": "brake", "text": "FREIN", "preset": Control.PRESET_BOTTOM_LEFT, "offsets": [14.0, -160.0, 204.0, -14.0], "plate": "red", "font": 34, "hint": "RECUL  ·  SALTO AVANT"},
+	{"action": "jump", "text": "SAUT", "preset": Control.PRESET_BOTTOM_LEFT, "offsets": [212.0, -92.0, 312.0, -14.0], "plate": "yellow", "font": 26},
+	{"action": "rocket", "text": "ROQUETTE", "preset": Control.PRESET_BOTTOM_LEFT, "offsets": [320.0, -92.0, 432.0, -14.0], "plate": "orange", "font": 22},
+	{"action": "turbo", "text": "TURBO", "preset": Control.PRESET_BOTTOM_RIGHT, "offsets": [-322.0, -92.0, -212.0, -14.0], "plate": "blue", "font": 26},
+	{"action": "gas", "text": "GAZ", "preset": Control.PRESET_BOTTOM_RIGHT, "offsets": [-204.0, -160.0, -14.0, -14.0], "plate": "green", "font": 38, "hint": "SALTO ARRIÈRE EN L'AIR"},
+]
 
 var touch := {"gas": false, "brake": false, "jump": false, "turbo": false, "rocket_pressed": false}
 
@@ -44,6 +57,7 @@ var _hp_fill_gold: StyleBoxFlat
 var _hp_fill_red: StyleBoxFlat
 var _hp_state := 0
 var _touch_only := false
+var _safe_root: Control
 var _flash_tween: Tween
 var _last_hp_text := ""
 var _last_nitro_text := ""
@@ -72,6 +86,7 @@ func _ready() -> void:
 	safe.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.add_child(safe)
 	UI.register_safe_root(safe)
+	_safe_root = safe
 
 	_hp_fill_green = _fill_style(UI.COL_GREEN)
 	_hp_fill_gold = _fill_style(UI.COL_GOLD)
@@ -196,32 +211,7 @@ func _ready() -> void:
 	# Controls: touch buttons only on touch screens. On desktop the keyboard drives the
 	# car and a single compact hint line replaces the touch boxes so the view stays clear.
 	if _touch_only:
-		# Touch controls, Hill Climb Racing pedals: two big pedals in the bottom corners drive
-		# and rotate the car; with no pedal held the wheels roll free. Right thumb: GAZ
-		# (accelerates and charges the turbo; in the air it flips the car backward for a
-		# backflip) with the small SAUT button just above. Left thumb: FREIN (brakes above
-		# 2.5 m/s, then reverses; in the air it flips the car forward for a frontflip) with the
-		# small ROQUETTE button just above. A small TURBO button centered between the pedals
-		# fires the nitro; the two pedals together simply cancel out.
-		var brake_btn := _make_touch_btn("FREIN", Control.PRESET_BOTTOM_LEFT, 22, -212, 312, -22, "red", 40, "RECUL  ·  SALTO AVANT")
-		brake_btn.button_down.connect(func() -> void: touch["brake"] = true)
-		brake_btn.button_up.connect(func() -> void: touch["brake"] = false)
-		safe.add_child(brake_btn)
-		var rocket_btn := _make_touch_btn("ROQUETTE", Control.PRESET_BOTTOM_LEFT, 22, -308, 212, -224, "orange", 26)
-		rocket_btn.button_down.connect(func() -> void: touch["rocket_pressed"] = true)
-		safe.add_child(rocket_btn)
-		var gas_btn := _make_touch_btn("GAZ", Control.PRESET_BOTTOM_RIGHT, -312, -212, -22, -22, "green", 46, "SALTO ARRIÈRE EN L'AIR")
-		gas_btn.button_down.connect(func() -> void: touch["gas"] = true)
-		gas_btn.button_up.connect(func() -> void: touch["gas"] = false)
-		safe.add_child(gas_btn)
-		var jump_btn := _make_touch_btn("SAUT", Control.PRESET_BOTTOM_RIGHT, -212, -308, -22, -224, "yellow", 26)
-		jump_btn.button_down.connect(func() -> void: touch["jump"] = true)
-		jump_btn.button_up.connect(func() -> void: touch["jump"] = false)
-		safe.add_child(jump_btn)
-		var turbo_btn := _make_touch_btn("TURBO", Control.PRESET_CENTER_BOTTOM, -95, -106, 95, -22, "blue", 28)
-		turbo_btn.button_down.connect(func() -> void: touch["turbo"] = true)
-		turbo_btn.button_up.connect(func() -> void: touch["turbo"] = false)
-		safe.add_child(turbo_btn)
+		_spawn_touch_pads()
 	else:
 		var hint_panel := UI.panel(10)
 		hint_panel.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
@@ -246,6 +236,26 @@ func _ready() -> void:
 	_build_pause_overlay(root)
 	_build_win_overlay(root)
 	_build_lose_overlay(root)
+
+
+func _spawn_touch_pads() -> void:
+	# One button per TOUCH_PADS entry, parented to the safe-area root. Split from _ready so the
+	# tests can build the touch controls without a touch screen.
+	if _safe_root == null:
+		return
+	for pad in TOUCH_PADS:
+		var action := str(pad["action"])
+		var off: Array = pad["offsets"]
+		var b := _make_touch_btn(str(pad["text"]), int(pad["preset"]), float(off[0]), float(off[1]), float(off[2]), float(off[3]), str(pad["plate"]), int(pad["font"]), str(pad.get("hint", "")))
+		b.name = "Touch" + action.capitalize()
+		if action == "rocket":
+			# ROQUETTE: one shot per press, consumed by PlayerCar._read_inputs().
+			b.button_down.connect(func() -> void: touch["rocket_pressed"] = true)
+		else:
+			var key := action
+			b.button_down.connect(func() -> void: touch[key] = true)
+			b.button_up.connect(func() -> void: touch[key] = false)
+		_safe_root.add_child(b)
 
 
 func _fill_style(color: Color) -> StyleBoxFlat:
@@ -280,8 +290,8 @@ func _make_touch_btn(text: String, preset: int, left: float, top: float, right: 
 	if touch_hint != "":
 		var th := UI.label(touch_hint, 16, Color(0.97, 0.98, 1.0, 0.95))
 		th.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-		th.offset_top = -40
-		th.offset_bottom = -14
+		th.offset_top = -36
+		th.offset_bottom = -12
 		th.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		th.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		b.add_child(th)

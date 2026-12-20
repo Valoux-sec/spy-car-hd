@@ -104,7 +104,9 @@ func _run_all() -> void:
 	await _test_save_load_persistence()
 	await _test_audio()
 	_test_hcr_controls()
+	await _test_landing_pitch()
 	_test_hcr_theme()
+	await _test_touch_pads()
 	await _test_main_flow()
 
 
@@ -590,7 +592,7 @@ func _test_audio() -> void:
 func _test_hcr_controls() -> void:
 	# Pedals from the Hill Climb Racing 1.75.1 APK (libgame.so Jeep): idle = free wheels, gas
 	# capped by tire friction (135.4 px/s²) with torque fade and turbo, brake above 2.5 m/s
-	# (198 px/s²) then weak reverse (81.4 px/s²), air torque to ±1 rad/s.
+	# (198 px/s²) then weak reverse (81.4 px/s²), air torque toward ±HCR_AIR_SPIN rad/s.
 	var car := PlayerCar.new()
 	car.max_speed = CarBase.HCR_TOP_SPEED
 	car.engine_accel = CarBase.HCR_BASE_ACCEL
@@ -653,12 +655,177 @@ func _test_hcr_controls() -> void:
 	car.air_frames = 6
 	for i in 60:
 		car._hcr_air(dt, 1.0)
-	_check(absf(car.angular_vel + 1.0) < 0.01, "HCR air : gaz = salto arrière, cible 1 rad/s (%.3f)" % car.angular_vel)
+	_check(absf(car.angular_vel + CarBase.HCR_AIR_SPIN) < 0.01, "HCR air : gaz = salto arrière, cible %.1f rad/s (%.3f)" % [CarBase.HCR_AIR_SPIN, car.angular_vel])
 	car.angular_vel = 0.0
 	for i in 60:
 		car._hcr_air(dt, -1.0)
-	_check(absf(car.angular_vel - 1.0) < 0.01, "HCR air : frein = salto avant, cible 1 rad/s (%.3f)" % car.angular_vel)
+	_check(absf(car.angular_vel - CarBase.HCR_AIR_SPIN) < 0.01, "HCR air : frein = salto avant, cible %.1f rad/s (%.3f)" % [CarBase.HCR_AIR_SPIN, car.angular_vel])
+	_check(CarBase.HCR_AIR_SPIN >= 3.0, "HCR air : les pédales font tourner la voiture assez vite pour la contrôler (%.1f rad/s)" % CarBase.HCR_AIR_SPIN)
+	car.angular_vel = -2.5
+	for i in 30:
+		car._hcr_air(dt, 0.0)
+	_check(absf(car.angular_vel + 2.5) < 0.001, "HCR air : sans pédale, la rotation continue (%.3f)" % car.angular_vel)
 	car.free()
+
+
+func _make_test_ground() -> Node2D:
+	# Minimal flat ground world for physics tests: top surface at y = 0.
+	var root := Node2D.new()
+	add_child(root)
+	var ground := StaticBody2D.new()
+	ground.collision_layer = 1
+	ground.collision_mask = 0
+	var gshape := CollisionShape2D.new()
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(6000.0, 200.0)
+	gshape.shape = rect
+	gshape.position = Vector2(0.0, 100.0)
+	ground.add_child(gshape)
+	root.add_child(ground)
+	return root
+
+
+func _run_landing_case(root: Node2D, rot: float, pedal: String, vehicle: String = "") -> Dictionary:
+	# Real PlayerCar dropped 1 px above the flat ground with a tilt (like a micro-hop or a
+	# slope-kink landing), then driven with one pedal held for 90 physics frames.
+	_use_memory_save()
+	if vehicle != "":
+		GameData.data.vehicle = vehicle
+		var stars: Array = []
+		for i in range(GameData.LEVEL_COUNT):
+			stars.append(36)
+		GameData.data.stars = stars
+	var car := PlayerCar.new()
+	car.race_vehicle = vehicle != ""
+	root.add_child(car)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	car.place_on_ground(Vector2(0.0, 0.0))
+	await get_tree().physics_frame
+	car.grounded = false
+	car.air_frames = 0
+	car.rotation = rot
+	car.position = Vector2(0.0, -CarBase.CHASSIS_HALF_HEIGHT - 1.0)
+	car.air_velocity = Vector2(300.0, 40.0)
+	car.speed = 0.0
+	car.angular_vel = 0.0
+	car._land(Vector2.UP, Vector2(0.0, 0.0))
+	car.touch[pedal] = true
+	var max_pitch := 0.0
+	var pitched_any := false
+	for i in range(90):
+		await get_tree().physics_frame
+		if car.pitching:
+			pitched_any = true
+			max_pitch = maxf(max_pitch, car.pitch)
+	var res := {
+		"pitched": pitched_any,
+		"pitching": car.pitching,
+		"pitch": car.pitch,
+		"max_pitch": max_pitch,
+		"rot": wrapf(car.rotation, -PI, PI),
+		"speed": car.speed,
+		"grounded": car.grounded,
+		"hp": car.hp,
+	}
+	root.remove_child(car)
+	car.queue_free()
+	await get_tree().physics_frame
+	return res
+
+
+func _run_air_jump_case(root: Node2D, pedal: String) -> Dictionary:
+	# Real hop on flat ground at 300 px/s: the pedal stays held through the air and the
+	# landing; the car must land on its wheels without a body crash and drive on.
+	_use_memory_save()
+	var car := PlayerCar.new()
+	root.add_child(car)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	car.place_on_ground(Vector2(0.0, 0.0))
+	await get_tree().physics_frame
+	car.speed = 300.0
+	car.touch["gas"] = pedal == "gas"
+	car.touch["brake"] = pedal == "brake"
+	car.touch["jump"] = true
+	var air := 0
+	var max_pitch := 0.0
+	var crash := false
+	car.body_crash.connect(func(_v: float) -> void: crash = true)
+	for i in range(150):
+		await get_tree().physics_frame
+		if i == 1:
+			car.touch["jump"] = false
+		if not car.grounded:
+			air += 1
+		if car.pitching:
+			max_pitch = maxf(max_pitch, car.pitch)
+	var res := {
+		"air": air,
+		"pitching": car.pitching,
+		"max_pitch": max_pitch,
+		"rot": wrapf(car.rotation, -PI, PI),
+		"speed": car.speed,
+		"grounded": car.grounded,
+		"crash": crash,
+		"hp": car.hp,
+	}
+	root.remove_child(car)
+	car.queue_free()
+	await get_tree().physics_frame
+	return res
+
+
+func _test_landing_pitch() -> void:
+	# Regression: landing upright on the wheels must settle on the wheels. The ground-roll
+	# state used to start from a near-zero pitch after a 1-6 frame micro-hop, and gas (or
+	# brake, nose-down) then rolled the car at PITCH_RATE through a slow 360° on flat ground.
+	# On its wheels the car now settles even at 0.35 rad; only on its body (tail, roof) does
+	# gas keep rolling it backward, as in Hill Climb Racing.
+	var root := _make_test_ground()
+	await get_tree().physics_frame
+	var gas_case := await _run_landing_case(root, -0.03, "gas")
+	_check(not bool(gas_case.pitched) and not bool(gas_case.pitching), "atterrissage à plat au gaz : reste sur ses roues (pitching=%s, pitch=%.2f)" % [str(gas_case.pitching), float(gas_case.pitch)])
+	_check(absf(float(gas_case.rot)) < 0.05 and bool(gas_case.grounded), "atterrissage à plat au gaz : voiture droite et posée (rotation %.3f, posée %s)" % [float(gas_case.rot), str(gas_case.grounded)])
+	_check(float(gas_case.speed) > 100.0, "atterrissage à plat au gaz : la voiture repart au gaz (%.0f px/s)" % float(gas_case.speed))
+	var slope_case := await _run_landing_case(root, -0.35, "gas")
+	_check(not bool(slope_case.pitching) and absf(float(slope_case.rot)) < 0.05 and bool(slope_case.grounded), "atterrissage sur une roue à 0,35 rad au gaz : la voiture retombe sur ses roues (pitching=%s, rotation %.3f)" % [str(slope_case.pitching), float(slope_case.rot)])
+	_check(float(slope_case.speed) > 100.0, "atterrissage sur une roue à 0,35 rad au gaz : la voiture continue au gaz (%.0f px/s)" % float(slope_case.speed))
+	var brake_case := await _run_landing_case(root, 0.03, "brake")
+	_check(not bool(brake_case.pitched) and not bool(brake_case.pitching), "atterrissage à plat au frein : reste sur ses roues (pitching=%s, pitch=%.2f)" % [str(brake_case.pitching), float(brake_case.pitch)])
+	_check(absf(float(brake_case.rot)) < 0.05 and bool(brake_case.grounded), "atterrissage à plat au frein : voiture droite et posée (rotation %.3f, posée %s)" % [float(brake_case.rot), str(brake_case.grounded)])
+	var nose_case := await _run_landing_case(root, 0.35, "brake")
+	_check(not bool(nose_case.pitching) and absf(float(nose_case.rot)) < 0.05 and bool(nose_case.grounded), "atterrissage nez baissé à 0,35 rad au frein : la voiture retombe sur ses roues (pitching=%s, rotation %.3f)" % [str(nose_case.pitching), float(nose_case.rot)])
+	# Landing catch: a touchdown on the tail or nose up to LAND_WHEEL_ANGLE (after a half
+	# flip in the air) is absorbed by the wheels, with or without a pedal held.
+	var tail_case := await _run_landing_case(root, -1.0, "gas")
+	_check(not bool(tail_case.pitching) and absf(float(tail_case.rot)) < 0.05 and bool(tail_case.grounded), "atterrissage sur le cul à 1 rad au gaz : la voiture retombe sur ses roues (pitching=%s, rotation %.3f)" % [str(tail_case.pitching), float(tail_case.rot)])
+	_check(float(tail_case.speed) > 100.0 and float(tail_case.hp) > 99.0, "atterrissage sur le cul au gaz : elle repart au gaz sans dégât (%.0f px/s, PV %.0f)" % [float(tail_case.speed), float(tail_case.hp)])
+	var nose_case_strong := await _run_landing_case(root, 1.0, "brake")
+	_check(not bool(nose_case_strong.pitching) and absf(float(nose_case_strong.rot)) < 0.05 and bool(nose_case_strong.grounded), "atterrissage nez baissé à 1 rad au frein : la voiture retombe sur ses roues (pitching=%s, rotation %.3f)" % [str(nose_case_strong.pitching), float(nose_case_strong.rot)])
+	var idle_case := await _run_landing_case(root, -1.3, "none")
+	_check(not bool(idle_case.pitching) and absf(float(idle_case.rot)) < 0.05 and bool(idle_case.grounded) and float(idle_case.speed) > 250.0, "atterrissage sur le cul à 1,3 rad sans pédale : la voiture retombe sur ses roues et garde sa vitesse (rotation %.3f, %.0f px/s)" % [float(idle_case.rot), float(idle_case.speed)])
+	var wheelie_case := await _run_landing_case(root, -1.8, "gas")
+	_check(bool(wheelie_case.pitched) and float(wheelie_case.max_pitch) > 2.0, "atterrissage sur le dos au gaz (1,8 rad) : la voiture bascule en arrière (pitch max %.2f)" % float(wheelie_case.max_pitch))
+	# Real hops with a pedal held all the way through the air and the landing (the default
+	# touch player: gas held, JUMP tapped): strong air rotation, still lands on its wheels.
+	for pedal in ["gas", "brake"]:
+		var hop := await _run_air_jump_case(root, pedal)
+		_check(int(hop.air) >= 12 and bool(hop.grounded), "saut réel (%s) : la voiture saute et atterrit (air %d images)" % [pedal, int(hop.air)])
+		_check(not bool(hop.pitching) and absf(float(hop.rot)) < 0.05 and not bool(hop.crash) and float(hop.hp) > 99.0, "saut réel (%s) : atterrit sur ses roues sans crash (pitching=%s, rotation %.3f, crash=%s, PV %.0f)" % [pedal, str(hop.pitching), float(hop.rot), str(hop.crash), float(hop.hp)])
+		_check(float(hop.max_pitch) > 0.6, "saut réel (%s) : la pédale fait bien tourner la voiture en l'air (pitch max %.2f)" % [pedal, float(hop.max_pitch)])
+		if pedal == "gas":
+			_check(float(hop.speed) > 100.0, "saut réel (gas) : la voiture repart après l'atterrissage (%.0f px/s)" % float(hop.speed))
+		else:
+			_check(float(hop.speed) < 150.0, "saut réel (brake) : le frein tenu au sol arrête la voiture après l'atterrissage (%.0f px/s)" % float(hop.speed))
+	var racer_case := await _run_landing_case(root, -0.35, "gas", "humvy")
+	_check(not bool(racer_case.pitching) and absf(float(racer_case.rot)) < 0.05 and bool(racer_case.grounded), "atterrissage à 0,35 rad sur un autre châssis (Humvy) : la voiture retombe sur ses roues (pitching=%s, rotation %.3f)" % [str(racer_case.pitching), float(racer_case.rot)])
+	# Strongly tilted on a wheel (nose down 87° on a moto): gas still rolls the car back upright
+	# instead of leaving it balanced on the wheel with dead pedals.
+	var recover_case := await _run_landing_case(root, -(TAU - 1.528), "gas", "moto1")
+	_check(not bool(recover_case.pitching) and absf(float(recover_case.rot)) < 0.05 and bool(recover_case.grounded), "moto nez baissé à 87° au gaz : le gaz la remet sur ses roues (pitching=%s, rotation %.3f)" % [str(recover_case.pitching), float(recover_case.rot)])
+	root.queue_free()
+	await get_tree().physics_frame
 
 
 func _find_button(node: Node, text_part: String) -> Button:
@@ -751,6 +918,20 @@ func _click_button(btn: Button, label: String) -> void:
 	await _click_control(btn, "bouton %s" % label)
 
 
+func _mouse_press(ctrl: Control, pressed: bool) -> void:
+	# Press (or release) the left mouse button on the centre of a Control.
+	var canvas_pos := ctrl.get_global_transform_with_canvas() * (ctrl.size * 0.5)
+	var window_pos := get_viewport().get_final_transform() * canvas_pos
+	var motion := InputEventMouseMotion.new()
+	motion.position = window_pos
+	motion.global_position = window_pos
+	motion.relative = Vector2.ZERO
+	Input.parse_input_event(motion)
+	await get_tree().process_frame
+	Input.parse_input_event(_mouse_button_event(window_pos, pressed))
+	await get_tree().process_frame
+
+
 # ------------------------------------------------------ Hill Climb Racing interface theme
 
 func _test_hcr_theme() -> void:
@@ -820,6 +1001,92 @@ func _test_hcr_theme() -> void:
 	_check(psb is StyleBoxTexture and psb.texture == atlas and psb.region_rect == UI.HCR_PANEL_RECT, "panneau HCR 9-slice dans l'atlas")
 	_eq(UI.back_button(Callable()).text, "«  RETOUR", "bouton retour HCR")
 	b.free()
+
+
+# ------------------------------------------------------ Touch controls (Hill Climb Racing pedals)
+
+func _test_touch_pads() -> void:
+	# Layout in the 720p base viewport: every pad stays in the low corner strip, the middle
+	# of the screen stays clear for the road, and each pad drives its touch key.
+	var names: Array = []
+	var rects: Array = []
+	var in_strip := true
+	var in_corner := true
+	var big_enough := true
+	for pad in GameHUD.TOUCH_PADS:
+		var action := str(pad["action"])
+		names.append(action)
+		var off: Array = pad["offsets"]
+		var x0 := 0.0
+		var x1 := 0.0
+		if int(pad["preset"]) == Control.PRESET_BOTTOM_RIGHT:
+			x0 = 1280.0 + float(off[0])
+			x1 = 1280.0 + float(off[2])
+		else:
+			x0 = float(off[0])
+			x1 = float(off[2])
+		var r := Rect2(x0, 720.0 + float(off[1]), x1 - x0, float(off[3]) - float(off[1]))
+		rects.append(r)
+		in_strip = in_strip and r.position.y >= 540.0 and r.end.y <= 720.0
+		if int(pad["preset"]) == Control.PRESET_BOTTOM_RIGHT:
+			in_corner = in_corner and r.position.x >= 1280.0 * 0.6
+		else:
+			in_corner = in_corner and r.end.x <= 1280.0 * 0.4
+		big_enough = big_enough and r.size.x >= 96.0 and r.size.y >= 70.0
+	_eq(names, ["brake", "jump", "rocket", "turbo", "gas"], "tactile : frein, saut, roquette, turbo et gaz")
+	_check(in_strip, "tactile : les boutons restent dans la bande basse (< 25 % de la hauteur)")
+	_check(in_corner, "tactile : chaque bouton reste dans son coin, le centre de l'écran est libre")
+	_check(big_enough, "tactile : cibles assez grandes (>= 96 x 70)")
+	var overlap := false
+	for i in range(rects.size()):
+		for j in range(i + 1, rects.size()):
+			overlap = overlap or (rects[i] as Rect2).grow(4.0).intersects(rects[j])
+	_check(not overlap, "tactile : aucun bouton n'en chevauche un autre")
+	# Real HUD pads on a 16:9 screen and on a 20:9 phone screen: same low strip, the middle
+	# stays clear, and a press / release on each pad sets and clears its touch key.
+	get_window().size = Vector2i(1280, 720)
+	_use_memory_save()
+	var hud := GameHUD.new()
+	add_child(hud)
+	await _wait_frames(2)
+	hud._spawn_touch_pads()
+	await _wait_frames(2)
+	for res in [Vector2i(1280, 720), Vector2i(1600, 720)]:
+		get_window().size = res
+		await _wait_frames(3)
+		var vs := get_viewport().get_visible_rect().size
+		var laid_out := true
+		var clear_mid := true
+		for btn_name in ["TouchBrake", "TouchJump", "TouchRocket", "TouchTurbo", "TouchGas"]:
+			var btn := hud._safe_root.get_node_or_null(btn_name) as Button
+			laid_out = laid_out and btn != null and btn.is_visible_in_tree()
+			if btn == null:
+				continue
+			var r := btn.get_global_rect()
+			laid_out = laid_out and r.position.x >= 0.0 and r.end.x <= vs.x and r.position.y >= vs.y * 0.75 and r.end.y <= vs.y
+			clear_mid = clear_mid and (r.end.x <= vs.x * 0.4 or r.position.x >= vs.x * 0.6)
+		_check(laid_out, "tactile %dx%d : les 5 boutons tiennent dans la bande basse" % [res.x, res.y])
+		_check(clear_mid, "tactile %dx%d : le milieu de l'écran reste dégagé" % [res.x, res.y])
+	get_window().size = Vector2i(1280, 720)
+	await _wait_frames(3)
+	for pair in [["TouchBrake", "brake"], ["TouchJump", "jump"], ["TouchRocket", "rocket_pressed"], ["TouchTurbo", "turbo"], ["TouchGas", "gas"]]:
+		var btn := hud._safe_root.get_node_or_null(str(pair[0])) as Button
+		var key := str(pair[1])
+		if btn == null:
+			_check(false, "tactile : bouton %s présent" % str(pair[0]))
+			continue
+		hud.touch[key] = false
+		await _mouse_press(btn, true)
+		var down := bool(hud.touch.get(key, false))
+		await _mouse_press(btn, false)
+		var up := not bool(hud.touch.get(key, false))
+		if key == "rocket_pressed":
+			# One shot per press: the flag stays set until PlayerCar consumes it.
+			up = true
+		_check(down and up, "tactile : %s pilote %s (appui %s, relâché %s)" % [str(pair[0]), key, str(down), str(up)])
+	hud.queue_free()
+	await _wait_frames(2)
+	UI.clear_safe_roots()
 
 
 func _test_main_flow() -> void:

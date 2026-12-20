@@ -275,21 +275,25 @@ func get_throttle(_delta: float) -> float:
 
 func get_pitch() -> float:
 	# Ground rotation, Hill Climb Racing pedals: gas lifts the nose (rolls backward), brake
-	# dips the nose (rolls forward onto the wheels); both cancel out. It only applies once
-	# the car is tilted (landing on its bumper, side or roof): on flat ground gas just drives.
-	if pitching:
-		if _gas and not _brake_held:
-			if pitch < PI and pitch_vel < 0.0:
-				# Landing from a frontflip past the roof: keep the landing spin so the car
-				# finishes rolling onto its wheels instead of rolling back over its roof.
-				return 0.0
-			return -1.0
-		if _brake_held and not _gas:
-			if pitch > PI and pitch_vel > 0.0:
-				# Landing from a backflip past the roof: keep the landing spin so the car
-				# finishes rolling onto its wheels instead of rolling back over its roof.
-				return 0.0
-			return 1.0
+	# dips the nose (rolls forward); both cancel out. It only applies once the car is clearly
+	# tilted (past PITCH_ROLL_MIN_TILT or on its tail, bumper, side or roof): closer to
+	# upright, gravity drops the car back onto both wheels even with a pedal held, so a small
+	# hop or a slope kink never turns into a wheelie. A caught landing (the chassis falling
+	# back from its tail or nose onto its wheels) ignores the pedals too.
+	if not pitching or pitch_catch or minf(pitch, TAU - pitch) < PITCH_ROLL_MIN_TILT:
+		return 0.0
+	if _gas and not _brake_held:
+		if pitch < PI and pitch_vel < 0.0:
+			# Landing from a frontflip past the roof: keep the landing spin so the car
+			# finishes rolling onto its wheels instead of rolling back over its roof.
+			return 0.0
+		return -1.0
+	if _brake_held and not _gas:
+		if pitch > PI and pitch_vel > 0.0:
+			# Landing from a backflip past the roof: keep the landing spin so the car
+			# finishes rolling onto its wheels instead of rolling back over its roof.
+			return 0.0
+		return 1.0
 	return 0.0
 
 

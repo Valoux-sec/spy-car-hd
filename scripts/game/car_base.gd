@@ -55,8 +55,9 @@ const NITRO_GROUND_SPEED_MULT := 1.11
 # accel = min(torque, friction): the torque fade only shapes the last rad/s below the top
 # speed (~430 px/s stock) and turbo changes little on the flat (the tires already slip).
 # No pedal: motor torque 0, wheels free, no engine braking.
-# Air: 20 N·m on the chassis toward 1 rad/s (α = 20 / 1.3255 = 15.09 rad/s²): gas = backflip
-# after 5 air frames, brake = frontflip at once, applied only toward the target.
+# Air: 20 N·m on the chassis (α = 20 / 1.3255 = 15.09 rad/s²) drives the spin toward
+# ±HCR_AIR_SPIN: gas = backflip after 5 air frames, brake = frontflip at once, applied only
+# toward the target.
 # Kinematic port: the wheels do not slip, so acceleration is the smaller of the torque and
 # the traction limit above; gravity (AIR_GRAVITY), jump, nitro, HUD and the enemies' drive
 # remain Spy Car HD's own.
@@ -72,6 +73,10 @@ const HCR_TURBO_RATE := 1.0
 const HCR_REVERSE_POWER := 4.05
 const HCR_AIR_ACCEL := 15.09
 const HCR_AIR_GAS_DELAY := 5
+# Air spin (rad/s) the pedals drive toward: about 230°/s. The 1 rad/s cap of the first HCR
+# port left the car almost uncontrollable in the air; a normal hop now turns by about half
+# a radian and a long jump gives a full flip.
+const HCR_AIR_SPIN := 4.0
 # Faces with a normal.y above this are walls, ramp end caps or ceilings (0 = vertical face,
 # -1 = flat ground): only faces below it count as drivable ground or as a landing floor.
 const FLOOR_NORMAL_Y := -0.45
@@ -89,6 +94,20 @@ const PITCH_DAMPING := 1.6
 const PITCH_SLIDE_DECEL := 260.0
 # Up to this pitch the car keeps driving forward while the rear bumper drags (as in the original).
 const PITCH_DRIVE_ANGLE := PI * 0.5
+# Landings within this angle of the ground tangent are absorbed by the wheels and stay
+# grounded: the car is upright on its wheels, not tilted on its bumper or roof.
+const LAND_FLAT_ANGLE := 0.2
+# Landing catch: a touchdown on the tail or nose up to this tilt from the ground tangent
+# (rad, about 77°) is absorbed by the wheels. The chassis pivots down onto its wheels from
+# the tail/nose contact instead of rolling over its roof. Past it the body takes the impact
+# (crash, rollover).
+const LAND_WHEEL_ANGLE := 1.35
+# Caught landing: fall of the chassis down onto its wheels (rad/s², capped at PITCH_FALL_MAX).
+const PITCH_FALL_ACCEL := 7.0
+const PITCH_FALL_MAX := 2.2
+# Ground-roll pedals (gas, brake) do not roll the chassis closer to upright than this tilt:
+# there the car is on its wheels and gravity drops it back onto both wheels.
+const PITCH_ROLL_MIN_TILT := 0.7
 # Collision probes sit this far inside the body outline and the wheel circles, so they stay off
 # the ground while rolling and only walls or obstacles can contain them.
 const PITCH_PROBE_INSET := 4.0
@@ -210,6 +229,8 @@ var hcr_turbo := 0.0
 # Physics frames spent in the air since the last ground contact (gas air control needs > 5).
 var air_frames := 0
 var pitching := false
+# Landing catch in progress (see _land): the chassis falls back onto its wheels.
+var pitch_catch := false
 var pitch := 0.0
 var pitch_vel := 0.0
 var pitch_support := 0
@@ -730,6 +751,7 @@ func _switch_pitch_support(new_support: int, angle: float) -> void:
 
 func _reset_pitch() -> void:
 	pitching = false
+	pitch_catch = false
 	pitch = 0.0
 	pitch_vel = 0.0
 	pitch_slide = 0.0
@@ -823,9 +845,14 @@ func _update_pitching(delta: float, throttle: float, want_jump: bool) -> void:
 	var old_support := pitch_support
 	var old_normal := ground_normal
 	var old_tangent := ground_tangent
-	var rot_in := get_pitch()
+	var rot_in := 0.0 if pitch_catch else get_pitch()
 	var driven := absf(rot_in) > 0.05
-	if driven:
+	if pitch_catch:
+		# Caught landing: the tire absorbed the air spin, the chassis pivots down onto its
+		# wheels from the tail or nose contact instead of rolling over its roof.
+		var fall := -1.0 if pitch < PI else 1.0
+		pitch_vel = move_toward(pitch_vel, fall * PITCH_FALL_MAX, PITCH_FALL_ACCEL * delta)
+	elif driven:
 		# Backward (nose up) or forward (nose down) rotation at the original rate.
 		pitch_vel = PITCH_RATE if rot_in < 0.0 else -PITCH_RATE
 	else:
@@ -882,7 +909,13 @@ func _update_pitching(delta: float, throttle: float, want_jump: bool) -> void:
 			# The wheels leave the ground: keep the forward momentum as a short slide.
 			pitch_slide = speed
 			speed = 0.0
-	if best >= hull_n or tail_drive:
+		if pitch_catch and on_wheel_now:
+			# Caught landing: the wheels take over, the car keeps its momentum.
+			pitch_slide = speed
+	if pitch_catch and best >= hull_n:
+		# Caught landing over: back on the wheels, normal gravity and pedals apply again.
+		pitch_catch = false
+	if best >= hull_n or tail_drive or pitch_catch:
 		# Engine, brakes and coasting work as usual. Up to PITCH_DRIVE_ANGLE the tail drags on
 		# the ground while the car keeps driving forward, as in the original.
 		if back_on_wheel:
@@ -923,6 +956,18 @@ func _update_pitching(delta: float, throttle: float, want_jump: bool) -> void:
 				freed = true
 				break
 		if not freed:
+			# Blocked while upright on the wheels (no pedal rolling the chassis): gravity would
+			# drop the car flat, so settle it on its wheels here instead of leaving it frozen
+			# mid-pitch against the obstacle.
+			if not driven and minf(pitch, TAU - pitch) < PITCH_ROLL_MIN_TILT:
+				var rest_angle := 0.0 if pitch < PI else TAU
+				var rest_support := _pitch_best_support(rest_angle)
+				_switch_pitch_support(rest_support, rest_angle)
+				if _snap_pitch_pivot():
+					position = _pitch_origin(rest_support, rest_angle)
+					rotation = ground_tangent.angle()
+					_finish_pitch()
+					return
 			pitch = old_pitch
 			pitch_pivot = old_pivot
 			pitch_support = old_support
@@ -961,13 +1006,13 @@ func get_air_rotation_speed() -> float:
 
 
 func _hcr_air(delta: float, throttle: float) -> void:
-	# HCR pedals in the air: a 20 N·m torque on the chassis drives the spin toward 1 rad/s.
-	# Gas = backflip (nose up) but only after more than 5 frames in the air; brake = frontflip
-	# (nose down) from the first frame. A pedal only pushes toward its target and never slows
-	# an existing spin; with no pedal the spin is kept.
+	# HCR pedals in the air: a 20 N·m torque on the chassis drives the spin toward
+	# ±HCR_AIR_SPIN. Gas = backflip (nose up) but only after more than 5 frames in the air;
+	# brake = frontflip (nose down) from the first frame. A pedal only pushes toward its
+	# target and never slows an existing spin; with no pedal the spin is kept.
 	if throttle > 0.0:
 		if air_frames > HCR_AIR_GAS_DELAY:
-			angular_vel -= HCR_AIR_ACCEL * clampf(1.0 + angular_vel, 0.0, 1.0) * delta
+			angular_vel -= HCR_AIR_ACCEL * clampf(HCR_AIR_SPIN + angular_vel, 0.0, 1.0) * delta
 		_hcr_turbo_build(delta)
 	elif throttle < 0.0:
 		# Brake pedal in the air: motor braking (turbo decays) while the chassis still moves
@@ -976,7 +1021,7 @@ func _hcr_air(delta: float, throttle: float) -> void:
 			_hcr_turbo_decay(delta)
 		else:
 			_hcr_turbo_build(delta)
-		angular_vel += HCR_AIR_ACCEL * clampf(1.0 - angular_vel, 0.0, 1.0) * delta
+		angular_vel += HCR_AIR_ACCEL * clampf(HCR_AIR_SPIN - angular_vel, 0.0, 1.0) * delta
 	else:
 		_hcr_turbo_decay(delta)
 
@@ -1062,6 +1107,10 @@ func _land(n: Vector2, hit_pos: Vector2) -> void:
 	var gt := _tangent_from_normal(n)
 	var gpitch := fposmod(gt.angle() - rotation, TAU)
 	var support := _pitch_best_support(gpitch)
+	# Landing catch: a touchdown on the tail or nose within LAND_WHEEL_ANGLE is absorbed by
+	# the wheels: the chassis pivots down onto its wheels from the tail/nose contact instead
+	# of rolling over its roof, with the pedals held or not.
+	var caught := support < pitch_hull.size() and (gpitch <= LAND_WHEEL_ANGLE or gpitch >= TAU - LAND_WHEEL_ANGLE)
 	var sinp := sin(gpitch)
 	var cosp := cos(gpitch)
 	var offx := _pitch_offx(support, sinp, cosp)
@@ -1087,23 +1136,26 @@ func _land(n: Vector2, hit_pos: Vector2) -> void:
 	angular_vel = 0.0
 	air_spin = 0.0
 	rotation = gt.angle()
-	if gpitch < 0.2 or gpitch > TAU - 0.2:
-		# Landing on the edge of a platform: the lowest support can hang over the gap while
-		# the ground under the car centre is solid. Land flat on the wheels under the centre
-		# instead of bouncing between the air and the pitch state.
+	if gpitch < LAND_FLAT_ANGLE or gpitch > TAU - LAND_FLAT_ANGLE:
+		# Upright landing: settle flat on the wheels under the car centre, without entering the
+		# ground-roll state. This also handles the edge of a platform, where the lowest support
+		# can hang over the gap while the ground under the car centre is solid.
+		_reset_pitch()
 		var space := get_world_2d().direct_space_state
-		var pq := PhysicsRayQueryParameters2D.create(pitch_pivot + Vector2(0, -26.0), pitch_pivot + Vector2(0, 60.0), 1)
-		pq.exclude = [get_rid()]
-		if space.intersect_ray(pq).is_empty():
-			_reset_pitch()
-			var fq := PhysicsRayQueryParameters2D.create(position + Vector2(0, -60.0), position + Vector2(0, 100.0), 1)
-			fq.exclude = [get_rid()]
-			var fhit := space.intersect_ray(fq)
-			if not fhit.is_empty() and fhit.normal.y < -0.5:
-				position = Vector2(position.x, fhit.position.y - CHASSIS_HALF_HEIGHT)
-			return
+		var fq := PhysicsRayQueryParameters2D.create(position + Vector2(0, -60.0), position + Vector2(0, 100.0), 1)
+		fq.exclude = [get_rid()]
+		var fhit := space.intersect_ray(fq)
+		if not fhit.is_empty() and fhit.normal.y < AIR_FLOOR_NORMAL_Y:
+			var fn: Vector2 = fhit.normal
+			ground_normal = fn
+			ground_tangent = _tangent_from_normal(fn)
+			position = Vector2(position.x, fhit.position.y - CHASSIS_HALF_HEIGHT)
+			rotation = ground_tangent.angle()
+			last_safe_pos = position
+		return
 	pitch = gpitch
 	pitch_support = support
+	pitch_catch = caught
 	pitching = true
 	position = _pitch_origin(support, gpitch)
 	rotation = gt.angle() - gpitch
