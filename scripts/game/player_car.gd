@@ -11,15 +11,8 @@ signal shot_fired(pos: Vector2, dir: Vector2)
 signal rocket_fired(pos: Vector2, dir: Vector2)
 signal hit_taken(amount: float)
 
-const REVERSE_MULT := 0.45
-# Braking stops the car hard first, then reverse engages as soon as the car is stopped.
-const BRAKE_DECEL := 850.0
 const JUMP_COOLDOWN := 0.85
 const NITRO_DRAIN := 30.0
-# Hill Climb Racing pedals in the air: gas rotates the car backward (nose up, backflip) and
-# brake rotates it forward (nose down, frontflip) for as long as the pedal is held. 7.5 rad/s
-# turns the car over once during a normal jump.
-const PEDAL_AIR_ROT_SPEED := 7.5
 # Finish line: the car coasts to a stop behind the line instead of freezing on the spot.
 # The deceleration comes from the speed at the line and the distance left to the stop point,
 # so the stop stays short (before the end of the road) and progressive.
@@ -60,7 +53,6 @@ var _throttle := 0.0
 var _jump_pressed := false
 var _rocket_pressed := false
 var _nitro_key := false
-var _rotate := 0.0
 var _prev_jump := false
 var _prev_rocket := false
 var _autopilot_jump_cd := 0.0
@@ -87,7 +79,9 @@ func _ready() -> void:
 	collision_mask = 1
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 	air_control = true
-	reverse_mult = REVERSE_MULT
+	# Hill Climb Racing pedals and drive laws from the APK (see the HCR_* constants in CarBase).
+	hcr_drive = true
+	reverse_mult = 1.0
 	var cs := CollisionShape2D.new()
 	var rect := RectangleShape2D.new()
 	rect.size = Vector2(146, 38)
@@ -121,8 +115,8 @@ func _ready() -> void:
 	_engine_mult = GameData.get_engine_mult()
 	_nitro_mult = GameData.get_nitro_mult()
 	grip_mult = GameData.get_grip_mult()
-	engine_accel = BASE_ACCEL * _engine_mult
-	max_speed = BASE_MAX_SPEED * _engine_mult
+	engine_accel = HCR_BASE_ACCEL * _engine_mult
+	max_speed = HCR_TOP_SPEED * _engine_mult
 	_build_flame()
 	fell_in_pit.connect(_on_fell_in_pit)
 	body_crash.connect(_on_body_crash)
@@ -161,13 +155,13 @@ func _read_inputs(delta: float) -> void:
 		_gas = false
 		_brake_held = false
 		_throttle = 0.0
-		_rotate = 0.0
 		_jump_pressed = false
 		_rocket_pressed = false
 		_nitro_key = false
 		return
-	# Hill Climb Racing controls: two pedals. Gas drives forward and rotates the car backward
-	# in the air; brake brakes, reverses and rotates the car forward in the air.
+	# Hill Climb Racing pedals (libgame.so): GAZ drives forward and turns the car backward in
+	# the air; FREIN brakes, reverses and turns the car forward in the air. Space (jump),
+	# Maj/X (nitro) and E/Ctrl/F (rocket) are Spy Car HD's own actions.
 	var gas := Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT) or Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP)
 	var brake := Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT) or Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN)
 	var jump_key := Input.is_key_pressed(KEY_SPACE)
@@ -182,8 +176,9 @@ func _read_inputs(delta: float) -> void:
 			# ROQUETTE button: one shot per press, like the E key.
 			rocket_key = true
 			touch["rocket_pressed"] = false
-	# Turbo = gas + nitro: X/Shift (or TURBO on touch) drives forward in turbo.
-	# Without gas and without brake the car stays put and brakes (wheels locked, as in the original).
+	# Spy Car nitro = gas + nitro: X/Shift (or TURBO on touch) drives forward in turbo.
+	# With no pedal the wheels roll free (Hill Climb Racing idle); without brake the nitro
+	# also pushes the car along its nose in the air.
 	if nitro_key and not brake:
 		gas = true
 	if autopilot:
@@ -267,9 +262,6 @@ func _read_inputs(delta: float) -> void:
 	_gas = gas
 	_brake_held = brake
 	_throttle = (1.0 if gas else 0.0) - (1.0 if brake else 0.0)
-	# Air rotation, Hill Climb Racing: gas tilts the nose up (backflip) and brake tilts it
-	# down (frontflip) for as long as the pedal is held; both pedals together cancel out.
-	_rotate = (1.0 if brake else 0.0) - (1.0 if gas else 0.0)
 	_jump_pressed = jump_key and not _prev_jump
 	_prev_jump = jump_key
 	_rocket_pressed = rocket_key and not _prev_rocket
@@ -279,14 +271,6 @@ func _read_inputs(delta: float) -> void:
 
 func get_throttle(_delta: float) -> float:
 	return _throttle
-
-
-func get_rotate() -> float:
-	return _rotate
-
-
-func get_air_rotation_speed() -> float:
-	return PEDAL_AIR_ROT_SPEED
 
 
 func get_pitch() -> float:
@@ -327,18 +311,8 @@ func _apply_drive(delta: float, throttle: float) -> void:
 	if finish_coast:
 		speed = move_toward(speed, 0.0, _finish_decel(absf(speed)) * delta)
 		return
-	var grip := brake_grip()
-	if throttle > 0.0:
-		super._apply_drive(delta, throttle)
-		return
-	if throttle == 0.0:
-		# No gas and no brake: the wheels lock and brake the car to a stop (original behavior).
-		speed = move_toward(speed, 0.0, BRAKE_DECEL * grip * delta)
-		return
-	if speed > 0.0:
-		# Brake hard down to a full stop; reverse engages as soon as the car is stopped.
-		speed = move_toward(speed, 0.0, BRAKE_DECEL * grip * delta)
-		return
+	# Hill Climb Racing pedals: gas with torque fade and turbo, brake then reverse, free wheels
+	# with no pedal (CarBase._apply_hcr_drive).
 	super._apply_drive(delta, throttle)
 
 

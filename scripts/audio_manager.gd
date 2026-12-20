@@ -30,6 +30,7 @@ const SOUNDS := {
 const SFX_POOL_SIZE := 10
 
 var _streams: Dictionary = {}
+var _warming: Dictionary = {}
 var _music: AudioStreamPlayer
 var _music_name := ""
 var _engine: AudioStreamPlayer
@@ -59,6 +60,10 @@ func shutdown() -> void:
 	for p in _sfx_pool:
 		p.stop()
 		p.stream = null
+	# Unclaimed ResourceLoader requests leak their LoadToken on exit in Godot 4.7.
+	for sname in _warming.keys():
+		_claim_pending(str(_warming[sname]))
+	_warming.clear()
 	_streams.clear()
 	_last_played.clear()
 
@@ -88,20 +93,18 @@ func _stream(sname: String) -> AudioStream:
 	var path: String = SOUNDS.get(sname, "")
 	var s: AudioStream = null
 	if path != "" and ResourceLoader.exists(path):
-		if ResourceLoader.has_cached(path):
-			s = load(path) as AudioStream
-		else:
-			var status := ResourceLoader.load_threaded_get_status(path)
-			if status == ResourceLoader.THREAD_LOAD_LOADED or status == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
-				# Warmed by warm(): take the background loader result (waits only if the
-				# decode is still running).
-				var res: Resource = ResourceLoader.load_threaded_get(path)
-				if res is AudioStream:
-					s = res
-			if s == null:
-				var res2: Resource = load(path)
-				if res2 is AudioStream:
-					s = res2
+		if _warming.has(sname):
+			# Warmed by warm(): take the background loader result (waits only if the
+			# decode is still running).
+			var wpath := str(_warming[sname])
+			_warming.erase(sname)
+			var res: Resource = ResourceLoader.load_threaded_get(wpath)
+			if res is AudioStream:
+				s = res
+		if s == null:
+			var res2: Resource = load(path)
+			if res2 is AudioStream:
+				s = res2
 	_streams[sname] = s
 	return s
 
@@ -113,11 +116,18 @@ func warm(names: Array) -> void:
 		if _streams.has(sname):
 			continue
 		var path: String = SOUNDS.get(sname, "")
-		if path == "" or not ResourceLoader.exists(path) or ResourceLoader.has_cached(path):
+		if _warming.has(sname) or path == "" or not ResourceLoader.exists(path) or ResourceLoader.has_cached(path):
 			continue
 		var status := ResourceLoader.load_threaded_get_status(path)
 		if status == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE or status == ResourceLoader.THREAD_LOAD_FAILED:
-			ResourceLoader.load_threaded_request(path)
+			if ResourceLoader.load_threaded_request(path) == OK:
+				_warming[sname] = path
+
+
+func _claim_pending(path: String) -> void:
+	var st := ResourceLoader.load_threaded_get_status(path)
+	if st == ResourceLoader.THREAD_LOAD_IN_PROGRESS or st == ResourceLoader.THREAD_LOAD_LOADED or st == ResourceLoader.THREAD_LOAD_FAILED:
+		ResourceLoader.load_threaded_get(path)
 
 
 func play_music(sname: String) -> void:

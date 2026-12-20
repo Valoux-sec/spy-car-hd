@@ -587,9 +587,9 @@ func damage_stage_paths(base: String) -> Array:
 	return paths
 
 
-## Progressive damage: 5 stages from light cracks to the wreck. Stage 4 is the original
-## full-crack texture (_dmg2, or _dmg1 for bikes); the other stages come from
-## tools/make_damage_stages.py.
+## Progressive damage: 5 stages from light cracks to the wreck. Stage 4 is the full-crack
+## texture (_dmg2, or _dmg1 for bikes); all stages are generated with the HD bodies by
+## tools/redraw_vehicle_bodies.py (or tools/make_damage_stages.py).
 func damage_stage_textures(base: String) -> Array:
 	var stages: Array = []
 	for path in damage_stage_paths(base):

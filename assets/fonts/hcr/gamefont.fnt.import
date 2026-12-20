@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://vsv1vtkwckkc"
+path="res://.godot/imported/gamefont.fnt-0832002ea3806f29e63430daa9d579ca.fontdata"
+
+[deps]
+
+source_file="res://assets/fonts/hcr/gamefont.fnt"
+dest_files=["res://.godot/imported/gamefont.fnt-0832002ea3806f29e63430daa9d579ca.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

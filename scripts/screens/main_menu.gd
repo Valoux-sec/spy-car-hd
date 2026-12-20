@@ -26,12 +26,12 @@ func _ready() -> void:
 	var coin_badge := UI.coin_badge()
 	UI.refresh_coin_badge(coin_badge)
 	top.add_child(coin_badge)
-	var star_badge := UI.panel(Color(0.04, 0.06, 0.15, 0.88), Color(0.13, 0.83, 0.93, 0.5), 24, 10)
+	var star_badge := UI.panel(10)
 	star_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var sh := HBoxContainer.new()
 	sh.add_theme_constant_override("separation", 10)
 	sh.add_child(UI.icon("res://assets/ui/star.png", Vector2(40, 40)))
-	sh.add_child(UI.label("%d / 36 étoiles" % GameData.total_stars(), 30, UI.COL_TEXT, 800))
+	sh.add_child(UI.label("%d / 36 étoiles" % GameData.total_stars(), 30, UI.COL_TEXT))
 	star_badge.add_child(sh)
 	top.add_child(star_badge)
 
@@ -45,21 +45,17 @@ func _ready() -> void:
 	left.add_theme_constant_override("separation", 0)
 	add_child(left)
 
-	var title := UI.outlined_label("SPY CAR", 124, Color.WHITE, Color(0.45, 0.04, 0.14, 1.0), 16)
-	title.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.55))
-	title.add_theme_constant_override("shadow_offset_x", 6)
-	title.add_theme_constant_override("shadow_offset_y", 8)
-	title.add_theme_constant_override("shadow_outline_size", 16)
+	var title := UI.outlined_label("SPY CAR", 132, Color.WHITE)
 	left.add_child(title)
 	var accent := ColorRect.new()
-	accent.color = UI.COL_PINK
+	accent.color = UI.COL_ORANGE
 	accent.custom_minimum_size = Vector2(170, 8)
 	accent.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	accent.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	left.add_child(accent)
-	var sub := UI.label("HD EDITION", 40, UI.COL_CYAN, 800, true)
+	var sub := UI.label("HD EDITION", 40, UI.COL_GOLD)
 	left.add_child(sub)
-	var tag := UI.label("ACTION  •  POURSUITE  •  ARCADE", 20, UI.COL_MUTED, 600)
+	var tag := UI.label("ACTION  ·  POURSUITE  ·  ARCADE", 20, Color(0.92, 0.95, 0.99, 0.9))
 	left.add_child(tag)
 
 	var spacer := Control.new()
@@ -71,19 +67,19 @@ func _ready() -> void:
 	menu.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	left.add_child(menu)
 
-	var play := UI.button("▶  JOUER", true, Vector2(460, 84), 38)
+	var play := UI.button("JOUER", true, Vector2(460, 86), 42, "button", "orange")
 	play.pressed.connect(func() -> void: _go("levels"))
 	menu.add_child(play)
-	var garage := UI.button("GARAGE", false, Vector2(460, 64), 30)
+	var garage := UI.button("GARAGE", false, Vector2(460, 64), 31, "button", "yellow")
 	garage.pressed.connect(func() -> void: _go("garage"))
 	menu.add_child(garage)
-	var shop := UI.button("BOUTIQUE", false, Vector2(460, 64), 30)
+	var shop := UI.button("BOUTIQUE", false, Vector2(460, 64), 31, "button", "green")
 	shop.pressed.connect(func() -> void: _go("shop"))
 	menu.add_child(shop)
-	var trophies := UI.button("SUCCÈS", false, Vector2(460, 64), 30)
+	var trophies := UI.button("SUCCÈS", false, Vector2(460, 64), 31, "button", "blue")
 	trophies.pressed.connect(func() -> void: _go("trophies"))
 	menu.add_child(trophies)
-	var settings := UI.button("PARAMÈTRES", false, Vector2(460, 64), 30)
+	var settings := UI.button("PARAMÈTRES", false, Vector2(460, 64), 31, "button", "slate")
 	settings.pressed.connect(func() -> void: _go("settings"))
 	menu.add_child(settings)
 
@@ -95,12 +91,12 @@ func _ready() -> void:
 	footer.offset_top = -46
 	footer.offset_bottom = -12
 	add_child(footer)
-	footer.add_child(UI.label("Remake Godot 4  •  d'après Spy Car 1.3.8", 19, Color(0.75, 0.82, 0.95, 0.78), 500))
+	footer.add_child(UI.label("Remake Godot 4  ·  d'après Spy Car 1.3.8", 19, Color(0.88, 0.92, 0.97, 0.82)))
 	var sp := Control.new()
 	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	footer.add_child(sp)
 	if not OS.has_feature("mobile"):
-		footer.add_child(UI.label("Entrée : jouer", 19, Color(0.75, 0.82, 0.95, 0.78), 500))
+		footer.add_child(UI.label("Entrée : jouer", 19, Color(0.88, 0.92, 0.97, 0.82)))
 	UI.apply_safe_area(self)
 
 

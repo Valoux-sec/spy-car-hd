@@ -170,10 +170,8 @@ func float_text(pos: Vector2, text: String, color: Color = Color.WHITE) -> void:
 		lbl = _text_pool.pop_back()
 	else:
 		lbl = Label.new()
-		lbl.add_theme_font_override("font", UI.font(800, true))
+		lbl.add_theme_font_override("font", UI.font(22))
 		lbl.add_theme_font_size_override("font_size", 22)
-		lbl.add_theme_color_override("font_outline_color", Color(0.02, 0.02, 0.08, 0.95))
-		lbl.add_theme_constant_override("outline_size", 6)
 		lbl.z_index = 10
 		add_child(lbl)
 	lbl.text = text

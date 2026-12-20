@@ -12,6 +12,8 @@ signal body_crash(impact_speed: float)
 # coast braking ≈ 200 px/s², jump ≈ 116 px/s upward, air rotation ±1.25 rad/s.
 # Nitro adds 293 px/s² along the nose in air (cap 720 px/s) and +11% top speed on the ground;
 # the nitro upgrade (nitro_boost_mult) scales both.
+# The player car does not use these drive constants: its pedals follow the Hill Climb Racing
+# APK (HCR_* constants below). They remain the base for the enemy and racer cars.
 const BASE_MAX_SPEED := 478.0
 const BASE_ACCEL := 250.0
 const AIR_GRAVITY := 264.0
@@ -31,6 +33,45 @@ const AIR_ROT_SPEED := 1.25
 const NITRO_AIR_ACCEL := 293.0
 const NITRO_AIR_MAX_SPEED := 720.0
 const NITRO_GROUND_SPEED_MULT := 1.11
+# Hill Climb Racing 1.75.1, Jeep "Hill Climber" (libgame.so: constructor 0x68646c, gas 0x6878a0,
+# brake/reverse 0x687b9c, idle 0x687e88, shared update 0x687454, base car 0x631360). Box2D
+# 2.2.1, 60 Hz, gravity 10 m/s². The Spy Car wheel radius 15.84 px stands for the HCR wheel
+# radius 0.4 m → 39.6 px per metre. Chassis polygon (-1,-0.5)(1,-0.5)(1.5,0)(0,0.5)(-1.15,0.5)
+# (-1.5,0.2), density 1: 2.2725 kg, centroid (-0.104, -0.025), I = 1.3255 kg·m²; wheels r 0.4 m,
+# density 0.5 (0.251 kg, I = 0.0201), hubs at (±1.15, -1.0) under the chassis origin: combined
+# 2.775 kg, CG 1.198 m above the ground and 0.085 m behind the middle. Rear-wheel drive.
+# Stock car = upgrade level 0: top speed 28 rad/s (11.2 m/s → 443.5 px/s), tire friction 0.5,
+# turbo cap 0.5, rate 1.0 (speed ×1.05^L, friction 0.5 × 1.115^(L−1) for L ≥ 1, cap ×1.15^L).
+# Torque (no slip): gas 10 N·m → 8.62 m/s² (341 px/s²) × clamp(top ω − |ω wheel|, 0, 1) ×
+# (0.5 + turbo); turbo builds while gas/reverse is held: += (0.35 + 0.75·turbo) × rate/s and
+# decays otherwise: −= (1 + 4·turbo)/s. Brake pedal above 2.5 m/s (99 px/s): motor speed 0,
+# 20 N·m on each wheel; below it, reverse: 10 N·m × clamp(...)^4.05 × (0.5 + 0.5·turbo).
+# Tire friction (μ = 0.5, static loads Nr0 = 14.90 N rear / 12.85 N front, weight transfer
+# m·a·h/L, front wheel rolling inertia I/r² = 0.126 kg) caps these torques; the rear wheel
+# always spins first (gas needs 3.97 N·m, reverse 2.39 N·m, the stock motor gives 5 N·m):
+#   gas:     Nr = Nr0 + m·a·h/L → a = μNr / (m + I/r²) = 3.42 m/s² → 135.4 px/s²;
+#   reverse: Nr = Nr0 − m·a·h/L → a = 2.06 m/s² → 81.4 px/s²;
+#   brake:   both wheels locked, N = m·g → a = μ·g = 5.0 m/s² → 198.0 px/s².
+# accel = min(torque, friction): the torque fade only shapes the last rad/s below the top
+# speed (~430 px/s stock) and turbo changes little on the flat (the tires already slip).
+# No pedal: motor torque 0, wheels free, no engine braking.
+# Air: 20 N·m on the chassis toward 1 rad/s (α = 20 / 1.3255 = 15.09 rad/s²): gas = backflip
+# after 5 air frames, brake = frontflip at once, applied only toward the target.
+# Kinematic port: the wheels do not slip, so acceleration is the smaller of the torque and
+# the traction limit above; gravity (AIR_GRAVITY), jump, nitro, HUD and the enemies' drive
+# remain Spy Car HD's own.
+const HCR_WHEEL_RADIUS := 15.84
+const HCR_TOP_SPEED := 443.5
+const HCR_BASE_ACCEL := 341.0
+const HCR_TRACTION_FWD := 135.4
+const HCR_TRACTION_REV := 81.4
+const HCR_BRAKE_DECEL := 198.0
+const HCR_BRAKE_SPEED := 99.0
+const HCR_TURBO_CAP := 0.5
+const HCR_TURBO_RATE := 1.0
+const HCR_REVERSE_POWER := 4.05
+const HCR_AIR_ACCEL := 15.09
+const HCR_AIR_GAS_DELAY := 5
 # Faces with a normal.y above this are walls, ramp end caps or ceilings (0 = vertical face,
 # -1 = flat ground): only faces below it count as drivable ground or as a landing floor.
 const FLOOR_NORMAL_Y := -0.45
@@ -122,13 +163,13 @@ const PITCH_HULLS := {
 		Vector2(-89.4, 25.6),
 	],
 }
-# Vehicle sprites are HD textures at twice the pixel size of the original art, so the
-# sprites are drawn at half scale to keep the same size on screen.
+# Heli, scraps and effects use the original art upscaled x3 (x2 HD factor), so they are
+# drawn at 1 / (3 * VEHICLE_TEX_SCALE).
 const VEHICLE_TEX_SCALE := 2.0
-# Wheels and gun modules are redrawn vector art at twice the pixel size of the other
-# vehicle sprites (see tools/redraw_vehicle_parts.py), so they are drawn at half scale
-# again to keep the exact same size on screen.
-const VEHICLE_PART_TEX_SCALE := 2.0
+# Vehicle bodies, wheels and gun modules are HD vector art (tools/redraw_vehicle_bodies.py
+# and tools/redraw_vehicle_parts.py) at 12 texture pixels per on-screen pixel at scale 1, so
+# they are all drawn at 1 / VEHICLE_HD_PX.
+const VEHICLE_HD_PX := 12.0
 # Wheel placement comes from the original templates: raw wheel x/y/width, the
 # adjustments made by the original createWheels(), then multiplied by 1 / 0.79
 # because the original body sprites were drawn at scale 0.79 while the remake
@@ -162,6 +203,12 @@ var nitro_boost := false
 var nitro_boost_mult := 1.0
 var air_control := false
 var air_spin := 0.0
+# Hill Climb Racing pedal model (player car): free wheels with no pedal, turbo built while the
+# gas or reverse pedal is held, brake/reverse threshold, chassis torque in the air.
+var hcr_drive := false
+var hcr_turbo := 0.0
+# Physics frames spent in the air since the last ground contact (gas air control needs > 5).
+var air_frames := 0
 var pitching := false
 var pitch := 0.0
 var pitch_vel := 0.0
@@ -226,12 +273,11 @@ func setup_visuals(body_tex: Texture2D, gun_tex: Texture2D, wheel_tex: Texture2D
 	body_scale = scale_factor
 	visual_root = Node2D.new()
 	add_child(visual_root)
-	var sprite_scale := scale_factor / (3.0 * VEHICLE_TEX_SCALE)
-	var part_scale := sprite_scale / VEHICLE_PART_TEX_SCALE
+	var sprite_scale := scale_factor / VEHICLE_HD_PX
+	var part_scale := sprite_scale
 	body_sprite = Sprite2D.new()
 	body_sprite.texture = body_tex
 	body_sprite.scale = Vector2.ONE * sprite_scale
-	visual_root.add_child(body_sprite)
 	var layout := _wheel_layout(body_tex)
 	_pitch_probes.clear()
 	_pitch_body_offset = 0.0
@@ -265,6 +311,9 @@ func setup_visuals(body_tex: Texture2D, gun_tex: Texture2D, wheel_tex: Texture2D
 			visual_root.add_child(w)
 			wheel_sprites.append(w)
 			_pitch_wheels.append(Vector3(off * scale_factor, WHEEL_MOUNT_Y * scale_factor, WHEEL_RADIUS * scale_factor))
+	# Added after the wheels so the body covers their upper part: the HD arches are cut
+	# around the wheel mounts and the tires sit inside them.
+	visual_root.add_child(body_sprite)
 	# Widen the collision box to the rolling body hull so an airborne wall contact keeps the
 	# whole visual outline outside the wall.
 	var hull_half_w := 0.0
@@ -342,6 +391,8 @@ func place_on_ground(pos: Vector2, ray_up: float = 10.0, ray_down: float = 460.0
 	speed = 0.0
 	air_velocity = Vector2.ZERO
 	air_spin = 0.0
+	air_frames = 0
+	hcr_turbo = 0.0
 	last_safe_pos = position
 
 
@@ -384,6 +435,7 @@ func _physics_process(delta: float) -> void:
 
 func _update_grounded(delta: float, throttle: float, want_jump: bool) -> void:
 	air_spin = 0.0
+	air_frames = 0
 	if pitching:
 		_update_pitching(delta, throttle, want_jump)
 		return
@@ -499,20 +551,18 @@ func surface_grip() -> float:
 	return minf(1.0, 0.5 * grip_mult) if slippery else 1.0
 
 
-# Braking traction: every surface brakes grip_mult times harder, and on ice the upgraded
-# ice factor applies as well, so ice still stops slower than firm ground.
-func brake_grip() -> float:
-	return surface_grip() * grip_mult
-
-
 func _leave_ground(delta: float) -> void:
 	grounded = false
+	air_frames = 0
 	air_velocity = ground_tangent * speed
 	angular_vel = 0.0
 	move_and_collide(ground_tangent * speed * delta)
 
 
 func _apply_drive(delta: float, throttle: float) -> void:
+	if hcr_drive:
+		_apply_hcr_drive(delta, throttle)
+		return
 	var grip := surface_grip()
 	if throttle > 0.0:
 		var top := max_speed * (NITRO_GROUND_SPEED_MULT * nitro_boost_mult if nitro_boost else 1.0)
@@ -522,6 +572,50 @@ func _apply_drive(delta: float, throttle: float) -> void:
 	else:
 		speed = move_toward(speed, 0.0, (55.0 if slippery else COAST_DECEL) * delta)
 	speed = maxf(speed, -max_speed * reverse_mult)
+
+
+func _hcr_turbo_build(delta: float) -> void:
+	hcr_turbo = minf(hcr_turbo + (0.35 + 0.75 * hcr_turbo) * HCR_TURBO_RATE * delta, HCR_TURBO_CAP)
+
+
+func _hcr_turbo_decay(delta: float) -> void:
+	hcr_turbo = maxf(hcr_turbo - (1.0 + 4.0 * hcr_turbo) * delta, 0.0)
+
+
+# Hill Climb Racing pedals on the ground (gas 0x6878a0, brake/reverse 0x687b9c, idle 0x687e88).
+func _apply_hcr_drive(delta: float, throttle: float) -> void:
+	var grip := surface_grip()
+	if throttle > 0.0:
+		# Gas: torque fades over the last rad/s below the top wheel speed, boosted by the turbo
+		# that builds while the pedal is held (the shared HCR update runs after the motor); the
+		# tires cap it at the rear-wheel traction limit.
+		var top := max_speed * (NITRO_GROUND_SPEED_MULT * nitro_boost_mult if nitro_boost else 1.0)
+		if speed < top:
+			var f := clampf((top - absf(speed)) / HCR_WHEEL_RADIUS, 0.0, 1.0)
+			var accel := minf(engine_accel * f * (0.5 + hcr_turbo), HCR_TRACTION_FWD) * grip
+			speed = minf(speed + accel * delta, top)
+		else:
+			# Above the current top speed (nitro just ended, boost, steep descent): the motor
+			# gives no torque, the car eases back to its top speed instead of keeping it.
+			speed = move_toward(speed, top, HCR_TRACTION_FWD * grip * delta)
+		_hcr_turbo_build(delta)
+	elif throttle < 0.0:
+		if speed > HCR_BRAKE_SPEED:
+			# Brake pedal above 2.5 m/s: the two wheel motors hold the wheels at zero speed;
+			# both tires slide, so the brake is limited to μ·g.
+			speed = move_toward(speed, 0.0, HCR_BRAKE_DECEL * grip * delta)
+			_hcr_turbo_decay(delta)
+		else:
+			# Below 2.5 m/s the same pedal reverses: much weaker torque (power 4.05), same top
+			# speed, with half the turbo effect, capped by the front-loaded tire friction.
+			if speed > -max_speed:
+				var f := clampf((max_speed - absf(speed)) / HCR_WHEEL_RADIUS, 0.0, 1.0)
+				var accel := minf(engine_accel * pow(f, HCR_REVERSE_POWER) * (0.5 + 0.5 * hcr_turbo), HCR_TRACTION_REV) * grip
+				speed = maxf(speed - accel * delta, -max_speed)
+			_hcr_turbo_build(delta)
+	else:
+		# No pedal: motor torque 0, the wheels roll free (no engine braking on the flat).
+		_hcr_turbo_decay(delta)
 
 
 func _start_pitch() -> void:
@@ -646,6 +740,7 @@ func _reset_pitch() -> void:
 func _finish_pitch() -> void:
 	_reset_pitch()
 	grounded = true
+	air_frames = 0
 	last_safe_pos = position
 
 
@@ -846,6 +941,7 @@ func _launch_from_pitch(vel: Vector2) -> void:
 	var spin := -pitch_vel
 	_reset_pitch()
 	grounded = false
+	air_frames = 0
 	air_velocity = vel
 	angular_vel = spin
 	air_spin = 0.0
@@ -864,11 +960,35 @@ func get_air_rotation_speed() -> float:
 	return AIR_ROT_SPEED
 
 
-func _update_air(delta: float, _throttle: float, want_jump: bool = false) -> void:
+func _hcr_air(delta: float, throttle: float) -> void:
+	# HCR pedals in the air: a 20 N·m torque on the chassis drives the spin toward 1 rad/s.
+	# Gas = backflip (nose up) but only after more than 5 frames in the air; brake = frontflip
+	# (nose down) from the first frame. A pedal only pushes toward its target and never slows
+	# an existing spin; with no pedal the spin is kept.
+	if throttle > 0.0:
+		if air_frames > HCR_AIR_GAS_DELAY:
+			angular_vel -= HCR_AIR_ACCEL * clampf(1.0 + angular_vel, 0.0, 1.0) * delta
+		_hcr_turbo_build(delta)
+	elif throttle < 0.0:
+		# Brake pedal in the air: motor braking (turbo decays) while the chassis still moves
+		# forward faster than 2.5 m/s, reverse motor (turbo builds) otherwise.
+		if air_velocity.x > HCR_BRAKE_SPEED:
+			_hcr_turbo_decay(delta)
+		else:
+			_hcr_turbo_build(delta)
+		angular_vel += HCR_AIR_ACCEL * clampf(1.0 - angular_vel, 0.0, 1.0) * delta
+	else:
+		_hcr_turbo_decay(delta)
+
+
+func _update_air(delta: float, throttle: float, want_jump: bool = false) -> void:
+	air_frames += 1
 	air_velocity.y += AIR_GRAVITY * delta
 	if want_jump:
 		air_velocity.y -= jump_force
-	if air_control:
+	if hcr_drive:
+		_hcr_air(delta, throttle)
+	elif air_control:
 		var rot := get_rotate()
 		if absf(rot) > 0.05:
 			angular_vel = rot * get_air_rotation_speed()
@@ -948,6 +1068,7 @@ func _land(n: Vector2, hit_pos: Vector2) -> void:
 	var reach := _pitch_reach(support, sinp, cosp)
 	_ensure_pitch_probes()
 	grounded = true
+	air_frames = 0
 	ground_normal = n
 	ground_tangent = gt
 	# Contact point on the ground under the support (wheel, roof, bumper, nose or tail).
@@ -1011,6 +1132,8 @@ func _respawn_from_pit() -> void:
 	air_velocity = Vector2.ZERO
 	angular_vel = 0.0
 	air_spin = 0.0
+	air_frames = 0
+	hcr_turbo = 0.0
 	rotation = 0.0
 	grounded = true
 	fell_in_pit.emit()
@@ -1022,6 +1145,7 @@ func _do_jump() -> void:
 		_do_jump_from_pitch()
 		return
 	grounded = false
+	air_frames = 0
 	air_velocity = ground_tangent * speed + Vector2(0, -jump_force)
 	angular_vel = 0.0
 	air_spin = 0.0
@@ -1036,6 +1160,7 @@ func bounce(force: float) -> void:
 	_reset_pitch()
 	rotation = ground_tangent.angle()
 	grounded = false
+	air_frames = 0
 	air_velocity = Vector2(speed * 1.05, -force)
 	angular_vel = 0.0
 	air_spin = 0.0

@@ -22,7 +22,7 @@ func _ready() -> void:
 	var back := UI.back_button(_back)
 	back.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	top.add_child(back)
-	var title := UI.outlined_label("SUCCÈS", 56, Color.WHITE, Color(0.02, 0.02, 0.08, 0.95), 10)
+	var title := UI.outlined_label("SUCCÈS", 56, Color.WHITE)
 	title.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	top.add_child(title)
 	var sp := Control.new()
@@ -32,8 +32,8 @@ func _ready() -> void:
 	for t in GameData.data.trophies:
 		if bool(t):
 			unlocked += 1
-	var count_panel := UI.panel(Color(0.04, 0.06, 0.15, 0.88), Color(1.0, 0.82, 0.25, 0.55), 24, 10)
-	var count_lbl := UI.label("%d / %d débloqués" % [unlocked, GameData.TROPHIES.size()], 28, UI.COL_GOLD, 800)
+	var count_panel := UI.panel(10)
+	var count_lbl := UI.label("%d / %d débloqués" % [unlocked, GameData.TROPHIES.size()], 28, UI.COL_GOLD)
 	count_panel.add_child(count_lbl)
 	count_panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	top.add_child(count_panel)
@@ -56,11 +56,7 @@ func _ready() -> void:
 func _make_card(i: int) -> Control:
 	var def: Dictionary = GameData.TROPHIES[i]
 	var earned := bool(GameData.data.trophies[i])
-	var card := UI.panel(
-		Color(0.06, 0.09, 0.2, 0.92) if earned else Color(0.04, 0.06, 0.13, 0.85),
-		Color(1.0, 0.82, 0.25, 0.75) if earned else Color(0.3, 0.34, 0.45, 0.35),
-		18, 14
-	)
+	var card := UI.panel(14)
 	card.custom_minimum_size = CARD_SIZE
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
@@ -74,14 +70,14 @@ func _make_card(i: int) -> Control:
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.add_theme_constant_override("separation", 2)
 	row.add_child(v)
-	v.add_child(UI.label(def.name, 24, UI.COL_GOLD if earned else Color(0.8, 0.85, 0.95), 800))
-	var desc := UI.label(def.desc, 17, UI.COL_MUTED, 500)
+	v.add_child(UI.label(def.name, 25, UI.COL_GOLD if earned else Color(0.92, 0.95, 0.99)))
+	var desc := UI.label(def.desc, 17, UI.COL_MUTED)
 	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(desc)
 	var sp := Control.new()
 	sp.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	v.add_child(sp)
-	var prog := UI.label(("DÉBLOQUÉ" if earned else GameData.trophy_progress(def.id)), 18, UI.COL_GREEN if earned else UI.COL_CYAN, 700)
+	var prog := UI.label(("DÉBLOQUÉ" if earned else GameData.trophy_progress(def.id)), 18, UI.COL_GREEN if earned else UI.COL_CYAN)
 	v.add_child(prog)
 	return card
 

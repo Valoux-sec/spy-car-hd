@@ -24,7 +24,7 @@ func _ready() -> void:
 	var back := UI.back_button(_back)
 	back.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	top.add_child(back)
-	var title := UI.outlined_label("BOUTIQUE", 56, Color.WHITE, Color(0.02, 0.02, 0.08, 0.95), 10)
+	var title := UI.outlined_label("BOUTIQUE", 56, Color.WHITE)
 	title.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	top.add_child(title)
 	var sp := Control.new()
@@ -44,13 +44,13 @@ func _ready() -> void:
 	add_child(body)
 
 	# Left: paints
-	var left_panel := UI.panel(Color(0.05, 0.08, 0.18, 0.9), Color(0.13, 0.83, 0.93, 0.35), 22, 18)
+	var left_panel := UI.panel(18)
 	left_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	body.add_child(left_panel)
 	var left := VBoxContainer.new()
 	left.add_theme_constant_override("separation", 10)
 	left_panel.add_child(left)
-	left.add_child(UI.label("PEINTURES", 32, Color.WHITE, 800, true))
+	left.add_child(UI.label("PEINTURES", 32, Color.WHITE))
 	left.add_child(UI.hsep())
 	_paints_box = VBoxContainer.new()
 	_paints_box.add_theme_constant_override("separation", 8)
@@ -58,7 +58,7 @@ func _ready() -> void:
 	left.add_child(_paints_box)
 
 	# Right: rockets
-	var right_panel := UI.panel(Color(0.05, 0.08, 0.18, 0.9), Color(1.0, 0.82, 0.25, 0.35), 22, 18)
+	var right_panel := UI.panel(18)
 	right_panel.custom_minimum_size = Vector2(430, 0)
 	body.add_child(right_panel)
 	_rocket_box = VBoxContainer.new()
@@ -84,7 +84,7 @@ func _make_paint_row(id: String) -> Control:
 	var def: Dictionary = GameData.PAINTS[id]
 	var owned := GameData.owns_paint(id)
 	var equipped: bool = str(GameData.data.paint) == id
-	var row_panel := UI.panel(Color(0.07, 0.1, 0.22, 0.85), Color(1, 1, 1, 0.08), 16, 12)
+	var row_panel := UI.panel(12)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 14)
 	row_panel.add_child(row)
@@ -99,14 +99,14 @@ func _make_paint_row(id: String) -> Control:
 	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	info.add_theme_constant_override("separation", 0)
 	row.add_child(info)
-	info.add_child(UI.label(def.name, 26, Color.WHITE, 700))
-	info.add_child(UI.label("Carrosserie HD", 16, UI.COL_MUTED, 500))
+	info.add_child(UI.label(def.name, 26, Color.WHITE))
+	info.add_child(UI.label("Carrosserie HD", 16, UI.COL_MUTED))
 	var btn: Button
 	if equipped:
-		btn = UI.button("ÉQUIPÉE", false, Vector2(168, 56), 24, "")
+		btn = UI.button("ÉQUIPÉE", false, Vector2(168, 56), 24, "", "slate")
 		btn.disabled = true
 	elif owned:
-		btn = UI.button("ÉQUIPER", false, Vector2(168, 56), 24, "")
+		btn = UI.button("ÉQUIPER", false, Vector2(168, 56), 24, "", "green")
 		btn.pressed.connect(func() -> void:
 			GameData.select_paint(id)
 			Audio.play_sfx("button")
@@ -115,7 +115,7 @@ func _make_paint_row(id: String) -> Control:
 	else:
 		var cost := int(def.cost)
 		var affordable := int(GameData.data.coins) >= cost
-		btn = UI.button(UI.format_number(cost), affordable, Vector2(168, 56), 24, "")
+		btn = UI.button(UI.format_number(cost), affordable, Vector2(168, 56), 25, "", "green")
 		btn.icon = UI.tex("res://assets/ui/coin.png")
 		btn.expand_icon = true
 		btn.add_theme_constant_override("icon_max_width", 24)
@@ -133,26 +133,26 @@ func _make_paint_row(id: String) -> Control:
 
 
 func _build_rocket_panel() -> void:
-	_rocket_box.add_child(UI.label("ROQUETTES", 32, Color.WHITE, 800, true))
+	_rocket_box.add_child(UI.label("ROQUETTES", 32, Color.WHITE))
 	_rocket_box.add_child(UI.hsep())
 	var ic := UI.icon("res://assets/ui/rocket.png", Vector2(150, 130))
 	ic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_rocket_box.add_child(ic)
 	var lvl := GameData.get_rocket_count()
-	var count_lbl := UI.label("%d / 3 par mission" % lvl, 30, UI.COL_GOLD, 800, true)
+	var count_lbl := UI.label("%d / 3 par mission" % lvl, 30, UI.COL_GOLD)
 	count_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_rocket_box.add_child(count_lbl)
-	var desc := UI.label("Les roquettes infligent de gros dégâts de zone et détruisent les ennemis blindés. Chaque pack ajoute une roquette à chaque mission.", 18, UI.COL_MUTED, 500)
+	var desc := UI.label("Les roquettes infligent de gros dégâts de zone et détruisent les ennemis blindés. Chaque pack ajoute une roquette à chaque mission.", 17, UI.COL_MUTED)
 	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_rocket_box.add_child(desc)
 	var cost := GameData.get_next_rocket_cost()
 	var btn: Button
 	if cost < 0:
-		btn = UI.button("NIVEAU MAX", false, Vector2(0, 62), 26, "")
+		btn = UI.button("NIVEAU MAX", false, Vector2(0, 62), 26, "", "yellow")
 		btn.disabled = true
 	else:
 		var affordable := int(GameData.data.coins) >= cost
-		btn = UI.button("+1 ROQUETTE   %s" % UI.format_number(cost), affordable, Vector2(0, 62), 25, "")
+		btn = UI.button("+1 ROQUETTE   %s" % UI.format_number(cost), affordable, Vector2(0, 62), 26, "", "green")
 		btn.icon = UI.tex("res://assets/ui/coin.png")
 		btn.expand_icon = true
 		btn.add_theme_constant_override("icon_max_width", 26)
@@ -165,8 +165,8 @@ func _build_rocket_panel() -> void:
 				Audio.play_sfx("failed")
 		)
 	_rocket_box.add_child(btn)
-	var tip := UI.panel(Color(0.1, 0.08, 0.04, 0.7), Color(1.0, 0.82, 0.25, 0.3), 14, 12)
-	var tip_lbl := UI.label("Astuce : les roquettes visent l'ennemi le plus proche. Touche E au clavier ou le bouton ROQUETTE sur téléphone.", 17, Color(1.0, 0.9, 0.65), 500)
+	var tip := UI.panel(12)
+	var tip_lbl := UI.label("Astuce : les roquettes visent l'ennemi le plus proche. Touche E au clavier ou le bouton ROQUETTE sur téléphone.", 16, Color(1.0, 0.9, 0.62))
 	tip_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	tip.add_child(tip_lbl)
 	_rocket_box.add_child(tip)

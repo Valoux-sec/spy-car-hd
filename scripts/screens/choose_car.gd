@@ -8,9 +8,6 @@ extends Control
 const CARD_SIZE := Vector2(290, 206)
 const PREVIEW_SIZE := Vector2(262, 100)
 const PREVIEW_SCALE := 0.35
-const CARD_BG := Color(0.05, 0.08, 0.18, 0.95)
-const BORDER := Color(0.13, 0.83, 0.93, 0.45)
-const BORDER_LOCKED := Color(0.3, 0.34, 0.45, 0.4)
 
 var level_id := 10
 var _selected := ""
@@ -38,11 +35,11 @@ func _ready() -> void:
 	var back := UI.back_button(_back)
 	back.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	top.add_child(back)
-	var title := UI.outlined_label("VÉHICULES", 56, Color.WHITE, Color(0.02, 0.02, 0.08, 0.95), 10)
+	var title := UI.outlined_label("VÉHICULES", 56, Color.WHITE)
 	title.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	top.add_child(title)
 	if level_id > 0:
-		var race_lbl := UI.label("COURSE %d" % level_id, 27, UI.COL_CYAN, 800, true)
+		var race_lbl := UI.label("COURSE %d" % level_id, 28, UI.COL_GOLD)
 		race_lbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		top.add_child(race_lbl)
 	var sp := Control.new()
@@ -76,17 +73,17 @@ func _ready() -> void:
 	bottom.offset_bottom = -16
 	bottom.add_theme_constant_override("separation", 18)
 	add_child(bottom)
-	_info_lbl = UI.label("", 23, UI.COL_TEXT, 600)
+	_info_lbl = UI.label("", 23, UI.COL_TEXT)
 	_info_lbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_info_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_info_lbl.clip_text = true
 	bottom.add_child(_info_lbl)
 	if level_id > 0:
-		_start_btn = UI.button("DÉMARRER !", true, Vector2(340, 70), 32)
+		_start_btn = UI.button("DÉMARRER !", true, Vector2(340, 70), 36)
 		_start_btn.pressed.connect(_start)
 		bottom.add_child(_start_btn)
 		# Race prize scale, shown before the start so the race income is known.
-		var prize_lbl := UI.label(_prize_text(), 20, UI.COL_GOLD, 700)
+		var prize_lbl := UI.label(_prize_text(), 20, UI.COL_GOLD)
 		prize_lbl.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 		prize_lbl.offset_left = 30
 		prize_lbl.offset_right = -30
@@ -110,18 +107,18 @@ func _prize_text() -> String:
 		rest.append(UI.format_number(int(GameData.RACE_PRIZES[i])))
 	if rest.size() > 0:
 		parts.append("puis %s pièces" % ", ".join(PackedStringArray(rest)))
-	return "Prime à l'arrivée : " + "  •  ".join(PackedStringArray(parts))
+	return "Prime à l'arrivée : " + "  ·  ".join(PackedStringArray(parts))
 
 
 func _star_badge() -> PanelContainer:
-	var badge := UI.panel(Color(0.04, 0.06, 0.15, 0.88), Color(0.13, 0.83, 0.93, 0.5), 24, 10)
+	var badge := UI.panel(10)
 	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	badge.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 10)
 	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	h.add_child(UI.icon("res://assets/ui/star.png", Vector2(40, 40)))
-	h.add_child(UI.label("%d / 36 étoiles" % GameData.total_stars(), 30, UI.COL_TEXT, 800))
+	h.add_child(UI.label("%d / 36 étoiles" % GameData.total_stars(), 30, UI.COL_TEXT))
 	badge.add_child(h)
 	return badge
 
@@ -133,15 +130,7 @@ func _make_card(id: String) -> PanelContainer:
 	card.clip_contents = true
 	card.mouse_filter = Control.MOUSE_FILTER_STOP
 	card.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = CARD_BG
-	sb.border_color = BORDER_LOCKED
-	sb.set_border_width_all(2)
-	sb.set_corner_radius_all(16)
-	sb.shadow_color = Color(0, 0, 0, 0.4)
-	sb.shadow_size = 8
-	sb.shadow_offset = Vector2(0, 4)
-	sb.set_content_margin_all(12)
+	var sb := UI.card_stylebox(UI.CARD_BORDER_LOCKED, 12.0)
 	card.add_theme_stylebox_override("panel", sb)
 
 	var box := VBoxContainer.new()
@@ -156,7 +145,7 @@ func _make_card(id: String) -> PanelContainer:
 	preview.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	box.add_child(preview)
 
-	var name_lbl := UI.label(str(v.name), 25, Color.WHITE, 800, true)
+	var name_lbl := UI.label(str(v.name), 26, Color.WHITE)
 	name_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(name_lbl)
 
@@ -167,10 +156,10 @@ func _make_card(id: String) -> PanelContainer:
 	box.add_child(row)
 	var star := UI.icon("res://assets/ui/star.png", Vector2(24, 24))
 	row.add_child(star)
-	var cost_lbl := UI.label("%d étoiles" % int(v.stars), 23, UI.COL_GOLD, 800)
+	var cost_lbl := UI.label("%d étoiles" % int(v.stars), 23, UI.COL_GOLD)
 	row.add_child(cost_lbl)
 
-	var state_lbl := UI.label("", 19, UI.COL_MUTED, 600)
+	var state_lbl := UI.label("", 19, UI.COL_MUTED)
 	state_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(state_lbl)
 
@@ -207,17 +196,17 @@ func _refresh() -> void:
 		if not unlocked:
 			var missing := maxi(1, int(v.stars) - total)
 			state_lbl.text = "Encore %d étoile%s (%d/%d)" % [missing, "s" if missing > 1 else "", mini(total, int(v.stars)), int(v.stars)]
-			state_lbl.add_theme_color_override("font_color", Color(0.62, 0.68, 0.8, 0.9))
+			state_lbl.add_theme_color_override("font_color", Color(0.74, 0.8, 0.88, 0.92))
 		elif id == _selected:
 			state_lbl.text = "SÉLECTIONNÉ"
-			state_lbl.add_theme_color_override("font_color", UI.COL_CYAN)
+			state_lbl.add_theme_color_override("font_color", UI.COL_GOLD)
 		else:
 			state_lbl.text = "Débloqué"
 			state_lbl.add_theme_color_override("font_color", UI.COL_GREEN)
 	if _start_btn != null:
 		_start_btn.disabled = _selected == ""
 	if _selected != "":
-		_info_lbl.text = "Véhicule : %s   •   mêmes améliorations et mêmes stats que le Spy Car" % str(GameData.VEHICLES[_selected].name)
+		_info_lbl.text = "Véhicule : %s   ·   mêmes améliorations et mêmes stats que le Spy Car" % str(GameData.VEHICLES[_selected].name)
 		_info_lbl.add_theme_color_override("font_color", UI.COL_TEXT)
 	elif level_id > 0:
 		_info_lbl.text = "Choisis un véhicule. Gagne des étoiles avec le score des missions."
@@ -229,17 +218,17 @@ func _refresh() -> void:
 
 func _card_border(id: String, hovered: bool) -> Color:
 	if id == _selected:
-		return UI.COL_CYAN
+		return UI.COL_GOLD
 	if not GameData.is_vehicle_unlocked(id):
-		return BORDER_LOCKED
-	return Color(0.13, 0.83, 0.93, 0.9) if hovered else BORDER
+		return UI.CARD_BORDER_LOCKED
+	return Color(1, 1, 1, 0.95) if hovered else UI.CARD_BORDER
 
 
 func _style_border(id: String) -> void:
 	var card: PanelContainer = _cards[id]
 	var sb: StyleBoxFlat = card.get_meta("sb")
 	sb.border_color = _card_border(id, _hovered == id)
-	sb.set_border_width_all(3 if id == _selected else 2)
+	sb.set_border_width_all(4 if id == _selected else 3)
 
 
 func _hover_card(id: String, entering: bool) -> void:

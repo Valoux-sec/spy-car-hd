@@ -28,7 +28,7 @@ func _ready() -> void:
 	var back := UI.back_button(_back)
 	back.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	top.add_child(back)
-	var title := UI.outlined_label("PARAMÈTRES", 56, Color.WHITE, Color(0.02, 0.02, 0.08, 0.95), 10)
+	var title := UI.outlined_label("PARAMÈTRES", 56, Color.WHITE)
 	title.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	top.add_child(title)
 
@@ -37,7 +37,7 @@ func _ready() -> void:
 	center.offset_top = 96
 	center.offset_bottom = -12
 	add_child(center)
-	var panel := UI.panel(Color(0.05, 0.08, 0.18, 0.94), Color(0.13, 0.83, 0.93, 0.4), 24, 28)
+	var panel := UI.panel(28)
 	panel.custom_minimum_size = Vector2(760, 0)
 	center.add_child(panel)
 	var v := VBoxContainer.new()
@@ -48,7 +48,7 @@ func _ready() -> void:
 	var music_row := HBoxContainer.new()
 	music_row.add_theme_constant_override("separation", 16)
 	v.add_child(music_row)
-	var ml := UI.label("Musique", 28, Color.WHITE, 700)
+	var ml := UI.label("Musique", 28, Color.WHITE)
 	ml.custom_minimum_size = Vector2(190, 0)
 	ml.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	music_row.add_child(ml)
@@ -62,7 +62,7 @@ func _ready() -> void:
 	ms.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	UI.style_slider(ms)
 	music_row.add_child(ms)
-	_music_pct = UI.label("%d%%" % int(round(float(GameData.data.music) * 100.0)), 26, UI.COL_CYAN, 700)
+	_music_pct = UI.label("%d%%" % int(round(float(GameData.data.music) * 100.0)), 26, UI.COL_GOLD)
 	_music_pct.custom_minimum_size = Vector2(72, 0)
 	_music_pct.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	music_row.add_child(_music_pct)
@@ -77,7 +77,7 @@ func _ready() -> void:
 	var sfx_row := HBoxContainer.new()
 	sfx_row.add_theme_constant_override("separation", 16)
 	v.add_child(sfx_row)
-	var sl := UI.label("Effets sonores", 28, Color.WHITE, 700)
+	var sl := UI.label("Effets sonores", 28, Color.WHITE)
 	sl.custom_minimum_size = Vector2(190, 0)
 	sl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	sfx_row.add_child(sl)
@@ -91,7 +91,7 @@ func _ready() -> void:
 	ss.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	UI.style_slider(ss)
 	sfx_row.add_child(ss)
-	_sfx_pct = UI.label("%d%%" % int(round(float(GameData.data.sfx) * 100.0)), 26, UI.COL_CYAN, 700)
+	_sfx_pct = UI.label("%d%%" % int(round(float(GameData.data.sfx) * 100.0)), 26, UI.COL_GOLD)
 	_sfx_pct.custom_minimum_size = Vector2(72, 0)
 	_sfx_pct.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	sfx_row.add_child(_sfx_pct)
@@ -111,7 +111,7 @@ func _ready() -> void:
 	var fs_row := HBoxContainer.new()
 	fs_row.add_theme_constant_override("separation", 16)
 	v.add_child(fs_row)
-	var fl := UI.label("Plein écran", 28, Color.WHITE, 700)
+	var fl := UI.label("Plein écran", 28, Color.WHITE)
 	fl.custom_minimum_size = Vector2(190, 0)
 	fl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	fs_row.add_child(fl)
@@ -127,14 +127,14 @@ func _ready() -> void:
 	v.add_child(UI.hsep())
 
 	# Reset save
-	_reset_btn = UI.button("RÉINITIALISER LA SAUVEGARDE", false, Vector2(0, 64), 24, "")
+	_reset_btn = UI.button("RÉINITIALISER LA SAUVEGARDE", false, Vector2(0, 64), 24, "", "yellow")
 	_reset_btn.pressed.connect(_on_reset_pressed)
 	v.add_child(_reset_btn)
-	var warn := UI.label("Efface la progression, les pièces et les améliorations.", 17, UI.COL_MUTED, 500)
+	var warn := UI.label("Efface la progression, les pièces et les améliorations.", 17, UI.COL_MUTED)
 	warn.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(warn)
 
-	var back2 := UI.button("RETOUR", true, Vector2(0, 68), 28)
+	var back2 := UI.button("RETOUR", true, Vector2(0, 68), 30)
 	back2.pressed.connect(_back)
 	v.add_child(back2)
 	UI.apply_safe_area(self)
@@ -142,7 +142,7 @@ func _ready() -> void:
 
 func _update_fullscreen_button() -> void:
 	_fs_btn.text = "ACTIVÉ" if _fs_on else "DÉSACTIVÉ"
-	UI.apply_button_style(_fs_btn, _fs_on)
+	UI.apply_plate(_fs_btn, "green" if _fs_on else "slate")
 
 
 func _on_fullscreen_pressed() -> void:

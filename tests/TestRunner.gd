@@ -103,6 +103,8 @@ func _run_all() -> void:
 	_test_levels_data()
 	await _test_save_load_persistence()
 	await _test_audio()
+	_test_hcr_controls()
+	_test_hcr_theme()
 	await _test_main_flow()
 
 
@@ -583,6 +585,82 @@ func _test_audio() -> void:
 
 # ------------------------------------------------------------------ Scenes, menus, gameplay
 
+# ------------------------------------------------------ Hill Climb Racing physics
+
+func _test_hcr_controls() -> void:
+	# Pedals from the Hill Climb Racing 1.75.1 APK (libgame.so Jeep): idle = free wheels, gas
+	# capped by tire friction (135.4 px/s²) with torque fade and turbo, brake above 2.5 m/s
+	# (198 px/s²) then weak reverse (81.4 px/s²), air torque to ±1 rad/s.
+	var car := PlayerCar.new()
+	car.max_speed = CarBase.HCR_TOP_SPEED
+	car.engine_accel = CarBase.HCR_BASE_ACCEL
+	var dt := 1.0 / 60.0
+	car.speed = 300.0
+	car._apply_hcr_drive(dt, 0.0)
+	_check(is_equal_approx(car.speed, 300.0), "HCR sans pédale : roue libre, pas de frein moteur (%.1f)" % car.speed)
+	car.speed = 300.0
+	car.hcr_turbo = 0.0
+	car._apply_hcr_drive(dt, -1.0)
+	_check(absf(car.speed - (300.0 - CarBase.HCR_BRAKE_DECEL * dt)) < 0.01, "HCR frein au-dessus de 2,5 m/s : 198 px/s² (%.1f)" % car.speed)
+	_check(is_zero_approx(car.hcr_turbo), "HCR frein : pas de turbo pendant le freinage")
+	car.speed = 40.0
+	car.hcr_turbo = 0.0
+	for i in 90:
+		car._apply_hcr_drive(dt, -1.0)
+	_check(car.speed < -50.0 and car.speed >= -car.max_speed, "HCR frein sous 2,5 m/s : marche arrière lente (%.1f)" % car.speed)
+	car.speed = 0.0
+	car.hcr_turbo = 0.0
+	car._apply_hcr_drive(dt, -1.0)
+	_check(absf(car.speed + CarBase.HCR_TRACTION_REV * dt) < 0.01, "HCR marche arrière : plafonnée par la friction (%.1f px/s²)" % (-car.speed / dt))
+	car.speed = 0.0
+	car.hcr_turbo = 0.0
+	car._apply_hcr_drive(dt, 1.0)
+	_check(absf(car.speed - CarBase.HCR_TRACTION_FWD * dt) < 0.01, "HCR gaz : accélération plafonnée par la friction des pneus (%.1f px/s²)" % (car.speed / dt))
+	car.speed = 0.0
+	car.hcr_turbo = 0.0
+	car.engine_accel = CarBase.HCR_BASE_ACCEL * 3.0
+	for i in 30:
+		car._apply_hcr_drive(dt, 1.0)
+	_check(absf(car.speed - CarBase.HCR_TRACTION_FWD * 0.5) < 0.05, "HCR gaz : le moteur amélioré reste plafonné par la traction (%.1f px/s)" % car.speed)
+	car.engine_accel = CarBase.HCR_BASE_ACCEL
+	car.speed = 0.0
+	car.hcr_turbo = 0.0
+	car.slippery = true
+	car._apply_hcr_drive(dt, 1.0)
+	_check(absf(car.speed - CarBase.HCR_TRACTION_FWD * 0.5 * dt) < 0.01, "HCR gaz sur glace : traction × 0,5 (%.1f px/s²)" % (car.speed / dt))
+	car.slippery = false
+	car.speed = 0.0
+	car.hcr_turbo = 0.0
+	for i in 90:
+		car._apply_hcr_drive(dt, 1.0)
+	_check(is_equal_approx(car.hcr_turbo, CarBase.HCR_TURBO_CAP), "HCR turbo chargé en tenant le gaz (%.3f)" % car.hcr_turbo)
+	_check(car.speed <= car.max_speed + 0.001, "HCR gaz : vitesse plafonnée au top speed (%.1f)" % car.speed)
+	car.speed = car.max_speed + 100.0
+	car._apply_hcr_drive(dt, 1.0)
+	_check(absf(car.speed - (car.max_speed + 100.0 - CarBase.HCR_TRACTION_FWD * dt)) < 0.01, "HCR gaz au-dessus du top (fin du nitro) : la vitesse redescend à 135,4 px/s² (%.1f)" % car.speed)
+	car.speed = car.max_speed - CarBase.HCR_WHEEL_RADIUS * 0.1
+	var before := car.speed
+	car._apply_hcr_drive(dt, 1.0)
+	_check(car.speed > before and car.speed - before < 1.0, "HCR gaz : couple qui s'éteint près du top speed (+%.2f)" % (car.speed - before))
+	car.speed = 300.0
+	for i in 30:
+		car._apply_hcr_drive(dt, 0.0)
+	_check(is_zero_approx(car.hcr_turbo), "HCR turbo retombe sans pédale (%.3f)" % car.hcr_turbo)
+	car.angular_vel = 0.0
+	car.air_frames = 3
+	car._hcr_air(dt, 1.0)
+	_check(is_zero_approx(car.angular_vel), "HCR air : le gaz ne réagit pas avant 5 pas (%.3f)" % car.angular_vel)
+	car.air_frames = 6
+	for i in 60:
+		car._hcr_air(dt, 1.0)
+	_check(absf(car.angular_vel + 1.0) < 0.01, "HCR air : gaz = salto arrière, cible 1 rad/s (%.3f)" % car.angular_vel)
+	car.angular_vel = 0.0
+	for i in 60:
+		car._hcr_air(dt, -1.0)
+	_check(absf(car.angular_vel - 1.0) < 0.01, "HCR air : frein = salto avant, cible 1 rad/s (%.3f)" % car.angular_vel)
+	car.free()
+
+
 func _find_button(node: Node, text_part: String) -> Button:
 	if node is Button:
 		var b: Button = node
@@ -621,68 +699,212 @@ func _wait_physics(n: int) -> void:
 		await get_tree().physics_frame
 
 
-func _button_press(btn: Button, label: String) -> void:
-	_check(btn != null, "bouton présent : %s" % label)
-	if btn != null:
-		btn.pressed.emit()
+func _find_card(node: Node, exact_text: String) -> Control:
+	if node is Label and (node as Label).text == exact_text:
+		var p := node.get_parent()
+		while p != null:
+			if p is PanelContainer and (p as Control).mouse_filter == Control.MOUSE_FILTER_STOP:
+				return p as Control
+			p = p.get_parent()
+	for c in node.get_children():
+		var r := _find_card(c, exact_text)
+		if r != null:
+			return r
+	return null
+
+
+func _mouse_button_event(pos: Vector2, pressed: bool) -> InputEventMouseButton:
+	var ev := InputEventMouseButton.new()
+	ev.button_index = MOUSE_BUTTON_LEFT
+	ev.pressed = pressed
+	ev.position = pos
+	ev.global_position = pos
+	ev.button_mask = MOUSE_BUTTON_MASK_LEFT if pressed else 0
+	return ev
+
+
+func _send_mouse_click(pos: Vector2) -> void:
+	var motion := InputEventMouseMotion.new()
+	motion.position = pos
+	motion.global_position = pos
+	motion.relative = Vector2.ZERO
+	Input.parse_input_event(motion)
+	await get_tree().process_frame
+	Input.parse_input_event(_mouse_button_event(pos, true))
+	await get_tree().process_frame
+	Input.parse_input_event(_mouse_button_event(pos, false))
+	await get_tree().process_frame
+
+
+func _click_control(ctrl: Control, label: String) -> void:
+	var ok := ctrl != null and ctrl.is_visible_in_tree()
+	_check(ok, "cible souris visible : %s" % label)
+	if not ok:
+		return
+	# Input.parse_input_event takes window pixels: apply the viewport stretch/scale transform.
+	var canvas_pos := ctrl.get_global_transform_with_canvas() * (ctrl.size * 0.5)
+	var window_pos := get_viewport().get_final_transform() * canvas_pos
+	await _send_mouse_click(window_pos)
+
+
+func _click_button(btn: Button, label: String) -> void:
+	await _click_control(btn, "bouton %s" % label)
+
+
+# ------------------------------------------------------ Hill Climb Racing interface theme
+
+func _test_hcr_theme() -> void:
+	# The HCR interface uses the Agency FB bitmap font of the APK (HD page from 22 px) and
+	# the HCR button plates / slate panel. The bitmap only covers Latin-1 plus '·', '«', '»'.
+	var hd := UI.font(30)
+	var sd := UI.font(18)
+	_check(hd is FontFile and hd.resource_path.ends_with("gamefont-hd.fnt"), "typo HCR : page HD au-dessus de 22 px")
+	_check(sd is FontFile and sd.resource_path.ends_with("gamefont.fnt"), "typo HCR : page 64 px sous 22 px")
+	_check(hd != sd, "typo HCR : deux pages selon la taille")
+	_eq(UI.font(22), hd, "typo HCR : seuil HD à 22 px")
+	_eq(UI.font(21), sd, "typo HCR : seuil SD à 21 px")
+	var samples: Array[String] = [
+		"SPY CAR", "JOUER", "GARAGE", "BOUTIQUE", "SUCCÈS", "PARAMÈTRES", "MISSIONS", "VÉHICULES",
+		"«  RETOUR", "DÉMARRER !", "MISSION ACCOMPLIE", "COURSE TERMINÉE  ·  1er", "VÉHICULE DÉTRUIT",
+		"RÉESSAYER", "MISSION SUIVANTE", "REJOUER", "MENU PRINCIPAL", "AMÉLIORATIONS", "PEINTURES",
+		"ROQUETTES", "RECUL  ·  SALTO AVANT", "SALTO ARRIÈRE EN L'AIR",
+		GameHUD.KEY_HINT, GameHUD.PAUSE_KEYS, GameHUD.PAUSE_TOUCH,
+	]
+	var bad := ""
+	for s in samples:
+		for i in range(s.length()):
+			var cp := s.unicode_at(i)
+			if cp == 10 or cp == 32:
+				continue
+			if not hd.has_char(cp) or not sd.has_char(cp):
+				bad += s[i]
+	_check(bad == "", "typo HCR : tous les glyphes d'interface existent (manquants : '%s')" % bad)
+	var atlas := UI.tex(UI.HCR_ATLAS)
+	_check(atlas != null, "atlas HCR chargé")
+	var orange := UI.plate_stylebox("orange")
+	_eq(orange.texture, atlas, "plaque HCR orange : atlas unique")
+	_eq(orange.region_rect, UI.HCR_PLATES["orange"], "plaque HCR orange : région de l'atlas")
+	_eq(UI.plate_stylebox("inconnu").region_rect, UI.HCR_PLATES["blue"], "plaque HCR : repli sur le bleu")
+	_check(UI.plate_stylebox("red").texture == atlas and UI.plate_stylebox("grey").region_rect == UI.HCR_PLATES["grey"], "plaques HCR rouge et grise dans l'atlas")
+	_check(UI.plate_stylebox("orange") == orange, "plaque HCR : stylebox partagée (cache)")
+	var atlas_rect := Rect2(Vector2.ZERO, atlas.get_size())
+	var regions: Array[Rect2] = []
+	var margins_ok := true
+	for kind in UI.HCR_PLATES:
+		regions.append(UI.HCR_PLATES[kind])
+		var sb := UI.plate_stylebox(kind)
+		var m: Vector2i = UI.HCR_MARGINS.get(kind, Vector2i.ZERO)
+		margins_ok = margins_ok and m.x > 0 and m.y > 0 and sb.texture_margin_left == m.x and sb.texture_margin_right == m.x and sb.texture_margin_top == m.y and sb.texture_margin_bottom == m.y
+	regions.append(UI.HCR_PANEL_RECT)
+	_check(margins_ok and UI.HCR_MARGINS.size() == regions.size(), "marges 9-slice HCR de chaque plaque et du panneau")
+	var in_atlas := true
+	var padded := true
+	var overlap := false
+	for i in range(regions.size()):
+		var r := regions[i]
+		in_atlas = in_atlas and atlas_rect.encloses(r)
+		padded = padded and atlas_rect.grow(-2.0).encloses(r)
+		for j in range(i + 1, regions.size()):
+			overlap = overlap or r.grow(2.0).intersects(regions[j])
+	_check(in_atlas, "plaques et panneau HCR contenus dans l'atlas")
+	_check(padded, "plaques HCR : marge transparente de 2 px dans l'atlas")
+	_check(not overlap, "plaques HCR : régions séparées d'au moins 2 px")
+	var b := UI.button("TEST", true, Vector2(200, 60), 30, "", "green")
+	_check(b.get_theme_stylebox("normal") is StyleBoxTexture and b.get_theme_font("font") is FontFile, "bouton HCR : plaque, police bitmap et taille")
+	_eq(b.get_theme_stylebox("hover"), UI.plate_stylebox("green", Color(1.15, 1.15, 1.15)), "bouton HCR : survol en cache")
+	_eq(b.get_theme_stylebox("pressed"), UI.plate_stylebox("green", Color(0.8, 0.8, 0.8)), "bouton HCR : appui en cache")
+	_eq(b.get_theme_stylebox("disabled"), UI.plate_stylebox("green", Color(0.52, 0.56, 0.62, 0.6)), "bouton HCR : désactivé en cache")
+	_check(b.get_theme_stylebox("normal") != b.get_theme_stylebox("hover") and b.get_theme_stylebox("focus") is StyleBoxEmpty, "bouton HCR : états distincts et focus vide")
+	var p := UI.panel(14)
+	var psb := p.get_theme_stylebox("panel")
+	_check(psb is StyleBoxTexture and psb.texture == atlas and psb.region_rect == UI.HCR_PANEL_RECT, "panneau HCR 9-slice dans l'atlas")
+	_eq(UI.back_button(Callable()).text, "«  RETOUR", "bouton retour HCR")
+	b.free()
 
 
 func _test_main_flow() -> void:
 	GameData.save_enabled = false
 	GameData.data = GameData._default_data()
 	GameData.data.coins = 500
+	get_window().size = Vector2i(1280, 720)
+	await _wait_frames(2)
 	_main = _make_main()
 	await _wait_frames(3)
 	_check(_main.current_screen is MainMenu, "écran de démarrage : menu principal")
-	# Menu -> levels -> menu via the real buttons.
-	_button_press(_find_button(_main.current_screen, "JOUER"), "JOUER")
+	# Real mouse clicks in the menus: these only pass if the pointer reaches the visible control.
+	await _click_button(_find_button(_main.current_screen, "JOUER"), "JOUER")
 	await _wait_frames(3)
-	_check(_main.current_screen is LevelSelect, "JOUER ouvre la sélection des missions")
+	_check(_main.current_screen is LevelSelect, "JOUER (souris) ouvre la sélection des missions")
 	var ls: Node = _main.current_screen
 	_check(_count_nodes(ls, "PanelContainer") >= 12, "12 cartes de mission")
 	_check(ls.get_node_or_null("SafeRoot") != null, "safe area de la sélection")
-	_button_press(_find_button(ls, "RETOUR"), "RETOUR sélection")
+	await _click_button(_find_button(ls, "VÉHICULES"), "VÉHICULES")
 	await _wait_frames(3)
-	_check(_main.current_screen is MainMenu, "RETOUR ramène au menu")
+	_check(_main.current_screen is ChooseCar, "VÉHICULES (souris) ouvre l'écran des véhicules")
+	await _click_button(_find_button(_main.current_screen, "RETOUR"), "RETOUR véhicules")
+	await _wait_frames(3)
+	_check(_main.current_screen is LevelSelect, "RETOUR des véhicules (souris) ramène aux missions")
+	await _click_control(_find_card(_main.current_screen, "01"), "carte mission 01")
+	await _wait_frames(3)
+	var mouse_game := _main.current_screen as Game
+	_check(mouse_game != null and mouse_game.level_id == 1, "clic souris sur la carte 01 lance la mission 1")
+	_main.show_screen("levels", {})
+	await _wait_frames(3)
+	await _click_button(_find_button(_main.current_screen, "RETOUR"), "RETOUR sélection")
+	await _wait_frames(3)
+	_check(_main.current_screen is MainMenu, "RETOUR (souris) ramène au menu")
 	# Menu -> garage -> buy an upgrade with the real button.
-	_button_press(_find_button(_main.current_screen, "GARAGE"), "GARAGE")
+	await _click_button(_find_button(_main.current_screen, "GARAGE"), "GARAGE")
 	await _wait_frames(3)
-	_check(_main.current_screen is Garage, "GARAGE ouvre le garage")
+	_check(_main.current_screen is Garage, "GARAGE (souris) ouvre le garage")
 	var buy_btn := _find_button(_main.current_screen, "500")
-	_button_press(buy_btn, "achat moteur 500")
+	await _click_button(buy_btn, "achat moteur 500")
 	await _wait_frames(2)
-	_eq(GameData.get_upgrade_level("engine"), 1, "achat d'amélioration via le bouton du garage")
+	_eq(GameData.get_upgrade_level("engine"), 1, "achat d'amélioration via un clic souris dans le garage")
 	_eq(int(GameData.data.coins), 0, "pièces débitées par l'achat")
-	_button_press(_find_button(_main.current_screen, "RETOUR"), "RETOUR garage")
+	await _click_button(_find_button(_main.current_screen, "RETOUR"), "RETOUR garage")
 	await _wait_frames(3)
-	_check(_main.current_screen is MainMenu, "RETOUR du garage")
+	_check(_main.current_screen is MainMenu, "RETOUR du garage (souris)")
 	# Menu -> shop -> buy a paint.
 	GameData.data.coins = 1000
-	_button_press(_find_button(_main.current_screen, "BOUTIQUE"), "BOUTIQUE")
+	await _click_button(_find_button(_main.current_screen, "BOUTIQUE"), "BOUTIQUE")
 	await _wait_frames(3)
-	_check(_main.current_screen is Shop, "BOUTIQUE ouvre la boutique")
-	_button_press(_find_button(_main.current_screen, "1 000"), "achat peinture 1 000")
+	_check(_main.current_screen is Shop, "BOUTIQUE (souris) ouvre la boutique")
+	await _click_button(_find_button(_main.current_screen, "1 000"), "achat peinture 1 000")
 	await _wait_frames(2)
-	_check(GameData.owns_paint("blue"), "achat de peinture via le bouton de la boutique")
+	_check(GameData.owns_paint("blue"), "achat de peinture via un clic souris dans la boutique")
 	_eq(str(GameData.data.paint), "blue", "peinture achetée équipée")
-	_button_press(_find_button(_main.current_screen, "RETOUR"), "RETOUR boutique")
+	await _click_button(_find_button(_main.current_screen, "RETOUR"), "RETOUR boutique")
 	await _wait_frames(3)
-	_check(_main.current_screen is MainMenu, "RETOUR de la boutique")
+	_check(_main.current_screen is MainMenu, "RETOUR de la boutique (souris)")
 	# Other screens open and go back.
 	for pair in [["SUCCÈS", "Trophies"], ["PARAMÈTRES", "Settings"]]:
-		_button_press(_find_button(_main.current_screen, str(pair[0])), str(pair[0]))
+		await _click_button(_find_button(_main.current_screen, str(pair[0])), str(pair[0]))
 		await _wait_frames(3)
-		_check(_main.current_screen != null and _main.current_screen.get_script() != null and str(_main.current_screen.get_script().resource_path).ends_with(str(pair[1]).to_snake_case() + ".gd"), "%s ouvre son écran" % str(pair[0]))
-		_button_press(_find_button(_main.current_screen, "RETOUR"), "RETOUR %s" % str(pair[0]))
+		_check(_main.current_screen != null and _main.current_screen.get_script() != null and str(_main.current_screen.get_script().resource_path).ends_with(str(pair[1]).to_snake_case() + ".gd"), "%s (souris) ouvre son écran" % str(pair[0]))
+		await _click_button(_find_button(_main.current_screen, "RETOUR"), "RETOUR %s" % str(pair[0]))
 		await _wait_frames(3)
-		_check(_main.current_screen is MainMenu, "RETOUR de %s" % str(pair[0]))
-	# Vehicle roster screen (level 0) and race vehicle screen (level 10).
-	_main.show_screen("choose_car", {"level": 0})
+		_check(_main.current_screen is MainMenu, "RETOUR de %s (souris)" % str(pair[0]))
+	# Race vehicle screen entirely with the mouse: mission 10 card -> Moto 1 -> DÉMARRER.
+	GameData.data = GameData._default_data()
+	GameData.data.unlocked = 12
+	GameData.data.stars = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+	await _click_button(_find_button(_main.current_screen, "JOUER"), "JOUER (course)")
 	await _wait_frames(3)
-	_check(_main.current_screen is ChooseCar, "écran des véhicules")
-	_button_press(_find_button(_main.current_screen, "RETOUR"), "RETOUR véhicules")
+	await _click_control(_find_card(_main.current_screen, "10"), "carte mission 10")
 	await _wait_frames(3)
-	_check(_main.current_screen is LevelSelect, "RETOUR des véhicules vers les missions")
+	var mouse_cc := _main.current_screen as ChooseCar
+	_check(mouse_cc != null and mouse_cc.level_id == 10, "clic souris sur la carte 10 ouvre le choix du véhicule")
+	if mouse_cc != null:
+		await _click_control(_find_card(mouse_cc, "Moto 1"), "carte Moto 1")
+		await _wait_frames(2)
+		_eq(str(GameData.data.vehicle), "moto1", "clic souris sur Moto 1 sélectionne le véhicule")
+		await _click_button(_find_button(mouse_cc, "DÉMARRER"), "DÉMARRER")
+		await _wait_frames(3)
+		var mouse_race := _main.current_screen as Game
+		_check(mouse_race != null and mouse_race.is_race and mouse_race.level_id == 10, "DÉMARRER (souris) lance la course 10")
+	_main.show_screen("levels", {})
+	await _wait_frames(3)
 	# Resolution changes: the mission grid stays inside the visible area.
 	for res in [Vector2i(1280, 720), Vector2i(1920, 1080), Vector2i(1024, 768), Vector2i(1600, 720)]:
 		get_window().size = res
@@ -696,6 +918,16 @@ func _test_main_flow() -> void:
 		if grid != null:
 			var r := grid.get_global_rect()
 			_check(r.position.x >= -1.0 and r.end.x <= vs.x + 1.0 and r.position.y >= -1.0 and r.end.y <= vs.y + 1.0, "grille dans l'écran en %dx%d (grille %s, viewport %s)" % [res.x, res.y, str(r), str(vs)])
+	# Real mouse clicks must also hit at scaled/expanded resolutions.
+	for res in [Vector2i(1024, 768), Vector2i(1920, 1080)]:
+		get_window().size = res
+		await _wait_frames(3)
+		await _click_button(_find_button(_main.current_screen, "VÉHICULES"), "VÉHICULES en %dx%d" % [res.x, res.y])
+		await _wait_frames(3)
+		_check(_main.current_screen is ChooseCar, "clic souris VÉHICULES valide en %dx%d" % [res.x, res.y])
+		await _click_button(_find_button(_main.current_screen, "RETOUR"), "RETOUR véhicules en %dx%d" % [res.x, res.y])
+		await _wait_frames(3)
+		_check(_main.current_screen is LevelSelect, "clic souris RETOUR valide en %dx%d" % [res.x, res.y])
 	get_window().size = Vector2i(1280, 720)
 	await _wait_frames(2)
 	# Launch a mission and check the real game loop.
@@ -707,6 +939,7 @@ func _test_main_flow() -> void:
 	if game == null:
 		return
 	_check(game.player != null, "voiture du joueur créée")
+	_check(game.player.hcr_drive and is_equal_approx(game.player.max_speed, CarBase.HCR_TOP_SPEED * GameData.get_engine_mult()), "voiture du joueur : physique Hill Climb Racing")
 	_check(game.state == "playing", "état de mission en cours")
 	_check(game.tiles.size() > 0, "terrain de la mission 1 chargé")
 	_check(game.finish_x > game.start_x, "arrivée après le départ")
@@ -761,9 +994,10 @@ func _test_main_flow() -> void:
 	_check(int(GameData.data.coins) > 0, "pièces de la mission créditées")
 	_check(game.tiles.size() > 0 and start_x <= game.start_x + 1.0, "état de mission cohérent")
 	if is_instance_valid(game):
-		_main.show_screen("menu", {})
 		await _wait_frames(3)
-		_check(_main.current_screen is MainMenu, "retour au menu après la mission")
+		await _click_button(_find_button(game.hud._win_overlay, "MENU"), "MENU victoire")
+		await _wait_frames(3)
+		_check(_main.current_screen is MainMenu, "bouton MENU de la victoire (souris) ramène au menu")
 	# All 12 levels build and start without error.
 	for n in range(1, 13):
 		_main.show_screen("game", {"level": n, "autopilot": true, "nocull": false})
@@ -797,8 +1031,10 @@ func _test_main_flow() -> void:
 		# Racers already across the line set the player's place.
 		rg.racers_finished = place - 1
 		var prize := GameData.get_race_prize(rn, place)
-		rg.player.place_on_ground(Vector2(rg.finish_x - 30.0, rg.player.position.y))
-		rg.player.place_on_ground(Vector2(rg.finish_x - 30.0, rg.player.position.y))
+		# Probe from above the current ground: the finish of a race can sit on a higher plateau
+		# than the start (mission 12), so the short upward part of place_on_ground would miss it.
+		rg.player.place_on_ground(Vector2(rg.finish_x - 30.0, rg.player.position.y - 150.0))
+		rg.player.place_on_ground(Vector2(rg.finish_x - 30.0, rg.player.position.y - 150.0))
 		rg.hud.touch["gas"] = true
 		for i in range(300):
 			if rg.state == "won":
@@ -813,7 +1049,7 @@ func _test_main_flow() -> void:
 				break
 			await get_tree().physics_frame
 		_check(rg.hud._win_overlay.visible, "course %d : écran de victoire affiché" % rn)
-		var expected_title := "COURSE TERMINÉE — %d%s" % [place, "er" if place == 1 else "e"]
+		var expected_title := "COURSE TERMINÉE  ·  %d%s" % [place, "er" if place == 1 else "e"]
 		_check(rg.hud._win_title.text == expected_title, "course %d : titre de classement (%s)" % [rn, rg.hud._win_title.text])
 		_check(int(GameData.data.stars[rn - 1]) == 4 - place, "course %d : %d étoile(s) pour la place %d" % [rn, 4 - place, place])
 		_check(int(GameData.data.coins) >= prize, "course %d : prime créditée (%d pièces)" % [rn, int(GameData.data.coins)])

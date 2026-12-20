@@ -2,17 +2,18 @@ class_name Game
 extends Node2D
 ## Gameplay scene: builds the level from converted data and runs the action.
 
-# max_speed values are the previous tuning scaled by 478 / 230 with the player's new top speed.
+# max_speed values are the previous tuning scaled by 443.5 / 478 with the player's HCR Jeep top
+# speed (stock 443.5 px/s); accel is the player's traction-limited launch (HCR_TRACTION_FWD).
 const ENEMY_DEFS := {
-	"Car_Bike1": {"sprite": "bike1", "wheel": "bike_wheel", "gun": "bike_gun1", "hp": 30.0, "accel": 250.0, "max_speed": 910.0, "reward": 25, "shooter": false, "ram": 8.0, "hit_radius": 50.0},
-	"Car_Bike2": {"sprite": "bike2", "wheel": "bike_wheel", "gun": "bike_gun2", "hp": 35.0, "accel": 250.0, "max_speed": 910.0, "reward": 30, "shooter": false, "ram": 8.0, "hit_radius": 50.0},
-	"Car_Lamborgini": {"sprite": "lambo", "wheel": "lambo_wheel", "gun": "lambo_gun", "hp": 60.0, "accel": 250.0, "max_speed": 991.0, "reward": 45, "shooter": true, "ram": 12.0, "hit_radius": 75.0, "shoot_interval": 2.0, "bullet_damage": 8.0},
-	"Car_MustangMK1": {"sprite": "mustang1", "wheel": "mustang_wheel", "gun": "mustang_gun", "hp": 70.0, "accel": 250.0, "max_speed": 983.0, "reward": 50, "shooter": true, "ram": 12.0, "hit_radius": 80.0, "shoot_interval": 1.9, "bullet_damage": 9.0},
-	"Car_MustangMK1a": {"sprite": "mustang1a", "wheel": "mustang_wheel", "gun": "mustang_gun", "hp": 70.0, "accel": 250.0, "max_speed": 983.0, "reward": 50, "shooter": true, "ram": 12.0, "hit_radius": 80.0, "shoot_interval": 1.9, "bullet_damage": 9.0},
-	"Car_MustangMK2": {"sprite": "mustang2", "wheel": "mustang_wheel", "gun": "mustang_gun", "hp": 85.0, "accel": 250.0, "max_speed": 983.0, "reward": 60, "shooter": true, "ram": 14.0, "hit_radius": 80.0, "shoot_interval": 1.7, "bullet_damage": 10.0},
-	"Car_Humvy": {"sprite": "humvy1", "wheel": "humvy_wheel", "gun": "humvy_gun1", "hp": 120.0, "accel": 250.0, "max_speed": 1224.0, "reward": 80, "shooter": true, "ram": 16.0, "hit_radius": 88.0, "shoot_interval": 1.6, "bullet_damage": 12.0},
-	"Car_Humvy2": {"sprite": "humvy2", "wheel": "humvy_wheel", "gun": "humvy_gun2", "hp": 140.0, "accel": 250.0, "max_speed": 1224.0, "reward": 90, "shooter": true, "ram": 16.0, "hit_radius": 88.0, "shoot_interval": 1.5, "bullet_damage": 12.0},
-	"Car_Police": {"sprite": "police", "wheel": "police_wheel", "gun": "police_gun", "hp": 80.0, "accel": 250.0, "max_speed": 808.0, "reward": 55, "shooter": true, "ram": 12.0, "hit_radius": 75.0, "shoot_interval": 1.8, "bullet_damage": 9.0},
+	"Car_Bike1": {"sprite": "bike1", "wheel": "bike_wheel", "gun": "bike_gun1", "hp": 30.0, "accel": CarBase.HCR_TRACTION_FWD, "max_speed": 844.0, "reward": 25, "shooter": false, "ram": 8.0, "hit_radius": 50.0},
+	"Car_Bike2": {"sprite": "bike2", "wheel": "bike_wheel", "gun": "bike_gun2", "hp": 35.0, "accel": CarBase.HCR_TRACTION_FWD, "max_speed": 844.0, "reward": 30, "shooter": false, "ram": 8.0, "hit_radius": 50.0},
+	"Car_Lamborgini": {"sprite": "lambo", "wheel": "lambo_wheel", "gun": "lambo_gun", "hp": 60.0, "accel": CarBase.HCR_TRACTION_FWD, "max_speed": 920.0, "reward": 45, "shooter": true, "ram": 12.0, "hit_radius": 75.0, "shoot_interval": 2.0, "bullet_damage": 8.0},
+	"Car_MustangMK1": {"sprite": "mustang1", "wheel": "mustang_wheel", "gun": "mustang_gun", "hp": 70.0, "accel": CarBase.HCR_TRACTION_FWD, "max_speed": 912.0, "reward": 50, "shooter": true, "ram": 12.0, "hit_radius": 80.0, "shoot_interval": 1.9, "bullet_damage": 9.0},
+	"Car_MustangMK1a": {"sprite": "mustang1a", "wheel": "mustang_wheel", "gun": "mustang_gun", "hp": 70.0, "accel": CarBase.HCR_TRACTION_FWD, "max_speed": 912.0, "reward": 50, "shooter": true, "ram": 12.0, "hit_radius": 80.0, "shoot_interval": 1.9, "bullet_damage": 9.0},
+	"Car_MustangMK2": {"sprite": "mustang2", "wheel": "mustang_wheel", "gun": "mustang_gun", "hp": 85.0, "accel": CarBase.HCR_TRACTION_FWD, "max_speed": 912.0, "reward": 60, "shooter": true, "ram": 14.0, "hit_radius": 80.0, "shoot_interval": 1.7, "bullet_damage": 10.0},
+	"Car_Humvy": {"sprite": "humvy1", "wheel": "humvy_wheel", "gun": "humvy_gun1", "hp": 120.0, "accel": CarBase.HCR_TRACTION_FWD, "max_speed": 1136.0, "reward": 80, "shooter": true, "ram": 16.0, "hit_radius": 88.0, "shoot_interval": 1.6, "bullet_damage": 12.0},
+	"Car_Humvy2": {"sprite": "humvy2", "wheel": "humvy_wheel", "gun": "humvy_gun2", "hp": 140.0, "accel": CarBase.HCR_TRACTION_FWD, "max_speed": 1136.0, "reward": 90, "shooter": true, "ram": 16.0, "hit_radius": 88.0, "shoot_interval": 1.5, "bullet_damage": 12.0},
+	"Car_Police": {"sprite": "police", "wheel": "police_wheel", "gun": "police_gun", "hp": 80.0, "accel": CarBase.HCR_TRACTION_FWD, "max_speed": 750.0, "reward": 55, "shooter": true, "ram": 12.0, "hit_radius": 75.0, "shoot_interval": 1.8, "bullet_damage": 9.0},
 }
 const PICKUP_TEX := {
 	"st_Coin": "coin", "st_Money_1": "money1", "st_Money_2_left": "money2_left", "st_Money_2_right": "money2_right",
@@ -178,6 +179,8 @@ var _spawn_ground_pending := false
 var decor_sprites: Array[Node2D] = []
 var _decor_infos: Array[Dictionary] = []
 var _decor_textures: Dictionary = {}
+var _warm_requests: Dictionary = {}
+var _warm_textures: Dictionary = {}
 var pickups: Array[Dictionary] = []
 var props: Array[Dictionary] = []
 var enemies: Array = []
@@ -299,9 +302,54 @@ func _warm_runtime_assets() -> void:
 		paths["res://assets/sprites/vehicles/heli.png"] = true
 		paths["res://assets/sprites/vehicles/heli_rotor.png"] = true
 	for path in paths:
-		if not ResourceLoader.has_cached(path) and ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
-			ResourceLoader.load_threaded_request(path)
+		_request_warm_texture(str(path))
 	Audio.warm(["gun", "gun_heavy", "explosion", "big_explosion", "car_hit", "jump", "turbo", "rocket", "siren", "moto", "heli", "bonus", "finish", "failed", "medal", "trophy", "car_start"])
+
+
+func _request_warm_texture(path: String) -> void:
+	if _warm_requests.has(path) or _warm_textures.has(path) or ResourceLoader.has_cached(path):
+		return
+	if ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+		if ResourceLoader.load_threaded_request(path) == OK:
+			_warm_requests[path] = true
+
+
+func _poll_warm_textures() -> void:
+	if _warm_requests.is_empty():
+		return
+	for key in _warm_requests.keys():
+		var path := str(key)
+		var st := ResourceLoader.load_threaded_get_status(path)
+		if st == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			continue
+		_warm_requests.erase(path)
+		if st == ResourceLoader.THREAD_LOAD_LOADED or st == ResourceLoader.THREAD_LOAD_FAILED:
+			var res: Resource = ResourceLoader.load_threaded_get(path)
+			if res is Texture2D:
+				_warm_textures[path] = res
+
+
+func _claim_pending_load(path: String) -> void:
+	var st := ResourceLoader.load_threaded_get_status(path)
+	if st == ResourceLoader.THREAD_LOAD_IN_PROGRESS or st == ResourceLoader.THREAD_LOAD_LOADED or st == ResourceLoader.THREAD_LOAD_FAILED:
+		ResourceLoader.load_threaded_get(path)
+
+
+func _exit_tree() -> void:
+	# Unclaimed ResourceLoader requests leak their LoadToken on exit in Godot 4.7.
+	for info in tile_infos:
+		if int(info.state) == 1:
+			_claim_pending_load(str(info.path))
+			info.state = 0
+	for path in _decor_textures.keys():
+		var ts: Dictionary = _decor_textures[path]
+		if int(ts.state) == 1:
+			_claim_pending_load(str(path))
+			ts.state = 0
+	for path in _warm_requests.keys():
+		_claim_pending_load(str(path))
+	_warm_requests.clear()
+	_warm_textures.clear()
 
 
 func _debug_die() -> void:
@@ -462,6 +510,8 @@ func _update_ground_textures(cam_x: float) -> void:
 			else:
 				info.state = 3
 		elif st == ResourceLoader.THREAD_LOAD_FAILED or st == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+			if st == ResourceLoader.THREAD_LOAD_FAILED:
+				ResourceLoader.load_threaded_get(path)
 			info.state = 3
 		elif absf(spr2.position.x - cam_x) < GROUND_FORCE_RANGE:
 			# About to be visible: wait for the decode rather than leave a hole in the ground.
@@ -537,6 +587,8 @@ func _update_decor_textures(cam_x: float) -> void:
 		if st == ResourceLoader.THREAD_LOAD_LOADED:
 			tex = ResourceLoader.load_threaded_get(path_c)
 		elif st == ResourceLoader.THREAD_LOAD_FAILED or st == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+			if st == ResourceLoader.THREAD_LOAD_FAILED:
+				ResourceLoader.load_threaded_get(path_c)
 			ts4.state = 3
 			continue
 		elif near_visible:
@@ -959,10 +1011,15 @@ func _spawn_enemy(type_name: String, pos: Vector2, _obj_w: float) -> EnemyCar:
 
 
 func _spawn_racer(pos: Vector2, _obj_w: float, index: int) -> void:
-	# Original race wheel speeds (levels 10-12), converted to px/s for the Spy Car wheels
-	# and scaled by 478 / 230 with the player's new top speed.
-	var racer_speed := 341.0 if level_id <= 10 else (520.0 if level_id == 11 else 283.0)
-	var def := {"hp": 100.0, "accel": CarBase.BASE_ACCEL, "max_speed": racer_speed, "reward": 0, "shooter": false, "ram": 0.0, "hit_radius": 75.0}
+	# Original race wheel speeds (levels 10-12), converted to px/s for the Spy Car wheels and
+	# scaled by 443.5 / 230 with the HCR Jeep top speed (stock 443.5 px/s): 316.4 / 455 /
+	# 262.6, with the player's launch (traction limit 135.4 px/s²). Measured in headless runs:
+	# racers finish level 10 in 112-120 s, level 11 in 76.3-81.8 s, level 12 in 133 s or more;
+	# a clean stock player (443.5 px/s, 0-to-top in 3.3 s) needs 82 / 78 / 81 s on the flat,
+	# so levels 10 and 12 are easy wins while race 11 is lost stock (77.8 s flat vs 76.3 s)
+	# and won with engine level 1 (top 496.7 px/s, 69.9 s flat).
+	var racer_speed := 316.4 if level_id <= 10 else (455.0 if level_id == 11 else 262.6)
+	var def := {"hp": 100.0, "accel": CarBase.HCR_TRACTION_FWD, "max_speed": racer_speed, "reward": 0, "shooter": false, "ram": 0.0, "hit_radius": 75.0}
 	var paint_name: String = RACER_PAINTS[index % RACER_PAINTS.size()]
 	var body_tex: Texture2D = UI.tex("res://assets/sprites/vehicles/%s.png" % paint_name)
 	var gun_tex: Texture2D = UI.tex("res://assets/sprites/vehicles/spycar_gun1.png")
@@ -1008,6 +1065,7 @@ func _physics_process(delta: float) -> void:
 func _process(delta: float) -> void:
 	if player == null:
 		return
+	_poll_warm_textures()
 	_t += delta
 	_update_camera(delta)
 	# Texture streaming and culling do not need to run every frame: throttle them and
@@ -1766,8 +1824,8 @@ func damage_props_in_radius(pos: Vector2, radius: float, dmg: float, skip: Varia
 
 func _car_half_extents(c: CarBase) -> Vector2:
 	if c.body_sprite != null and c.body_sprite.texture != null:
-		var tw := float(c.body_sprite.texture.get_width()) / (3.0 * CarBase.VEHICLE_TEX_SCALE) * c.body_scale
-		var th := float(c.body_sprite.texture.get_height()) / (3.0 * CarBase.VEHICLE_TEX_SCALE) * c.body_scale
+		var tw := float(c.body_sprite.texture.get_width()) / CarBase.VEHICLE_HD_PX * c.body_scale
+		var th := float(c.body_sprite.texture.get_height()) / CarBase.VEHICLE_HD_PX * c.body_scale
 		return Vector2(maxf(tw * 0.46, 20.0), maxf(th * 0.42, 14.0))
 	return Vector2(70.0, 20.0) * c.body_scale
 
@@ -2264,8 +2322,8 @@ func _win() -> void:
 		var prize := GameData.get_race_prize(level_id, pos)
 		cash_this_run += prize
 		score = cash_this_run + 100 * player.rockets + int(player.hp) + int(player.nitro) + 25 * kills
-		title = "COURSE TERMINÉE — %d%s" % [pos, "er" if pos == 1 else "e"]
-		breakdown = "Prime : %s pièces   •   Ennemis : %d   •   PV : %d   •   Nitro : %d" % [UI.format_number(prize), kills, int(player.hp), int(player.nitro)]
+		title = "COURSE TERMINÉE  ·  %d%s" % [pos, "er" if pos == 1 else "e"]
+		breakdown = "Prime : %s pièces   ·   Ennemis : %d   ·   PV : %d   ·   Nitro : %d" % [UI.format_number(prize), kills, int(player.hp), int(player.nitro)]
 		if hud != null:
 			hud.set_cash(cash_this_run)
 		if effects != null and prize > 0:
@@ -2281,13 +2339,13 @@ func _win() -> void:
 			stars += 1
 		if score >= int(thresholds[1]):
 			stars += 1
-		breakdown = "Argent : %s   •   PV : %d   •   Nitro : %d   •   Roquettes : %d   •   Ennemis : %d" % [UI.format_number(cash_this_run), hp_bonus, nitro_bonus, rocket_bonus, kill_bonus]
+		breakdown = "Argent : %s   ·   PV : %d   ·   Nitro : %d   ·   Roquettes : %d   ·   Ennemis : %d" % [UI.format_number(cash_this_run), hp_bonus, nitro_bonus, rocket_bonus, kill_bonus]
 	var star_hint := ""
 	if is_race:
 		if stars < 3:
-			star_hint = "Étoiles selon la place : 1er = 3  •  2e = 2  •  3e = 1"
+			star_hint = "Étoiles selon la place : 1er = 3  ·  2e = 2  ·  3e = 1"
 	elif stars == 1:
-		star_hint = "2 étoiles dès %s pts  •  3 étoiles dès %s pts" % [UI.format_number(int(thresholds[0])), UI.format_number(int(thresholds[1]))]
+					star_hint = "2 étoiles dès %s pts  ·  3 étoiles dès %s pts" % [UI.format_number(int(thresholds[0])), UI.format_number(int(thresholds[1]))]
 	elif stars == 2:
 		star_hint = "3 étoiles dès %s pts" % UI.format_number(int(thresholds[1]))
 	var vehicles_before: Array = []

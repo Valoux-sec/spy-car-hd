@@ -23,7 +23,7 @@ func _ready() -> void:
 	var back := UI.back_button(_back)
 	back.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	top.add_child(back)
-	var title := UI.outlined_label("MISSIONS", 56, Color.WHITE, Color(0.02, 0.02, 0.08, 0.95), 10)
+	var title := UI.outlined_label("MISSIONS", 56, Color.WHITE)
 	title.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	top.add_child(title)
 	# Racer roster and unlock progress, visible before the race missions (10-12).
@@ -31,7 +31,7 @@ func _ready() -> void:
 	for vid in GameData.VEHICLE_ORDER:
 		if GameData.is_vehicle_unlocked(vid):
 			unlocked += 1
-	var vehicles_btn := UI.button("VÉHICULES %d/%d" % [unlocked, GameData.VEHICLE_ORDER.size()], false, Vector2(236, 56), 25)
+	var vehicles_btn := UI.button("VÉHICULES %d/%d" % [unlocked, GameData.VEHICLE_ORDER.size()], false, Vector2(236, 56), 26, "button", "yellow")
 	vehicles_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	vehicles_btn.pressed.connect(_open_vehicles)
 	top.add_child(vehicles_btn)
@@ -70,14 +70,7 @@ func _make_card(n: int) -> Control:
 	card.clip_contents = true
 	card.mouse_filter = Control.MOUSE_FILTER_STOP
 	card.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.05, 0.08, 0.18, 0.95)
-	sb.border_color = Color(0.13, 0.83, 0.93, 0.45) if unlocked else Color(0.3, 0.34, 0.45, 0.4)
-	sb.set_border_width_all(2)
-	sb.set_corner_radius_all(16)
-	sb.shadow_color = Color(0, 0, 0, 0.4)
-	sb.shadow_size = 8
-	sb.shadow_offset = Vector2(0, 4)
+	var sb := UI.card_stylebox(UI.CARD_BORDER if unlocked else UI.CARD_BORDER_LOCKED)
 	card.add_theme_stylebox_override("panel", sb)
 
 	var root := Control.new()
@@ -100,17 +93,33 @@ func _make_card(n: int) -> Control:
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(shade)
 
-	var num := UI.outlined_label("%02d" % n, 52, Color.WHITE, Color(0.02, 0.02, 0.08, 0.95), 10)
+	var num := UI.outlined_label("%02d" % n, 52, Color.WHITE)
 	num.position = Vector2(12, 0)
 	root.add_child(num)
 
-	var loc_lbl := UI.label(GameData.LOCATION_NAMES[loc].to_upper(), 17, UI.COL_CYAN, 700, true)
-	loc_lbl.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	loc_lbl.offset_left = -200
-	loc_lbl.offset_right = -12
-	loc_lbl.offset_top = 12
+	# Location tag on a dark pill so the gold text stays readable over bright previews.
+	var loc_pill := PanelContainer.new()
+	var pill_sb := StyleBoxFlat.new()
+	pill_sb.bg_color = Color(0.05, 0.07, 0.1, 0.78)
+	pill_sb.set_corner_radius_all(6)
+	pill_sb.content_margin_left = 8
+	pill_sb.content_margin_right = 8
+	pill_sb.content_margin_top = 2
+	pill_sb.content_margin_bottom = 2
+	loc_pill.add_theme_stylebox_override("panel", pill_sb)
+	loc_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	loc_pill.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	loc_pill.offset_left = -10
+	loc_pill.offset_top = 10
+	loc_pill.offset_right = -10
+	loc_pill.offset_bottom = 10
+	loc_pill.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	loc_pill.grow_vertical = Control.GROW_DIRECTION_END
+	root.add_child(loc_pill)
+	var loc_lbl := UI.label(GameData.LOCATION_NAMES[loc].to_upper(), 18, UI.COL_GOLD)
 	loc_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	root.add_child(loc_lbl)
+	loc_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	loc_pill.add_child(loc_lbl)
 
 	var bottom := VBoxContainer.new()
 	bottom.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
@@ -121,7 +130,7 @@ func _make_card(n: int) -> Control:
 	bottom.add_theme_constant_override("separation", 0)
 	bottom.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(bottom)
-	var name_lbl := UI.label(GameData.LOCATION_NAMES[loc], 23, Color.WHITE, 700)
+	var name_lbl := UI.label(GameData.LOCATION_NAMES[loc], 23, Color.WHITE)
 	bottom.add_child(name_lbl)
 	var row := HBoxContainer.new()
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -131,7 +140,7 @@ func _make_card(n: int) -> Control:
 	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sp.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(sp)
-	var score_lbl := UI.label(("Record %s" % UI.format_number(best)) if best > 0 else "Pas encore joué", 15, UI.COL_MUTED, 500)
+	var score_lbl := UI.label(("Record %s" % UI.format_number(best)) if best > 0 else "Pas encore joué", 15, UI.COL_MUTED)
 	score_lbl.size_flags_vertical = Control.SIZE_SHRINK_END
 	row.add_child(score_lbl)
 
@@ -147,10 +156,10 @@ func _make_card(n: int) -> Control:
 		lv.alignment = BoxContainer.ALIGNMENT_CENTER
 		lv.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		root.add_child(lv)
-		var l1 := UI.label("VERROUILLÉ", 30, Color(0.8, 0.86, 0.98), 800, true)
+		var l1 := UI.label("VERROUILLÉ", 30, Color(0.8, 0.86, 0.98))
 		l1.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		lv.add_child(l1)
-		var l2 := UI.label("Terminez la mission %d" % (n - 1), 17, UI.COL_MUTED, 500)
+		var l2 := UI.label("Terminez la mission %d" % (n - 1), 17, UI.COL_MUTED)
 		l2.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		lv.add_child(l2)
 
@@ -162,12 +171,12 @@ func _make_card(n: int) -> Control:
 		card.pivot_offset = card.size * 0.5
 		var tw := create_tween()
 		tw.tween_property(card, "scale", Vector2(1.04, 1.04), 0.12)
-		sb.border_color = UI.COL_CYAN if unlocked else Color(0.5, 0.55, 0.7, 0.6)
+		sb.border_color = UI.COL_GOLD if unlocked else Color(0.5, 0.55, 0.62, 0.7)
 	)
 	card.mouse_exited.connect(func() -> void:
 		var tw := create_tween()
 		tw.tween_property(card, "scale", Vector2.ONE, 0.12)
-		sb.border_color = Color(0.13, 0.83, 0.93, 0.45) if unlocked else Color(0.3, 0.34, 0.45, 0.4)
+		sb.border_color = UI.CARD_BORDER if unlocked else UI.CARD_BORDER_LOCKED
 	)
 	return card
 

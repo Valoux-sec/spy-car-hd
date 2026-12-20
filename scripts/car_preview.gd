@@ -1,6 +1,6 @@
 class_name CarPreview
 extends Control
-## Composite preview of a car (body + gun + wheels) used in menus.
+## Composite preview of a car (wheels behind the body, gun above) used in menus.
 ## vehicle_id "" shows the Spy Car with the equipped paint, otherwise a racer vehicle.
 
 var body_sprite: Sprite2D
@@ -21,14 +21,15 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	body_sprite = Sprite2D.new()
-	add_child(body_sprite)
-	gun_sprite = Sprite2D.new()
-	add_child(gun_sprite)
+	# Wheels first, then the body over them (tires sit in its wheel arches), then the gun.
 	for i in range(2):
 		var w := Sprite2D.new()
 		add_child(w)
 		wheels.append(w)
+	body_sprite = Sprite2D.new()
+	add_child(body_sprite)
+	gun_sprite = Sprite2D.new()
+	add_child(gun_sprite)
 	refresh()
 	resized.connect(_layout)
 
@@ -65,8 +66,9 @@ func _layout() -> void:
 		return
 	var s := base_scale
 	var px := 3.0 * s
-	var sp := s / CarBase.VEHICLE_TEX_SCALE
-	var part_sp := sp / CarBase.VEHICLE_PART_TEX_SCALE
+	# HD body, wheels and gun are all 12 texture pixels per on-screen pixel at scale 1.
+	var sp := px / CarBase.VEHICLE_HD_PX
+	var part_sp := sp
 	var c := size * 0.5
 	var key := _body_key()
 	var layout: Array = CarBase.layout_for(key)

@@ -7,6 +7,10 @@ android/
 __pycache__/
 *.pyc
 
+# APK source (extraction d'assets) et captures de contrôle locales
+hill-climb-racing-mod_*.apk
+captures/
+
 # Système
 Thumbs.db
 .DS_Store
