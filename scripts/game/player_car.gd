@@ -10,6 +10,7 @@ signal died
 signal shot_fired(pos: Vector2, dir: Vector2)
 signal rocket_fired(pos: Vector2, dir: Vector2)
 signal hit_taken(amount: float)
+signal figure_score_changed(score: int)
 
 const JUMP_COOLDOWN := 0.85
 const NITRO_DRAIN := 30.0
@@ -120,6 +121,7 @@ func _ready() -> void:
 	_build_flame()
 	fell_in_pit.connect(_on_fell_in_pit)
 	body_crash.connect(_on_body_crash)
+	figure_completed.connect(_on_figure_completed)
 
 
 func _build_flame() -> void:
@@ -443,6 +445,11 @@ func take_damage(amount: float, from_pos: Vector2 = Vector2.ZERO, knockback: boo
 
 func _on_body_crash(impact_speed: float) -> void:
 	take_damage(impact_speed * BODY_CRASH_DAMAGE, global_position, false)
+
+
+func _on_figure_completed(_points: int) -> void:
+	# CarBase already added the points to figure_score.
+	figure_score_changed.emit(figure_score)
 
 
 func _update_damage_visuals() -> void:

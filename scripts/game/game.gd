@@ -263,6 +263,7 @@ func _ready() -> void:
 	player.nitro_changed.connect(_on_player_nitro)
 	player.rockets_changed.connect(_on_player_rockets)
 	player.cash_collected.connect(_on_player_cash)
+	player.figure_score_changed.connect(_on_figure_score_changed)
 	player.died.connect(_on_player_died)
 	player.shot_fired.connect(_on_player_shot)
 	player.rocket_fired.connect(_on_player_rocket)
@@ -2249,6 +2250,11 @@ func _on_player_cash(amount: int) -> void:
 		hud.set_cash(cash_this_run)
 
 
+func _on_figure_score_changed(score: int) -> void:
+	if hud != null:
+		hud.set_figure_score(score)
+
+
 func _on_player_hit(_amount: float) -> void:
 	_cam_shake = maxf(_cam_shake, 9.0)
 	if effects != null and player != null:
@@ -2315,15 +2321,16 @@ func _win() -> void:
 	var score := 0
 	var breakdown := ""
 	var title := "MISSION ACCOMPLIE"
+	var figure_bonus := player.figure_score
 	if is_race:
 		var pos := racers_finished + 1
 		stars = 3 if pos == 1 else (2 if pos == 2 else 1)
 		# Race missions have no pickups: the finish prize by placement is the race income.
 		var prize := GameData.get_race_prize(level_id, pos)
 		cash_this_run += prize
-		score = cash_this_run + 100 * player.rockets + int(player.hp) + int(player.nitro) + 25 * kills
+		score = cash_this_run + 100 * player.rockets + int(player.hp) + int(player.nitro) + 25 * kills + figure_bonus
 		title = "COURSE TERMINÉE  ·  %d%s" % [pos, "er" if pos == 1 else "e"]
-		breakdown = "Prime : %s pièces   ·   Ennemis : %d   ·   PV : %d   ·   Nitro : %d" % [UI.format_number(prize), kills, int(player.hp), int(player.nitro)]
+		breakdown = "Prime : %s pièces   ·   Ennemis : %d   ·   PV : %d   ·   Nitro : %d   ·   Figures : %d" % [UI.format_number(prize), kills, int(player.hp), int(player.nitro), figure_bonus]
 		if hud != null:
 			hud.set_cash(cash_this_run)
 		if effects != null and prize > 0:
@@ -2333,13 +2340,13 @@ func _win() -> void:
 		var nitro_bonus := int(player.nitro)
 		var rocket_bonus := 100 * player.rockets
 		var kill_bonus := 25 * kills
-		score = cash_this_run + rocket_bonus + hp_bonus + nitro_bonus + kill_bonus
+		score = cash_this_run + rocket_bonus + hp_bonus + nitro_bonus + kill_bonus + figure_bonus
 		stars = 1
 		if score >= int(thresholds[0]):
 			stars += 1
 		if score >= int(thresholds[1]):
 			stars += 1
-		breakdown = "Argent : %s   ·   PV : %d   ·   Nitro : %d   ·   Roquettes : %d   ·   Ennemis : %d" % [UI.format_number(cash_this_run), hp_bonus, nitro_bonus, rocket_bonus, kill_bonus]
+		breakdown = "Argent : %s   ·   PV : %d   ·   Nitro : %d   ·   Roquettes : %d   ·   Ennemis : %d   ·   Figures : %d" % [UI.format_number(cash_this_run), hp_bonus, nitro_bonus, rocket_bonus, kill_bonus, figure_bonus]
 	var star_hint := ""
 	if is_race:
 		if stars < 3:

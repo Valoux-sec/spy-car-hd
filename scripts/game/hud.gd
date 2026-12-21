@@ -38,6 +38,7 @@ var _cash_label: Label
 var _rocket_label: Label
 var _level_label: Label
 var _loc_label: Label
+var _figure_label: Label
 var _pause_overlay: Control
 var _win_overlay: Control
 var _lose_overlay: Control
@@ -63,6 +64,7 @@ var _last_hp_text := ""
 var _last_nitro_text := ""
 var _last_rockets_text := ""
 var _last_cash_text := ""
+var _last_figure_text := ""
 var _last_progress_pct := -1
 var _last_progress_value := -1.0
 
@@ -167,7 +169,7 @@ func _ready() -> void:
 	# Top-right: cash, rockets, pause
 	var tr := HBoxContainer.new()
 	tr.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	tr.offset_left = -360
+	tr.offset_left = -480
 	tr.offset_top = 12
 	tr.offset_right = -14
 	tr.offset_bottom = 76
@@ -185,6 +187,17 @@ func _ready() -> void:
 	ch.add_child(_cash_label)
 	cash_panel.add_child(ch)
 	tr.add_child(cash_panel)
+	var figure_panel := UI.panel(10)
+	figure_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var fh := HBoxContainer.new()
+	fh.add_theme_constant_override("separation", 6)
+	fh.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fh.add_child(UI.icon("res://assets/ui/star.png", Vector2(32, 32)))
+	_figure_label = UI.label("0", 26, UI.COL_GOLD)
+	_figure_label.custom_minimum_size = Vector2(64, 0)
+	fh.add_child(_figure_label)
+	figure_panel.add_child(fh)
+	tr.add_child(figure_panel)
 	var rocket_panel := UI.panel(10)
 	rocket_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var rh := HBoxContainer.new()
@@ -436,6 +449,7 @@ func setup(level_id: int, location_name: String, max_hp: float, max_nitro: float
 	_last_nitro_text = ""
 	_last_rockets_text = ""
 	_last_cash_text = ""
+	_last_figure_text = ""
 	_last_progress_pct = -1
 	_last_progress_value = -1.0
 	_hp_state = -1
@@ -443,6 +457,7 @@ func setup(level_id: int, location_name: String, max_hp: float, max_nitro: float
 	set_nitro(max_nitro, max_nitro)
 	set_rockets(rockets)
 	set_cash(0)
+	set_figure_score(0)
 	set_progress(0.0)
 	_win_next_btn.visible = level_id < 12
 	_win_title.text = "COURSE TERMINÉE" if is_race else "MISSION ACCOMPLIE"
@@ -487,6 +502,13 @@ func set_cash(n: int) -> void:
 	if c_text != _last_cash_text:
 		_last_cash_text = c_text
 		_cash_label.text = c_text
+
+
+func set_figure_score(n: int) -> void:
+	var f_text := UI.format_number(n)
+	if f_text != _last_figure_text:
+		_last_figure_text = f_text
+		_figure_label.text = f_text
 
 
 func set_progress(ratio: float) -> void:

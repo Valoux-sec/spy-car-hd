@@ -4,6 +4,7 @@ extends CharacterBody2D
 
 signal fell_in_pit
 signal body_crash(impact_speed: float)
+signal figure_completed(points: int)
 
 # Values measured from the original HTML5 game (Box2D, 24 px per metre, 60 fps):
 # gravity 11 m/s² = 264 px/s², forward top speed 478 px/s reached in ~1.9 s (≈250 px/s²),
@@ -238,6 +239,20 @@ var pitch_pivot := Vector2.ZERO
 var pitch_slide := 0.0
 var pitch_hull: Array = PITCH_HULL
 var _pitch_probes: Array = []
+# Figure scoring: aerial stunts (figures) are scored once per flight at landing.
+const FIGURE_PITCH_THRESHOLD := 0.5
+const FIGURE_ROTATION_THRESHOLD := 1.0
+const FIGURE_MIN_AIR_TIME := 10
+const FIGURE_MAX_AIR_TIME := 120
+const FIGURE_BACKFLIP_POINTS := 100
+const FIGURE_FRONTFLIP_POINTS := 100
+const FIGURE_SIDESWIPE_POINTS := 50
+const FIGURE_GRAND_SLAM_POINTS := 200
+var figure_score := 0
+var figure_in_progress := false
+var figure_start_pitch := 0.0
+var figure_rotation := 0.0
+var figure_points := 0
 # Local geometry used by the pitch supports: the body sprite centre offset, its scale,
 # and the actual wheel circles as Vector3(centre_x, centre_y, radius).
 var _pitch_body_offset := 0.0
@@ -1026,7 +1041,43 @@ func _hcr_air(delta: float, throttle: float) -> void:
 		_hcr_turbo_decay(delta)
 
 
+func _begin_figure() -> void:
+	figure_in_progress = true
+	figure_start_pitch = rotation
+	figure_rotation = 0.0
+	figure_points = 0
+
+
+func _update_figure() -> void:
+	if not figure_in_progress:
+		return
+	var points := figure_points
+	# A full turn is a grand slam, in either direction.
+	if absf(figure_rotation) >= TAU:
+		points = FIGURE_GRAND_SLAM_POINTS
+	elif absf(angle_difference(figure_start_pitch, rotation)) >= FIGURE_PITCH_THRESHOLD:
+		if figure_rotation < -FIGURE_ROTATION_THRESHOLD:
+			points = FIGURE_BACKFLIP_POINTS
+		elif figure_rotation > FIGURE_ROTATION_THRESHOLD:
+			points = FIGURE_FRONTFLIP_POINTS
+		else:
+			points = FIGURE_SIDESWIPE_POINTS
+	# Once a figure is earned, a later frame never lowers its value.
+	figure_points = maxi(figure_points, points)
+
+
+func _finish_figure() -> void:
+	var valid_time := air_frames >= FIGURE_MIN_AIR_TIME and air_frames <= FIGURE_MAX_AIR_TIME
+	if figure_in_progress and figure_points > 0 and valid_time:
+		figure_score += figure_points
+		figure_completed.emit(figure_points)
+	figure_in_progress = false
+	figure_points = 0
+
+
 func _update_air(delta: float, throttle: float, want_jump: bool = false) -> void:
+	if air_frames == 0:
+		_begin_figure()
 	air_frames += 1
 	air_velocity.y += AIR_GRAVITY * delta
 	if want_jump:
@@ -1042,6 +1093,8 @@ func _update_air(delta: float, throttle: float, want_jump: bool = false) -> void
 			angular_vel = move_toward(angular_vel, 0.0, 40.0 * delta)
 	rotation += angular_vel * delta
 	air_spin += angular_vel * delta
+	figure_rotation += angular_vel * delta
+	_update_figure()
 	if nitro_boost:
 		# Thrust along the nose, capped at NITRO_AIR_MAX_SPEED along that direction.
 		var nose := Vector2.RIGHT.rotated(rotation) * float(facing)
@@ -1101,6 +1154,7 @@ func _update_air(delta: float, throttle: float, want_jump: bool = false) -> void
 
 
 func _land(n: Vector2, hit_pos: Vector2) -> void:
+	_finish_figure()
 	if n.y > 0.0:
 		n = -n
 	var impact_vn := -air_velocity.dot(n)
@@ -1185,6 +1239,9 @@ func _respawn_from_pit() -> void:
 	angular_vel = 0.0
 	air_spin = 0.0
 	air_frames = 0
+	figure_in_progress = false
+	figure_rotation = 0.0
+	figure_points = 0
 	hcr_turbo = 0.0
 	rotation = 0.0
 	grounded = true
